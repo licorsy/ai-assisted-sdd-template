@@ -62,7 +62,7 @@ The template is designed to support human-led and agent-assisted development wit
 ### Prompts & history
 
 - [Repository state](docs/STATE.md) — generated snapshot of every living document.
-- [CHANGELOG](CHANGELOG.md) — narrative decision rationale (what was done, what was rejected, why) for every prompt; `docs/prompts/PROMPT-INDEX.md` has the id/status/one-line-purpose index. Have a free-form question about this repository instead ("what does X do," "why does Y exist")? Run `/graphify query "<question>"` — Graphify is already adopted for repo Q&A (see `docs/references/token-economy.md`) rather than re-reading files by hand.
+- [CHANGELOG](CHANGELOG.md) — short, action-oriented entries per change, each naming the prompt that carries the full rationale; `docs/prompts/PROMPT-INDEX.md` has the id/status/one-line-purpose index. Have a free-form question about this repository instead ("what does X do," "why does Y exist")? Run `/graphify query "<question>"` — Graphify is adopted for repo Q&A on the maintainer's machine; install it first if you want the same (see `docs/references/token-economy.md`) rather than re-reading files by hand.
 
 ### Project meta
 
@@ -75,7 +75,7 @@ The template is designed to support human-led and agent-assisted development wit
 
 - `agents/` - live subagent operating instructions (orchestrator, orchestrator reviewer, adversarial reviewer, doc consistency reviewer, template init, tool hunter).
 - `docs/manuals/` - the operation manual, this repo's documentation standard, the role guide, the glossary, the prompt-engineering and agent-design guides, and the tool catalog; `docs/manuals/examples/` holds the worked examples you replace (governance, risks, example ADR, and an optional Phase 1 PRFAQ scaffold).
-- `docs/adr/` - this template's real architecture decision records (`0002-audience-tier.md`, `0003-document-architecture.md`, `0004-docs-category-directories.md`, `0005-public-release.md`); a project generated from this template uses the same directory for its own ADRs.
+- `docs/adr/` - this template's real architecture decision records (`0002-audience-tier.md`, `0003-document-architecture.md`, `0004-docs-category-directories.md`, `0005-public-release.md`); a project generated from this template deletes them and uses the same directory for its own ADRs, starting at `0001`.
 - `docs/strategy/` - the execution roadmap and the optional go-to-market roadmap.
 - `docs/visuals/` - the template visual overview and its Mermaid diagrams.
 - `docs/prompts/` - this repository's change-as-prompt records (`draft`/`active` in flight, `archived`/`deprecated` historical) and the blank prompt template; see `docs/prompts/PROMPT-INDEX.md` for a full id/status/purpose listing.
@@ -95,7 +95,7 @@ No separate `RUNBOOK.md` exists, by design — this template has no deploy/incid
 | Template-authoring material (keep as-is) | Project artifacts / worked examples (replace when you start) |
 | --- | --- |
 | `docs/manuals/operation-manual.md`, `docs/strategy/roadmap.md`, `docs/manuals/documentation-metadata-standard.md`, `docs/manuals/role-operating-guide.md`, `docs/manuals/glossary.md`, `docs/manuals/tool-library-catalog.md`, `docs/manuals/prompt-engineering-guide.md`, `docs/manuals/agent-design-guide.md` | Everything under `docs/manuals/examples/` (`governance.md`, `risks.md`, `adr-0001-documentation-and-governance-model.md`, `spec-prfaq-template.md`) |
-| `docs/prompts/basic-prompt-template.md`, `agents/` | This template's own numbered prompts under `docs/prompts/` (`001-...`, `002-...`, etc.) — delete them; they record this repository's own history, not yours. Plus future living docs your project adds under `docs/` as it executes the roadmap (handbook, status, references, ADRs, governance/risk register — see `documentation-metadata-standard.md` Section 7 for the artifact-to-`doc_type` mapping) |
+| `docs/prompts/basic-prompt-template.md`, `agents/` | This template's own numbered prompts under `docs/prompts/` (`001-...`, `002-...`, etc.) and its own ADRs `docs/adr/0002-...` to `0005-...` — delete them; they record this repository's own history and decisions, not yours (your first ADR is `0001`). Plus future living docs your project adds under `docs/` as it executes the roadmap (handbook, status, references, ADRs, governance/risk register — see `documentation-metadata-standard.md` Section 7 for the artifact-to-`doc_type` mapping) |
 
 The right column is already labeled "this template's own example" in the Key documents list above.
 
@@ -121,7 +121,8 @@ flowchart TD
     OM --> PEG["prompt-engineering-guide.md<br/>(how to write each prompt + pattern library)"]
     OM --> DMS["documentation-metadata-standard.md<br/>(frontmatter schema)"]
     OM --> ROG["role-operating-guide.md<br/>(one-person role coverage)"]
-    RM --> SPEC[".specify/<br/>(Spec Kit artifacts: constitution, specs, plans, tasks)"]
+    RM --> SPEC[".specify/<br/>(Spec Kit memory: constitution, templates)"]
+    RM --> FEAT["specs/NNN-feature/<br/>(Spec Kit artifacts: spec, plan, tasks)"]
     OM --> PROMPTS["docs/prompts/<br/>(change-as-prompt archive + PROMPT-INDEX)"]
     OM --> REFS["docs/references/<br/>(token-economy, tools-ecosystem, missing-data-vocabulary,<br/>infra-templates, telemetry-template, gate-verification-template)"]
     OM --> STATE["docs/STATE.md<br/>(generated single-read snapshot)"]
@@ -136,7 +137,7 @@ flowchart TD
 
 OR
 
-4. At the first session, load [Orchestrator prompt](agents/orchestrator.md) and answer its Step 0 startup choices (starting condition, roadmap path, and the rest — see `agents/orchestrator.md`, Step 0); all can be changed later via `/orchestrator reset`.
+4. At the first session, load [Orchestrator prompt](agents/orchestrator.md) and answer its Step 0 startup choices (starting condition, roadmap path, and the rest — see `agents/orchestrator.md`, Step 0); all can be changed later by loading `agents/orchestrator.md` again and asking to reset them (`/orchestrator reset` in Claude Code).
 
 ## Future extensions (not yet adopted)
 

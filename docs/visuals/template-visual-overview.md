@@ -3,9 +3,9 @@ title: "Template Visual Overview"
 doc_type: manual
 description: "Six Mermaid diagrams orienting a new reader in the template's architecture - document map, roadmap state machine, phase-execution sequence, prompt-lifecycle workflow, Spec Kit artifact flow, and the runtime-trigger decision flow. Diagrams orient, prose governs: every diagram links to the canonical document that owns its content."
 status: active
-version: "1.15"
+version: "1.19"
 created: 2026-07-14
-updated: 2026-08-06
+updated: 2026-11-28
 language: en
 id: template-visual-overview
 tags: [visual-documentation, mermaid, diagrams, onboarding, overview]
@@ -17,14 +17,14 @@ related: [operation-manual, roadmap, orchestrator, prompt-engineering-guide]
 
 Changelog of this document:
 
-- v1.14: Section 3's `REFS` node gains `missing-data-vocabulary`, per this file's own rule that a diagram is reviewed in the same change as the documents it visualizes - two version bumps in this batch had passed without that review (`fix-verifier` pass).
-- v1.13: Section 6's flowchart entry node reworded from "Task / increment at hand" to "Task / change at hand" - it was the one use of the word that meant neither the release cycle nor the Scrum Increment. `Q4`'s "Security-relevant increment?" is the delivered-capability sense and stays (`008-market-standard-vocabulary`).
-- v1.12: Section 6's runtime-trigger flowchart `Q9`/`P9` nodes re-worded to match P9's widened scope in `docs/manuals/prompt-engineering-guide.md` (v1.1: surface prototype, taste **or** information design), keeping the three copies of that trigger in sync (`006-absorb-local-notes-011-accepted-items`).
+- v1.19: the state diagram marks P6→P7 "review if external users" and sequence layer 3 says "where the phase requires it"; drops a section reference to an unrelated guide section (prompt 026).
+- v1.18: Section 3's map splits `.specify/` (constitution, templates) from `specs/NNN-feature/` (spec, plan, tasks), and Section 4's sequence returns artifacts in `specs/` too (docs-consistency audit of 2026-11-19).
+- v1.17: Section 5's Spec Kit flow uses `/speckit-<command>` and gains the `/speckit-converge` loop back to implement (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
 
-**Diagrams orient, prose governs.** No rule lives only here: each diagram links to the canonical document that owns its content, and node labels stay at stable altitude (phase names, document names, gate names) so the pictures rarely need to change. When the documents a diagram visualizes change shape, review the diagram in the same change ([prompt-engineering-guide.md](../manuals/prompt-engineering-guide.md), Section 11).
+**Diagrams orient, prose governs.** No rule lives only here: each diagram links to the canonical document that owns its content, and node labels stay at stable altitude (phase names, document names, gate names) so the pictures rarely need to change. When the documents a diagram visualizes change shape, review the diagram in the same change.
 
 ## 1. Document map
 
@@ -44,7 +44,8 @@ flowchart TD
     OM --> PEG["prompt-engineering-guide.md<br/>(how to write each prompt + pattern library)"]
     OM --> DMS["documentation-metadata-standard.md<br/>(frontmatter schema)"]
     OM --> ROG["role-operating-guide.md<br/>(one-person role coverage)"]
-    RM --> SPEC[".specify/<br/>(Spec Kit artifacts: constitution, specs, plans, tasks)"]
+    RM --> SPEC[".specify/<br/>(Spec Kit memory: constitution, templates)"]
+    RM --> FEAT["specs/NNN-feature/<br/>(Spec Kit artifacts: spec, plan, tasks)"]
     OM --> PROMPTS["docs/prompts/<br/>(change-as-prompt archive + PROMPT-INDEX)"]
     OM --> REFS["docs/references/<br/>(token-economy, tools-ecosystem, missing-data-vocabulary,<br/>infra-templates, telemetry-template, gate-verification-template)"]
     OM --> STATE["docs/STATE.md<br/>(generated single-read snapshot)"]
@@ -70,10 +71,10 @@ stateDiagram-v2
     P0 --> P1: human gate
     P1 --> P2: human gate
     P2 --> P3: human gate
-    P3 --> P4: human gate + independent review
+    P3 --> P4: human gate + independent review (always)
     P4 --> P5: human gate
     P5 --> P6: human gate
-    P6 --> P7: human gate
+    P6 --> P7: human gate + review if external users
     P7 --> P8: human gate
     P8 --> P1: next cycle needs fresh discovery
     P8 --> P2: problem understood, replan only
@@ -94,19 +95,19 @@ One phase from entry to transition, with the layered validation model ([operatio
 sequenceDiagram
     actor H as Human
     participant O as Orchestrator session
-    participant SK as Spec Kit (/speckit.*)
+    participant SK as Spec Kit (/speckit-*)
     participant AR as adversarial-reviewer
     participant OR as orchestrator-reviewer
     H->>O: confirm phase, goal, acceptance criteria
     O->>H: state what will be done + artifacts (gate)
     H-->>O: approve
     O->>SK: technical execution (specify / plan / tasks / implement)
-    SK-->>O: artifacts in .specify/ + code/tests
+    SK-->>O: artifacts in specs/ + .specify/ + code/tests
     Note over O: Layer 5 - automated checks (lint, tests, CI)
     O->>O: Layer 1 - self-check vs phase criteria
     O->>AR: Layer 2 - merit review (design phases, security-relevant specs)
     AR-->>O: findings (proposes, never edits)
-    O->>OR: Layer 3 - independent review (significant transitions)
+    O->>OR: Layer 3 - independent review (where the phase requires it)
     OR-->>O: pass / gaps report
     O->>H: summarize results, request transition
     H-->>O: Layer 4 - human approval (mandatory, every transition)
@@ -136,14 +137,15 @@ The technical execution engine and where each command's artifact lands ([operati
 
 ```mermaid
 flowchart TD
-    C["/speckit.constitution"] --> CA[".specify/memory/constitution.md<br/>(Phase 3 - guardrails)"]
-    S["/speckit.specify"] --> SA[".specify/specs/feature.md<br/>(Phase 3 - intent)"]
-    P1["/speckit.plan (first pass)"] --> PA[".specify/plans/technical-strategy.md<br/>(Phase 3 - initial plan)"]
-    CL["/speckit.clarify"] --> CLA["recorded ambiguities + answers<br/>(Phase 4)"]
-    P2["/speckit.plan (refined)"] --> PB[".specify/plans/[feature-name]-tech-plan.md<br/>(Phase 4 - refined plan)"]
-    T["/speckit.tasks"] --> TA["sprint backlog / docs/task.md<br/>(Phase 4 - atomic tasks)"]
-    AN["/speckit.analyze"] --> ANA["spec/plan/tasks cross-check<br/>(Phase 4 - mandatory, pre-code)"]
-    I["/speckit.implement"] --> IA["source code + tests, task by task<br/>(Phase 5 - test-first default)"]
+    C["/speckit-constitution"] --> CA[".specify/memory/constitution.md<br/>(Phase 3 - guardrails)"]
+    S["/speckit-specify"] --> SA["specs/NNN-feature/spec.md<br/>(Phase 3 - intent)"]
+    P1["/speckit-plan (first pass)"] --> PA["specs/NNN-feature/plan.md<br/>(Phase 3 - initial plan)"]
+    CL["/speckit-clarify"] --> CLA["Clarifications section of spec.md<br/>(Phase 4)"]
+    P2["/speckit-plan (refined)"] --> PB["specs/NNN-feature/plan.md, refined<br/>(Phase 4 - refined plan)"]
+    T["/speckit-tasks"] --> TA["specs/NNN-feature/tasks.md / docs/task.md<br/>(Phase 4 - atomic tasks)"]
+    AN["/speckit-analyze"] --> ANA["spec/plan/tasks cross-check<br/>(Phase 4 - mandatory, pre-code)"]
+    I["/speckit-implement"] --> IA["source code + tests, task by task<br/>(Phase 5 - test-first default)"]
+    CV["/speckit-converge"] --> CVA["unbuilt work appended to tasks.md<br/>(Phase 5 - repeat until Converged)"]
     CA --> S
     SA --> P1
     PA --> CL
@@ -151,6 +153,8 @@ flowchart TD
     PB --> T
     TA --> AN
     ANA --> I
+    IA --> CV
+    CVA -->|new tasks| I
 ```
 
 ## 6. Runtime-trigger decision flow
