@@ -27,7 +27,7 @@ function listSources(root) {
     }
   }
 
-  // Root-level living docs under docs/ (status.md, handbook.md, ...),
+  // Root-level living docs under docs/ (status.md, prd.md, ...),
   // excluding the generated output itself and the prompts archive.
   const docsDir = path.join(root, 'docs');
   if (fs.existsSync(docsDir)) {

@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The roadmap's generated artifacts are trimmed to one document per purpose, and every bullet is marked `required`, `conditional (trigger)` or `optional` (`docs/prompts/030-trim-roadmap-artifacts.md`, issue #72). `README.md` replaces the handbook; the problem statement, alternatives, requirements and MVP scope become sections of `prd.md`; user stories live only in Spec Kit's `spec.md`; `market.md` is conditional on a commercial product; `docs/plan.md` becomes `docs/delivery-plan.md`; the backlog and the defect log are GitHub Issues; Spec Kit's per-feature `data-model.md` and `contracts/` replace the project-level ones, next to a new `docs/architecture.md` (C4); `docs/task.md` is gone; telemetry is opt-in at bootstrap. `verify-gate.js` reads the marker and never existence-checks a conditional or optional artifact.
+
 ### Added
 
 - `/template-init` briefs the Git-governance setup in a new item 4b (`docs/prompts/029-git-governance-in-bootstrap.md`, issue #59): it checks for `develop` and the pre-commit hooks read-only, hands the fixes to `/git-governance:git-check` as a human task, and records in `/docs/status.md` and in the final report whether branch protection is enforced or behavioral only. `CLAUDE.md` and `AGENTS.md` no longer claim the protection script always works: on a private Free-plan repository the rulesets API answers 403.

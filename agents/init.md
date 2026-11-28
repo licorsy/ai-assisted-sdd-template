@@ -1,9 +1,9 @@
 ---
 title: "Template Init Prompt"
 doc_type: instruction
-description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, handbook stub, risk register, governance stub, telemetry ledger, changelog reset) with valid frontmatter, verify Spec Kit presence without installing anything, brief the Git-governance setup (develop branch, hooks, merge settings, branch protection or behavioral-only) without applying it, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
+description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, changelog reset) with valid frontmatter, verify Spec Kit presence without installing anything, brief the Git-governance setup (develop branch, hooks, merge settings, branch protection or behavioral-only) without applying it, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
 status: active
-version: "1.17"
+version: "1.18"
 created: 2026-07-13
 updated: 2026-11-28
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, documentation-metadata-standard, role-
 
 Changelog of this document:
 
+- v1.18: no handbook stub (the project's `README.md` is the entry point, listed as a human action since init never overwrites it); the telemetry ledger is opt-in, with skip as the recommended choice (roadmap v3.37, issue #72).
 - v1.17: new step 4b briefs the Git-governance setup through `/git-governance:git-check` (develop branch, pre-commit hooks, merge settings, branch protection), and `/docs/status.md` plus the final report record whether protection is enforced or behavioral only (`docs/prompts/029-git-governance-in-bootstrap.md`, issue #59).
 - v1.16: `CHANGELOG.md` row resets an inherited template changelog to a header plus an empty `[Unreleased]` before recording the bootstrap, the one confirmed exception to never-overwrite; `release-integrity` abstains until the project's first tag (`docs/prompts/028-fix-generated-project-release-integrity.md`, issue #84).
-- v1.15: step 4 only reports `specify version`, and the human records it in `/docs/status.md` (Spec Kit is installed after init, and a second run is a no-op); the Spec Kit tag lives only in operation manual Step 1; a generated project deletes ADRs 0002-0005 and starts at 0001 (prompt 026).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -50,13 +50,14 @@ Each artifact carries valid frontmatter per `docs/manuals/documentation-metadata
 
 | Artifact | Content |
 | --- | --- |
-| `/docs/status.md` | `doc_type: status-artifact`. Records: what is being brought (unset until the orchestrator's Step 0 asks), starting condition (from step 1), roadmap path (unset until the orchestrator's Step 0 asks), interaction level (unset, default full-gate), phase-exit brief format (unset, default free-prose), telemetry-ledger adoption (unset until the `docs/telemetry/` row below is answered, asked in the `docs/manuals/operation-manual.md` Step 18 human-interaction format; default: scaffold now), GitHub tracking-issue and Project-board URLs (unset until item 4a below records them), Git governance (unset until item 4b below records it: `enforced`, `behavioral only` or `pending`), current phase: `Phase 0 - Foundation`, blockers: none, next step: run the orchestrator. |
+| `/docs/status.md` | `doc_type: status-artifact`. Records: what is being brought (unset until the orchestrator's Step 0 asks), starting condition (from step 1), roadmap path (unset until the orchestrator's Step 0 asks), interaction level (unset, default full-gate), phase-exit brief format (unset, default free-prose), telemetry-ledger adoption (unset until the `docs/telemetry/` row below is answered, asked in the `docs/manuals/operation-manual.md` Step 18 human-interaction format; default: skip), GitHub tracking-issue and Project-board URLs (unset until item 4a below records them), Git governance (unset until item 4b below records it: `enforced`, `behavioral only` or `pending`), current phase: `Phase 0 - Foundation`, blockers: none, next step: run the orchestrator. |
 | `/docs/adr/0000-adr-template.md` | `doc_type: adr`, `status: draft`. A blank ADR scaffold (Context / Decision / Status / Consequences) for the project's future decisions. Never overwrite or renumber ADRs already present in `docs/adr/` (this template ships `0002`-`0005` as its own decisions; a generated project deletes them, per the keep/replace table in `README.md`, and numbers its first ADR `0001`); the worked-example ADR in `docs/manuals/examples/` stays untouched. |
-| `/docs/handbook.md` | `doc_type: status-artifact`, `status: draft`. A stub with the sections the roadmap expects the handbook to grow (project summary, links to status/risks/ADRs/plan). |
 | `/docs/risks.md` | `doc_type: governance`, `status: draft`. An empty risk-register scaffold (risk / likelihood / impact / mitigation / owner table) - roadmap Phase 0 requires an initial risk register and the flattened `/docs/risks.md` is its canonical location. |
 | `/docs/governance.md` | `doc_type: governance`, `status: draft`. A document-ownership/decision-rights stub - roadmap Phase 0 Activity 8 and Phase 0's Generated-artifacts list both name it. |
-| `docs/telemetry/` | README + empty `sessions.jsonl` + `session-entry.schema.json`, copied from [`docs/references/telemetry-template/`](../docs/references/telemetry-template/). Default-scaffolded, not mandatory - first ask a Step 18 choice, "A) Scaffold `docs/telemetry/` now - recommended" / "B) Skip - state why", and record the answer in `/docs/status.md` so the decision stays traceable. |
+| `docs/telemetry/` | README + empty `sessions.jsonl` + `session-entry.schema.json`, copied from [`docs/references/telemetry-template/`](../docs/references/telemetry-template/). Opt-in - first ask a Step 18 choice, "A) Skip for now - recommended; adopt later from the template when session metrics are wanted" / "B) Scaffold `docs/telemetry/` now", and record the answer in `/docs/status.md` so the decision stays traceable. |
 | `CHANGELOG.md` reset + entry | If `CHANGELOG.md` still opens with this template's intro line ("All notable changes to this template"), replace the whole file with `# Changelog`, a one-line intro naming the project, the Keep a Changelog format line, and an empty `## [Unreleased]`: the template's released sections describe the template, and a project that keeps them fails `release-integrity` once it has tags (issue #84). Any other `CHANGELOG.md` is the project's own and is never reset. Then append an `### Added` line recording the bootstrap under `[Unreleased]` - only if no bootstrap entry already exists. A second run finds the template intro gone and the bootstrap line present, so it skips both. `release-integrity.yml` abstains while the repository has no tag, and starts enforcing with the project's first tag. |
+
+`README.md` is not in the table: init never overwrites it, and the template's README describes the template. List "rewrite `README.md` as the project's entry point - what, why, how to run it, where the status is, how to contribute (roadmap Phase 0)" under **human actions needed**, unless the README no longer opens with the template's own title.
 
 ### 4. Verify Spec Kit - report, don't install
 
