@@ -3,9 +3,9 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.35"
+version: "3.36"
 created: 2024-07-04
-updated: 2026-11-19
+updated: 2026-11-28
 language: en
 id: roadmap
 tags: [roadmap, lifecycle, greenfield, brownfield, phase-gates]
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
+- v3.36: Phase 0 and Phase 2 artifact lines name `/docs/risks.md` and `/docs/governance.md`, not the template's examples; Phase 5 Activity 6a runs once per feature; operating rule 6 escalates to independent review where each phase\'s Validation note requires it, and Activity 6a runs after every task has passed steps 1-8 (prompt 026).
 - v3.35: Phase 5's done list gains `/speckit-converge` reporting `Converged` (docs-consistency audit of 2026-11-19).
 - v3.34: Spec Kit commands written as `/speckit-<command>`; Phase 3 Activity 9's recovery step installs a pinned Specify CLI; Phase 5 gains Activity 6a, `/speckit-converge` until `Converged` (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
-- v3.33: Spec Kit feature artifacts move from `.specify/specs/`, `.specify/plans/` and `.specify/tasks/` to `specs/[NNN-feature-name]/` (`spec.md`, `plan.md`, `tasks.md`), where Spec Kit 1.3.x actually writes them; clarifications live in the spec's own `## Clarifications` section; Phase 3 names the real core configuration files; Phase 3 instructions separate the product-level `docs/` from the per-feature `specs/`; Section 10's tree follows (`docs/prompts/024-fix-spec-kit-feature-paths.md`, issue #66).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -43,7 +43,7 @@ The system must remain generic, reusable, and process-oriented so it can be appl
 3. Every phase must produce artifacts that feed the next phase.
 4. Every important decision must be recorded in a durable document.
 5. Execute one phase and one task at a time.
-6. Validate acceptance criteria before progressing; escalate to independent review for significant or hard-to-reverse transitions (see `docs/manuals/operation-manual.md`, Step 14).
+6. Validate acceptance criteria before progressing; escalate to independent review where each phase's Validation note below requires it (see `docs/manuals/operation-manual.md`, Step 14).
 7. Documents are living memory and must be versioned with the repository.
 8. When information is missing or uncertain, record it and block progression until clarified.
 9. Prefer proven tools, libraries, and workflows over custom development unless a documented gap justifies building from scratch.
@@ -176,7 +176,7 @@ Create the minimum documentation, governance, and memory structure before starti
 
 - `handbook.md` is the project entry point.
 - `status.md` shows the current phase, blockers, the Step 0 startup choices, and next step - including which release cycle is in progress (the outer loop, Phase 8 re-entering Phases 1-7) alongside the current phase/step (the inner loop), since a single "current phase" field can't show both (`docs/manuals/operation-manual.md`, Step 14).
-- `docs/manuals/examples/risks.md` is consulted during discovery and planning.
+- `/docs/risks.md` is consulted during discovery and planning.
 - ADRs record architectural, operational, and tooling decisions.
 - The constitution (`.specify/memory/constitution.md`, produced in Phase 3) will define permanent guardrails for future work; Phase 0 only establishes the documentation and governance structure it lands in.
 
@@ -322,8 +322,8 @@ Transform the PRD into an executable plan with risks, dependencies, milestones, 
 
 - `plan.md` becomes the basis for architecture.
 - `backlog.md` guides future task decomposition. Keep a small status index at the top - release cycle | status (`candidate / decided / in-progress / delivered`) | link to the retrospective entry that recorded the decision - so next-cycle decisions stay scannable instead of existing only in retrospective prose. An index, not a duplicate: update it when a decision happens (Phase 8, activity 6), not a new table per release cycle.
-- `docs/manuals/examples/risks.md` influences architectural decisions.
-- `docs/manuals/examples/governance.md` defines decision rights and review checkpoints.
+- `/docs/risks.md` influences architectural decisions.
+- `/docs/governance.md` defines decision rights and review checkpoints.
 
 #### Phase 2 - Acceptance criteria / Done
 
@@ -495,7 +495,7 @@ During sprint execution, actual system assets are generated.
 4. Validate against the SPEC.
 5. Create or update tests.
 6. Run local validations.
-6a. Run `/speckit-converge` once the feature's tasks are implemented: it compares the code against the spec, plan, and tasks and appends any unbuilt work as new tasks. Implement those and repeat until it reports `Converged`.
+6a. Once per feature, after every one of its tasks has passed steps 1-8 (not per task), run `/speckit-converge`: it compares the code against the spec, plan, and tasks and appends any unbuilt work as new tasks. Implement those and repeat until it reports `Converged`.
 7. Submit to human checkpoint.
 8. Approve, correct, or reject.
 9. Record learnings.

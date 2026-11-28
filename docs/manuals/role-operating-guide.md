@@ -3,9 +3,9 @@ title: "Role Operating Guide — Product, Delivery, and All Lifecycle Roles"
 doc_type: manual
 description: "Single operating guide covering the project/product/product-owner surface and its extension to every other lifecycle role (architect, engineer, QA, DevOps, scrum master, stakeholder) for one person operating solo across the full roadmap."
 status: active
-version: "2.13"
+version: "2.14"
 created: 2024-07-04
-updated: 2026-11-19
+updated: 2026-11-28
 language: en
 id: role-operating-guide
 tags: [project-management, product-management, product-ownership, all-roles, solo-operator, role-switching, github-issues, scrum]
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, go-to-market, init]
 
 Changelog of this document:
 
+- v2.14: Section 13 item 4 runs the phase reviewer when the roadmap's Validation note requires it, not at every transition (prompt 026).
 - v2.13: the tooling table: the Product owner gets `/speckit-clarify`, `/speckit-tasks`, `/speckit-analyze`; the Developer gets `/speckit-converge` (docs-consistency audit of 2026-11-19).
 - v2.12: Spec Kit commands written as `/speckit-<command>`, the Claude Code skill syntax (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
-- v2.10: Section 13's outer-loop line now says **release cycle** rather than "increment/cycle"; operating principle 2's "small, testable increments" is the delivered-capability sense and is unchanged (`008-market-standard-vocabulary`).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -215,7 +215,7 @@ When something goes wrong and there is no one else to escalate to:
 1. Open `/docs/status.md`; confirm current phase, the Step 0 startup choices, and next step (project manager / scrum master hat).
 2. Do the work the current phase calls for, one role at a time, naming the hat (see Section 7).
 3. Before closing a task, run the relevant Definition of Done checks from Section 11.
-4. For any phase-gate or hard-to-reverse decision, run `agents/phase-reviewer.md` in a fresh context before approving the transition (stakeholder hat).
+4. When the roadmap phase's own Validation note (`docs/strategy/roadmap.md`, "Phase N - Validation") requires an independent review, run `agents/phase-reviewer.md` in a fresh context before approving the transition (stakeholder hat).
 5. Update `/docs/status.md` and `CHANGELOG.md` before ending the session; if the project has adopted `docs/telemetry/` (`docs/references/telemetry-template/`), append the session's entry to `docs/telemetry/sessions.jsonl` in the same step.
 
 ---

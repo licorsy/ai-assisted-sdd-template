@@ -3,9 +3,9 @@ title: "Documentation Metadata Standard"
 doc_type: instruction
 description: "Defines the mandatory YAML frontmatter schema for every Markdown documentation file and roadmap-generated artifact in this repository, and the rule for applying it whenever such a file is created or materially updated."
 status: active
-version: "1.31"
+version: "1.32"
 created: 2026-07-07
-updated: 2026-11-19
+updated: 2026-11-28
 language: en
 id: documentation-metadata-standard
 tags: [frontmatter, metadata, documentation-standard, retrieval, rag, diataxis]
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, adr-0001-documentation-and-governance-model
 
 Changelog of this document:
 
+- v1.32: states the Diataxis commitment itself (the example ADR-0001 only illustrates it); the governance row names `/docs/` paths; catalog `lastreviewed` also moves on entry removal; Section 5 heading drops "and ADR-0001" (prompt 026).
 - v1.31: `spec-kit-artifact` covers `specs/**/*.md` as well as `.specify/**/*.md`, and Sections 1 and 7's scope lines name `specs/` (docs-consistency audit of 2026-11-19).
 - v1.30: Section 7's Phase 3 and Phase 4 Spec Kit rows name `specs/[NNN-feature-name]/` (`spec.md`, `plan.md`, `tasks.md`), where Spec Kit 1.3.x writes them, instead of `.specify/specs/` and `.specify/plans/`; `clarifications.md` leaves the table, since `/speckit.clarify` writes into the spec itself (`docs/prompts/024-fix-spec-kit-feature-paths.md`, issue #66).
-- v1.29: Section 2.1 gains a sentence distinguishing a mechanical-only edit (citation fix, cross-reference renumbering) from a guidance change: the former still bumps `version` but doesn't require a matching changelog entry. A cross-repo documentation audit found 14 of the 16 documents in this repository that keep a body changelog with `version:` ahead of their own newest changelog entry, with no rule or written policy distinguishing the two cases.
 - Older entries: see `git log --follow` on this file.
 
 ---
@@ -94,10 +94,10 @@ Add when meaningful:
 | `prompt` | `docs/prompts/` | Change-as-prompt records kept as flat reference material - `draft`/`active` prompts describe changes in flight, `archived`/`deprecated` ones are historical. No physical lifecycle subfolder; `status` alone conveys lifecycle stage. See Section 4.1. |
 | `template` | `docs/prompts/`; the worked-example PRFAQ scaffold stays at `docs/manuals/examples/` | Same physical location as `prompt` in `docs/prompts/`; `doc_type` distinguishes a reusable blank scaffold from a prompt with real content. |
 | `tool-catalog` | `docs/manuals/` | Single lean file (`docs/manuals/tool-library-catalog.md`), not one file per tool; entry schema is defined inside the file itself. |
-| `governance` | `docs/manuals/examples/` (this template's own worked examples); `/docs/` root in a generated project (`docs/manuals/examples/governance.md`, `docs/manuals/examples/risks.md`, scaffolded by `agents/init.md`) | Decision rights, risk register. |
+| `governance` | `docs/manuals/examples/` (this template's own worked examples); `/docs/` root in a generated project (`/docs/governance.md`, `/docs/risks.md`, scaffolded by `agents/init.md`) | Decision rights, risk register. |
 | `adr` | `docs/adr/*.md` (real ADRs); the worked-example ADR stays at `docs/manuals/examples/` | Frontmatter `status` mirrors the ADR body's own `## Status` section: Accepted -> `active`, Proposed -> `draft`, Deprecated/Superseded -> `deprecated`. Keep the two in sync. |
 | `status-artifact` | `docs/handbook.md`, `docs/status.md`, `docs/STATE.md`, `docs/prompts/PROMPT-INDEX.md`, `docs/reports/PROPOSAL-TRACKING.md` (`CHANGELOG.md` is out of scope — see Section 1) | Frequently-updated living-memory docs. |
-| `product-doc` | `docs/*.md`, `docs/references/**/*.md`, `docs/reports/*.md` (external improvement reports; `docs/reports/PROPOSAL-TRACKING.md` is `status-artifact` instead — see the row above), `docs/business/*.md` (future), plus `QUICKSTART.md` (see Section 1) | Diataxis-governed per ADR-0001; use `diataxis` to refine. |
+| `product-doc` | `docs/*.md`, `docs/references/**/*.md`, `docs/reports/*.md` (external improvement reports; `docs/reports/PROPOSAL-TRACKING.md` is `status-artifact` instead — see the row above), `docs/business/*.md` (future), plus `QUICKSTART.md` (see Section 1) | Diataxis-governed (Section 5); use `diataxis` to refine. |
 | `spec-kit-artifact` | `specs/**/*.md` and `.specify/**/*.md` (future) | Spec Kit's own regenerable memory. Frontmatter here is best-effort: Spec Kit tooling may regenerate these files and could strip custom frontmatter. Do not treat this class as a hard guarantee. |
 
 ### 4.1 Prompt lifecycle state (no physical folder)
@@ -106,9 +106,9 @@ Add when meaningful:
 
 Historical note: versions of this standard through v1.1 mandated a `draft/active/archived/deprecated` subfolder under `asset/prompt-library/` that mirrored `status`, with a folder/status mismatch treated as a standard violation. That structure was removed in the repo-wide reorg that produced `agents/` and `docs/manuals/` + `docs/prompts/`.
 
-## 5. The `diataxis` field and ADR-0001
+## 5. The `diataxis` field
 
-`docs/manuals/examples/adr-0001-documentation-and-governance-model.md` (Accepted) commits `/docs` content to the Diataxis framework — tutorials, how-to guides, reference material, explanation — for RAG-friendly search. This standard does not compete with that decision: `doc_type: product-doc` identifies which files fall under `/docs`, and the optional `diataxis` field classifies which of the four Diataxis categories a given file belongs to. Files outside `/docs` (instructions, manuals, prompts, governance, ADRs, status artifacts) are not Diataxis-classified; `doc_type` alone is sufficient for them - the one exception is `QUICKSTART.md`, indexed as a `tutorial`.
+This standard commits `/docs` content to the Diataxis framework — tutorials, how-to guides, reference material, explanation — for RAG-friendly search; the illustrative `docs/manuals/examples/adr-0001-documentation-and-governance-model.md` shows how a generated project records the same choice as its own ADR. Within this standard: `doc_type: product-doc` identifies which files fall under `/docs`, and the optional `diataxis` field classifies which of the four Diataxis categories a given file belongs to. Files outside `/docs` (instructions, manuals, prompts, governance, ADRs, status artifacts) are not Diataxis-classified; `doc_type` alone is sufficient for them - the one exception is `QUICKSTART.md`, indexed as a `tutorial`.
 
 ## 6. Transformation rule for legacy pseudo-metadata
 
@@ -178,4 +178,4 @@ Enforcement is prompt-based for the checks below; a GitHub Action (`.github/work
 2. **Enum** — `doc_type` matches the file's actual location (Section 4); `status` is one of the four allowed values; for `adr`-typed files, frontmatter `status` matches the body's own `## Status` section.
 3. **Cross-reference** — every `related` entry resolves to another file's `id`.
 4. **No dangling paths** — any file path mentioned in the frontmatter or body still exists in the repository.
-5. **Tool-catalog freshness** — for `doc_type: tool-catalog` files, `lastreviewed` (file-level) is bumped to today whenever any cataloged entry is added, edited, or reconfirmed, even without a content edit to that entry's prose — it tracks the catalog's most recent review activity as a whole, not any single entry's freshness.
+5. **Tool-catalog freshness** — for `doc_type: tool-catalog` files, `lastreviewed` (file-level) is bumped to today whenever any cataloged entry is added, edited, removed, or reconfirmed, even without a content edit to that entry's prose — it tracks the catalog's most recent review activity as a whole, not any single entry's freshness.

@@ -3,9 +3,9 @@ title: "Operation Manual - Integrating Instructions Documents"
 doc_type: instruction
 description: "Operational guide for an AI-assisted software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.64"
+version: "3.65"
 created: 2024-07-04
-updated: 2026-11-19
+updated: 2026-11-28
 language: en
 id: operation-manual
 tags: [operating-model, phase-gates, governance, human-in-the-loop, living-documentation]
@@ -17,9 +17,9 @@ related: [orchestrator, roadmap, phase-reviewer, adversarial, doc-consistency, i
 
 Changelog of this document:
 
+- v3.65: Step 14 layer 3 points to the roadmap's per-phase Validation notes for when independent review is required; Step 10's "never skippable" covers the layers the current phase's Validation note requires (prompt 026).
 - v3.64: `specs/[NNN-feature-name]/` (feature artifacts) joins `.specify/` (Spec Kit's memory) in the Living memory and Spec Kit rows, Step 8, Step 9's frontmatter scope, the search rule and Step 15; `--no-model-invocation` becomes an option, with its cost for an orchestrator-driven session; the ci-security row says dependency review runs at `staging`/`main` PRs (docs-consistency audit of 2026-11-19).
 - v3.63: Step 1 installs the Specify CLI pinned to a release tag (v1.4.3, verified 2026-11-19) and adds the existing-project and upgrade commands; Step 2 drops the bare-URL `uvx`, offers `--no-model-invocation` as the Claude Code token-economy default and points other integrations to Spec Kit's own pages; Spec Kit commands are written `/speckit-<command>`; Steps 4-5 add `/speckit-converge` (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
-- v3.62: Step 2's Spec Kit commands switch from the removed `--ai` flag to `--integration <agent> --script sh`, with one sentence recording the rename and where the Claude integration installs its skills (`docs/prompts/023-fix-bootstrap-specify-flag-and-business-scope.md`, issue #57).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -254,7 +254,7 @@ After executing any non-trivial instruction:
 
 Trivial, obviously reversible, or explicitly pre-authorized actions (for example, re-reading a file, or a batch of steps the human already approved as a group) do not need to repeat this exchange for every single step - see Step 12a for the objective criteria that draw this line. When in doubt, summarize and ask.
 
-This carve-out has a formal expression: the session **interaction level**, chosen at startup alongside the starting condition and roadmap path (`agents/orchestrator.md`, Step 0, choice 4). **full-gate** keeps the exchange on every non-trivial instruction (the default); **phase-gate** keeps it only at phase entry/exit, hard-to-reverse or externally visible actions, and independent-review points; **autonomous-with-report** works through the phase's agreed scope and reports at checkpoints. Under every level, blocking on unresolved ambiguity (Step 6), human approval for phase transitions, and the Step 14 validation layers never become skippable - the level tunes confirmation frequency, never what requires approval.
+This carve-out has a formal expression: the session **interaction level**, chosen at startup alongside the starting condition and roadmap path (`agents/orchestrator.md`, Step 0, choice 4). **full-gate** keeps the exchange on every non-trivial instruction (the default); **phase-gate** keeps it only at phase entry/exit, hard-to-reverse or externally visible actions, and independent-review points; **autonomous-with-report** works through the phase's agreed scope and reports at checkpoints. Under every level, blocking on unresolved ambiguity (Step 6), human approval for phase transitions, and the Step 14 validation layers that the current phase's Validation note requires never become skippable - the level tunes confirmation frequency, never what requires approval.
 
 ## Step 11 - Prompt lifecycle workflow (draft -> active -> archived)
 
@@ -319,7 +319,7 @@ Layered validation model:
 
 1. **Self-check at the end of a phase** - the executing agent validates its own output against the phase's Acceptance Criteria / Done, Expected Result, and Generated Artifacts, as defined in the roadmap. This is necessary but not sufficient on its own, because the same reasoning that produced the artifact is checking it.
 2. **Adversarial merit review** - before a design locks in (recommended before Phase 3 exit; strongly recommended for any spec/plan touching security, payments, persistent data, external contracts, or new dependencies), run `agents/adversarial.md` to stress-test the spec or plan itself: fragile assumptions, error states, data lifecycle, contract and dependency risk. It asks "is the bar aimed at the right thing?", where layer 3 asks "was the bar met?". In Claude Code, this is the `adversarial-reviewer` subagent (`.claude/agents/adversarial-reviewer.md`); it proposes edits, never applies them.
-3. **Independent review** - for any phase transition that is significant (Phase 3 onward, or any phase whose output will be hard to reverse), run `agents/phase-reviewer.md` as a separate pass. It re-derives the phase's bar from the roadmap and checks the artifacts against it without reusing the executing agent's reasoning chain. In Claude Code, this is available as the `orchestrator-reviewer` subagent (`.claude/agents/orchestrator-reviewer.md`), which runs with a fresh, isolated context, a reasoning-tier model, and read-only tools so it can report but not fix.
+3. **Independent review** - the roadmap phase's own Validation note (`docs/strategy/roadmap.md`, "Phase N - Validation") decides when an independent review is required (for example, always before closing Phase 3, and before closing Phase 6 when the release has external or paying users); when it is, run `agents/phase-reviewer.md` as a separate pass. It re-derives the phase's bar from the roadmap and checks the artifacts against it without reusing the executing agent's reasoning chain. In Claude Code, this is available as the `orchestrator-reviewer` subagent (`.claude/agents/orchestrator-reviewer.md`), which runs with a fresh, isolated context, a reasoning-tier model, and read-only tools so it can report but not fix.
 4. **Human approval** - the human makes the final call on every phase transition. Independent review informs that decision; it does not replace it.
 5. **Automated checks where they exist** - linting, type-checking, unit and integration tests, and Spec Kit's own validations run before a phase is considered complete whenever the phase produces code or configuration. For a security-relevant increment, this layer also includes the P4 security-audit pattern, gated by the runtime trigger defined in `docs/manuals/prompt-engineering-guide.md`, Section 12 (a non-matching change records a one-line skip instead).
 6. **Claude Code review skills (optional, trigger-gated)** - skip is the default: `/code-review` and `/security-review` run only when their trigger holds, and a skipped trigger costs one line of evidence, not silence, mirroring `docs/manuals/prompt-engineering-guide.md`, Section 12.

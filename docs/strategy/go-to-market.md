@@ -3,9 +3,9 @@ title: "Go-to-Market Roadmap"
 doc_type: instruction
 description: "Optional, parallel roadmap for a product's commercial lifecycle - positioning, pricing, launch readiness, marketing, sales, retention, business retrospective - alongside, not merged into, roadmap.md's engineering lifecycle. Different actors, different cadence, and not every increment needs it."
 status: active
-version: "1.1"
+version: "1.2"
 created: 2026-07-19
-updated: 2026-08-06
+updated: 2026-11-28
 language: en
 id: go-to-market
 tags: [go-to-market, positioning, pricing, launch, marketing, sales, retention, business-roadmap]
@@ -17,6 +17,7 @@ related: [roadmap, operation-manual, role-operating-guide]
 
 Changelog of this document:
 
+- v1.2: cadence and gate rows say `release cycle` instead of the pre-split `increment`, and the Phase 7 retrospective mirrors a per-release-cycle one (prompt 026).
 - v1.0: Initial version - seven-phase parallel commercial roadmap (Positioning, Pricing & Packaging, Launch Readiness, Marketing, Sales, Customer Success & Retention, Business Retrospective), explicitly optional and not merged into the engineering roadmap - finding from a project generated from this template (prompt-061).
 
 ---
@@ -92,16 +93,16 @@ Invoke it when a product or a significant increment is heading toward real users
 - **Goal**: Close the commercial cycle the same way the engineering roadmap's Phase 8 closes an engineering cycle - with a recorded look back, not just forward momentum.
 - **Inputs**: Commercial metrics accumulated since the last retrospective - CAC, conversion rate, churn, revenue - and the retention/churn log from Phase 6.
 - **Activities**: Record what worked and what didn't, commercially; decide whether pricing, positioning, or the marketing/sales motion needs to change before the next cycle; name the next commercial priority.
-- **Generated artifacts**: A business retrospective note, mirroring the engineering roadmap's per-increment technical retrospective (`docs/strategy/roadmap.md` Phase 8, Activity 4) but scoped to commercial metrics.
+- **Generated artifacts**: A business retrospective note, mirroring the engineering roadmap's per-release-cycle technical retrospective (`docs/strategy/roadmap.md` Phase 8, Activity 4) but scoped to commercial metrics.
 - **Acceptance criteria / Done**: At least one recorded decision to keep, change, or retire a commercial practice - the same "no change is still a decision" discipline `docs/strategy/roadmap.md` Phase 8 already applies to the engineering process.
 
 ## 4. Relationship to the engineering roadmap
 
 | | Engineering roadmap | This roadmap |
 | --- | --- | --- |
-| Cadence | Per increment | Per launch or significant go-to-market event |
+| Cadence | Per release cycle | Per launch or significant go-to-market event |
 | Actors | Engineering/product roles | Commercial roles (marketing, sales, customer success) |
-| Gate | Every increment passes through it | Invoked only when the increment is customer-facing |
+| Gate | Every release cycle passes through it | Invoked only when the release cycle's increment is customer-facing |
 | Closing ritual | Phase 8 - Maintenance | Phase 7 - Business Retrospective |
 
 Neither roadmap owns the other. A project may run several engineering cycles between invocations of this roadmap, or invoke this roadmap's Phase 6/7 (retention, business retrospective) on a cadence independent of any single code increment.

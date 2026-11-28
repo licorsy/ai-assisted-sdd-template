@@ -3,9 +3,9 @@ title: "CLAUDE.md"
 doc_type: instruction
 description: "Claude Code's entry point for this repository: the always-on confirmation rule, the documentation metadata rule, and the pointers to the operation manual and governance plugins that own the full text of each."
 status: active
-version: "1.0.4"
+version: "1.0.5"
 created: 2026-07-30
-updated: 2026-11-19
+updated: 2026-11-28
 language: en
 id: claude-adapter
 owner: Alexandre Clemente
@@ -15,7 +15,7 @@ related: [agents-adapter, operation-manual, documentation-metadata-standard]
 
 # CLAUDE.md
 
-This repository is a living instance of the AI-assisted SDD template operating model. See `README.md` for the full document map.
+This repository is a living instance of the AI-assisted SDD template operating model. See the Document map at the top of `docs/manuals/operation-manual.md` for the full document map.
 
 ## Always-on rule
 

@@ -3,9 +3,9 @@ title: "Orchestrator Reviewer Prompt"
 doc_type: instruction
 description: "Independently review, test, and validate a completed roadmap phase's Acceptance Criteria / Done, Expected Result, and Generated Artifacts against the business software development roadmap, without reusing the executing agent's reasoning."
 status: active
-version: "1.2"
+version: "1.3"
 created: 2026-07-06
-updated: 2026-08-06
+updated: 2026-11-28
 language: en
 id: phase-reviewer
 tags: [review, validation, acceptance-criteria, independent-check]
@@ -17,6 +17,7 @@ related: [roadmap, operation-manual, adversarial, doc-consistency]
 
 Changelog of this document:
 
+- v1.3: Section 2 ties the release review to closing Phase 6, as the roadmap's Phase 6 Validation note states, instead of naming Phases 6 and 7 (prompt 026).
 - v1.1: doc-consistency-reviewer batch fix: `related:` gains `adversarial` and `doc-consistency`, both of which already listed this document in their own `related:` - the edge was one-directional (prompt-092).
 - v1.0: Initial version.
 
@@ -33,7 +34,7 @@ A reviewer that shares the executor's blind spots is not an independent check; i
 Run it whenever `docs/manuals/operation-manual.md`, Step 14, or the per-phase "Validation" note in `docs/strategy/roadmap.md` calls for independent review. As a minimum default:
 
 - Always before closing Phase 3 - Designing.
-- Always before any release with external or paying users (Phase 6 and Phase 7).
+- Always before closing Phase 6 when the release that Phase 7 deploys has external or paying users.
 - On request, for any phase, whenever the human is unsure the phase's own bar was actually met.
 - Never skip it solely to save time on a decision that would be expensive to reverse if wrong.
 

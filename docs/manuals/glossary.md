@@ -3,9 +3,9 @@ title: "Glossary"
 doc_type: manual
 description: "This operating model's vocabulary, stated in market-standard terms wherever one exists: the release cycle versus the Scrum Increment, the phase model named as Stage-Gate with each stage's agile equivalent, and the four delivery surfaces (Roadmap, Board, Backlog, Reports) mapped onto this repository's real artifacts. Exists so a reader who already knows Scrum, Kanban, or Stage-Gate does not have to learn a bespoke dialect first."
 status: active
-version: "1.3"
+version: "1.4"
 created: 2026-08-03
-updated: 2026-11-12
+updated: 2026-11-28
 language: en
 id: glossary
 tags: [glossary, vocabulary, stage-gate, scrum, delivery-surfaces, onboarding]
@@ -17,9 +17,9 @@ related: [roadmap, operation-manual, role-operating-guide]
 
 Changelog of this document:
 
+- v1.4: drops the go-to-market spelling exception, since the file stays and now says `release cycle` (prompt 026).
 - v1.3: the Board row's Phase 4 task artifact is `specs/[NNN-feature-name]/tasks.md`, where Spec Kit writes it, not `.specify/tasks/sprint-backlog.json` (`docs/prompts/024-fix-spec-kit-feature-paths.md`, issue #66).
 - v1.1: gains the body changelog this document was missing - it was the only file in `docs/manuals/` without one - and records that `docs/strategy/go-to-market.md` deliberately keeps the pre-split `increment` spelling until it leaves the repository, so the disagreement reads as intentional rather than as drift (`fix-verifier` pass).
-- v1.0: created (`008-market-standard-vocabulary`). Carries the `release cycle` / `Increment` split, the Stage-Gate declaration with each stage's agile equivalent, and the four delivery surfaces mapped onto this repository's real artifacts.
 
 ---
 
@@ -38,7 +38,7 @@ These were the same word until 2026-08-03, in adjacent bullets of the same file,
 
 Two places name the delivered capability where the sentence alone leaves it open, and are settled deliberately: Phase 6's goal ("ensure the increment behaves as expected") and the security trigger ("if the increment is security-relevant"). Both mean the shipped change — what gets tested, and what touches an authentication surface, is the capability, not the traversal. The identical trigger wording in `docs/manuals/prompt-engineering-guide.md`'s P4, `docs/manuals/operation-manual.md`'s `/security-review` row, and the visual overview's decision flowchart resolves the same way.
 
-**One file is deliberately not converted.** `docs/strategy/go-to-market.md` still says `increment` where it means a release cycle, in its cadence and gate rows. That is intentional, not an oversight: the file is slated to leave this repository for the Licorsy organization (`docs/prompts/009-prepare-go-to-market-separation.md`), and editing prose that is about to move buys nothing. Until it goes, treat its usage as the pre-split spelling — and expect `README.md` and `docs/manuals/operation-manual.md`, which state the same "not a gate every release cycle passes through" fact, to disagree with it in wording while agreeing in substance.
+`docs/strategy/go-to-market.md` kept the pre-split `increment` spelling in its cadence and gate rows while it was slated to leave this repository; since that plan was dropped (2026-11-28, `docs/prompts/026-fix-doc-audit-2026-11-28.md`), those rows say `release cycle` like the rest of the set.
 
 ## The phase model is Stage-Gate
 
