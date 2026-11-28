@@ -10,7 +10,7 @@ language: en
 id: documentation-metadata-standard
 tags: [frontmatter, metadata, documentation-standard, retrieval, rag, diataxis]
 owner: Alexandre Clemente
-related: [operation-manual, roadmap, adr-0001-documentation-and-governance-model, 0003-document-architecture, 0004-docs-category-directories]
+related: [operation-manual, roadmap, example-adr-0001-documentation-and-governance-model, 0003-document-architecture, 0004-docs-category-directories]
 ---
 
 # Documentation Metadata Standard
@@ -18,6 +18,7 @@ related: [operation-manual, roadmap, adr-0001-documentation-and-governance-model
 Changelog of this document:
 
 - v1.34: Section 7's artifact table follows the trimmed roadmap (v3.37, issue #72): `docs/handbook.md`, the Phase 1 references folded into `docs/prd.md`, `docs/references/backlog.md`, `data-model.md`, `integration-points.md` and `docs/task.md` leave; `docs/delivery-plan.md`, `docs/architecture.md`, Spec Kit's per-feature `data-model.md` and `contracts/`, and `docs/references/incidents/` enter.
+- v1.33: the `id` row names the `example-` prefix for worked examples under `docs/manuals/examples/`, so a generated project's own documents take the plain id (issue #60).
 - v1.32: states the Diataxis commitment itself (the example ADR-0001 only illustrates it); the governance row names `/docs/` paths; catalog `lastreviewed` also moves on entry removal; Section 5 heading drops "and ADR-0001" (prompt 026).
 - Older entries: see `git log --follow` on this file.
 
@@ -76,7 +77,7 @@ Add when meaningful:
 
 | Field | Type | Purpose |
 | --- | --- | --- |
-| `id` | kebab-case string | Stable identifier decoupled from filename or version; the target of `related` links, so links survive renames and version bumps. |
+| `id` | kebab-case string | Stable identifier decoupled from filename or version; the target of `related` links, so links survive renames and version bumps. A worked example under `docs/manuals/examples/` prefixes its id with `example-`, so a generated project's own document of the same name (for example its ADR-0001) takes the plain id. |
 | `tags` | array of strings | Free-form keywords for hybrid keyword+vector search and faceted filtering. |
 | `owner` | string | Who to ask about the doc (Dublin Core `creator`/`contributor`). |
 | `related` | array of `id` values | Graph-style retrieval expansion (Dublin Core `relation`) — for example, pulling in the roadmap when the orchestrator prompt is retrieved. Edges are directional, not required to be symmetric: list a document here when retrieving *this* file should pull it in; do not add a back-edge purely because another file points here. Hub documents (`docs/strategy/roadmap.md`, `docs/manuals/operation-manual.md`) are deliberately pointed *at* by many files without listing them all back. |
