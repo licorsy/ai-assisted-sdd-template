@@ -34,7 +34,7 @@ Documents without frontmatter show "—". Freshest source update: 2026-11-28.
 | [agents/orchestrator.md](../agents/orchestrator.md) | Orchestrator Prompt | instruction | active | 3.29 | 2026-11-28 |
 | [agents/phase-reviewer.md](../agents/phase-reviewer.md) | Orchestrator Reviewer Prompt | instruction | active | 1.3 | 2026-11-28 |
 | [agents/tool-discovery.md](../agents/tool-discovery.md) | Tool Hunter Prompt | instruction | active | 1.10 | 2026-11-19 |
-| [docs/adr/0002-audience-tier.md](adr/0002-audience-tier.md) | ADR-0002: Intended Adopter Tier | adr | active | 2.5 | 2026-08-06 |
+| [docs/adr/0002-audience-tier.md](adr/0002-audience-tier.md) | ADR-0002: Intended Adopter Tier | adr | active | 2.6 | 2026-11-28 |
 | [docs/adr/0003-document-architecture.md](adr/0003-document-architecture.md) | ADR-0003: Document architecture principles | adr | active | 1.6 | 2026-08-07 |
 | [docs/adr/0004-docs-category-directories.md](adr/0004-docs-category-directories.md) | ADR-0004: Category directories for docs/manuals/ content | adr | active | 1.7 | 2026-11-28 |
 | [docs/adr/0005-public-release.md](adr/0005-public-release.md) | ADR-0005: Public-mirror release via licorsy/ai-assisted-sdd-template | adr | active | 1.5 | 2026-08-06 |
