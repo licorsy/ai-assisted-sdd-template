@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- `.pre-commit-config.yaml`'s commented docs-governance entry now points at the published `docgov-changed` hook (`repo: https://github.com/licorsy/docs-governance`, `rev: v1.7.1`) instead of a `repo: local` block with a machine-specific path to docgov, which could never be committed (licorsy/git-governance#64, licorsy/docs-governance#64). Uncomment it in a generated project that has a `.docgov.config.js`.
+
 ## [1.4.0] - 2026-11-28
 
 ### Changed
