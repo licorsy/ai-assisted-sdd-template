@@ -3,7 +3,7 @@ title: "Role Operating Guide — Product, Delivery, and All Lifecycle Roles"
 doc_type: manual
 description: "Single operating guide covering the project/product/product-owner surface and its extension to every other lifecycle role (architect, engineer, QA, DevOps, scrum master, stakeholder) for one person operating solo across the full roadmap."
 status: active
-version: "2.14"
+version: "2.15"
 created: 2024-07-04
 updated: 2026-11-28
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, go-to-market, init]
 
 Changelog of this document:
 
+- v2.15: role tables follow the trimmed roadmap: `delivery-plan.md`, `architecture.md`, the backlog as GitHub Issues and Milestones, defects as `bug` Issues (roadmap v3.37, issue #72).
 - v2.14: Section 13 item 4 runs the phase reviewer when the roadmap's Validation note requires it, not at every transition (prompt 026).
 - v2.13: the tooling table: the Product owner gets `/speckit-clarify`, `/speckit-tasks`, `/speckit-analyze`; the Developer gets `/speckit-converge` (docs-consistency audit of 2026-11-19).
-- v2.12: Spec Kit commands written as `/speckit-<command>`, the Claude Code skill syntax (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -52,14 +52,14 @@ This document exists to make each hat-switch explicit rather than implicit, whic
 
 | Role | Owns | Primary artifact | Roadmap phase(s) where it leads |
 | --- | --- | --- | --- |
-| Project manager | Schedule, budget, dependencies, cross-phase risk | `/docs/plan.md`, `/docs/risks.md` | Phase 0, Phase 2, Phase 7 |
+| Project manager | Schedule, budget, dependencies, cross-phase risk | `/docs/delivery-plan.md`, `/docs/risks.md` | Phase 0, Phase 2, Phase 7 |
 | Product manager | Problem framing, value, prioritization, outcome alignment | `/docs/prd.md`, `/docs/business/market.md` | Phase 1 |
-| Product owner | Backlog order, acceptance criteria, definition of done | `/docs/references/backlog.md`, task acceptance criteria | Phase 3 (spec sign-off), Phase 4, Phase 6 |
-| Architect | System structure, technology choices, non-functional guarantees | `.specify/memory/constitution.md`, `/docs/references/data-model.md`, ADRs | Phase 3 |
+| Product owner | Backlog order, acceptance criteria, definition of done | The backlog in GitHub Issues and Milestones, task acceptance criteria | Phase 3 (spec sign-off), Phase 4, Phase 6 |
+| Architect | System structure, technology choices, non-functional guarantees | `.specify/memory/constitution.md`, `/docs/architecture.md`, ADRs | Phase 3 |
 | Software engineer / developer | Working code that matches the spec | Source code, tests | Phase 5 |
 | Scrum master | Cadence, flow, removing self-imposed blockers | `/docs/status.md`, sprint or Kanban board | All phases, as facilitator |
 | Stakeholder (proxy) | Business intent, priority tradeoffs, final acceptance | PRD sign-off, phase transition approvals | Phase 1, Phase 2, every phase-gate approval |
-| QA / quality assurance engineer | Test coverage, defect detection, release readiness | `/docs/references/test-report.md`, defect log | Phase 6 |
+| QA / quality assurance engineer | Test coverage, defect detection, release readiness | `/docs/references/test-report.md`, `bug` Issues | Phase 6 |
 | DevOps engineer | Build, release, environment, and operational reliability | CI/CD configuration, deployment scripts, monitoring setup | Phase 7, Phase 8 |
 
 ## 3. Resolving role conflicts among the product/delivery roles
@@ -165,14 +165,14 @@ This table gives the whole-team lens across all nine roles — which one leads o
 
 | Role | Tools |
 | --- | --- |
-| Project manager | GitHub Projects (roadmap and table views), `/docs/plan.md`, `/docs/risks.md` |
+| Project manager | GitHub Projects (roadmap and table views), `/docs/delivery-plan.md`, `/docs/risks.md` |
 | Product manager | Market/web research tools, `/docs/prd.md`, `/docs/business/market.md` |
-| Product owner | GitHub Issues, `/docs/references/backlog.md`, acceptance criteria templates, Spec Kit (`/speckit-clarify`, `/speckit-tasks`, `/speckit-analyze`) |
+| Product owner | GitHub Issues and Milestones, acceptance criteria templates, Spec Kit (`/speckit-clarify`, `/speckit-tasks`, `/speckit-analyze`) |
 | Architect | ADRs, diagramming (text-based, versioned), `.specify/memory/constitution.md`, Spec Kit (`/speckit-constitution`, `/speckit-specify`, `/speckit-plan`) |
 | Software engineer / developer | The coding agent, Spec Kit (`/speckit-implement`, `/speckit-converge`), version control, local test runner |
 | Scrum master | GitHub Projects board, `/docs/status.md`, `docs/references/retrospective.md` |
 | Stakeholder (proxy) | PRD, plan, and phase-gate summaries produced by the orchestrator prompt |
-| QA / quality assurance engineer | Automated test suite, `/docs/references/test-report.md`, defect log in GitHub Issues |
+| QA / quality assurance engineer | Automated test suite, `/docs/references/test-report.md`, `bug` Issues |
 | DevOps engineer | CI/CD pipeline configuration, deployment scripts, monitoring and alerting configuration, `CHANGELOG.md` |
 
 See `docs/manuals/operation-manual.md`, Step 15, for the general activity-to-tool mapping this table extends.
@@ -185,7 +185,7 @@ See `docs/manuals/operation-manual.md`, Step 15, for the general activity-to-too
 | Daily stand-up | A one-paragraph self-check at the start of a work session: what changed since last session, what is next, what is blocked |
 | Sprint review | Re-read the sprint goal against what was actually produced, in a separate step from producing it |
 | Retrospective | A short entry in `docs/references/retrospective.md` (the roadmap's Phase 8 artifact): what worked, what to change next cycle, and the process-review decision - `CHANGELOG.md` and `/docs/status.md` carry pointers to it, not the narrative itself (`docs/strategy/roadmap.md`, Phase 8, activities 4 and 4c) |
-| Backlog refinement | A recurring pass over `/docs/references/backlog.md`, wearing the product owner hat specifically, not blended into development work |
+| Backlog refinement | A recurring pass over the backlog in GitHub Issues and Milestones, wearing the product owner hat specifically, not blended into development work |
 
 ### 11. Definition of done, per role
 

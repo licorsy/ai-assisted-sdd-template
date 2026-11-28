@@ -3,7 +3,7 @@ title: "Quickstart"
 doc_type: product-doc
 description: "One-page, three-step on-ramp from clicking \"Use this template\" to the orchestrator proposing the first phase gate, for a first-time adopter who doesn't want to read the full operation manual before starting."
 status: active
-version: "1.5"
+version: "1.6"
 created: 2026-07-24
 updated: 2026-11-28
 language: en
@@ -19,7 +19,7 @@ diataxis: tutorial
 Three steps from an empty repository to the orchestrator driving your first phase.
 
 1. **Use this template.** On GitHub, click "Use this template" → "Create a new repository."
-2. **Run `/template-init` in Claude Code.** It detects greenfield vs. brownfield, scaffolds only the Phase 0 artifacts that are missing (status, ADR template, handbook stub, risk register, governance stub, telemetry ledger, changelog reset), briefs the Git-governance setup (`develop`, hooks, branch protection), and never overwrites anything except the template's own changelog history — safe to re-run.
+2. **Run `/template-init` in Claude Code.** It detects greenfield vs. brownfield, scaffolds only the Phase 0 artifacts that are missing (status, ADR template, risk register, governance stub, optional telemetry ledger, changelog reset), briefs the Git-governance setup (`develop`, hooks, branch protection), and never overwrites anything except the template's own changelog history — safe to re-run.
 3. **Run `/orchestrator`.** It confirms what you're bringing and how you want to work (the Step 0 startup choices - see `agents/orchestrator.md`, Step 0), then drives the phase-gated work from there. Run `/orchestrator reset` any time to re-choose them.
 
 ## Starting from an existing codebase?
