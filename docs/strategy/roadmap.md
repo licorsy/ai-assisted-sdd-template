@@ -3,7 +3,7 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.37"
+version: "3.38"
 created: 2024-07-04
 updated: 2026-11-28
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
+- v3.38: every Acceptance criteria / Done bullet names something a reviewer or a script can check (issue #73): one project-level Definition of Done in `governance.md`, a Definition of Ready for tasks entering Phase 5, the Phase 0 five-question cold read of `README.md`, measurable success metric and ISO/IEC 25010 non-functional targets in the PRD, sign-offs recorded with who, date and version, C4 diagrams and zero `[NEEDS CLARIFICATION]` markers in Phase 3, `FR-###` coverage in Phase 4, dependency review and secret scan in Phase 5, per-scenario results in Phase 6.
 - v3.37: generated artifacts trimmed and each one marked `required`, `conditional (trigger)` or `optional` (issue #72): `README.md` replaces the handbook as the entry point; the problem statement, requirements, MVP scope and alternatives become sections of `prd.md`; user stories live only in Spec Kit's `spec.md`; `market.md` is conditional on a commercial product; `docs/plan.md` becomes `docs/delivery-plan.md`; the backlog is GitHub Issues and Milestones, its release-cycle index moves to `status.md`; `data-model.md` and `integration-points.md` give way to Spec Kit's per-feature ones plus one `docs/architecture.md` (C4); `docs/task.md` is gone; the defect log is `bug` Issues; Phase 7 names the tag, release notes, deployment record and rollback steps; Phase 8 adds the incident postmortem; telemetry is opt-in.
 - v3.36: Phase 0 and Phase 2 artifact lines name `/docs/risks.md` and `/docs/governance.md`, not the template's examples; Phase 5 Activity 6a runs once per feature; operating rule 6 escalates to independent review where each phase\'s Validation note requires it, and Activity 6a runs after every task has passed steps 1-8 (prompt 026).
-- v3.35: Phase 5's done list gains `/speckit-converge` reporting `Converged` (docs-consistency audit of 2026-11-19).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -180,16 +180,16 @@ Each artifact is marked `required`, `conditional (trigger)` or `optional`; the s
 - `status.md` shows the current phase, blockers, the Step 0 startup choices, and next step - including which release cycle is in progress (the outer loop, Phase 8 re-entering Phases 1-7) alongside the current phase/step (the inner loop), since a single "current phase" field can't show both (`docs/manuals/operation-manual.md`, Step 14).
 - `/docs/risks.md` is consulted during discovery and planning.
 - ADRs record architectural, operational, and tooling decisions.
+- `governance.md` holds the project's single **Definition of Done**: the one quality bar every increment meets before it counts as done (Scrum Guide 2020). What varies per story is its acceptance criteria, written as Given/When/Then scenarios in Spec Kit's `spec.md`, not a definition of done per task. `agents/init.md` seeds it with: CI green on the pull request, including dependency review and secret scan; review approved; a test for every acceptance scenario in the slice; `CHANGELOG.md` and `status.md` updated; zero CRITICAL findings from `/speckit-analyze`; `/speckit-converge` reports `Converged`. The project may add to it, and records the change like any other governance decision.
 - The constitution (`.specify/memory/constitution.md`, produced in Phase 3) will define permanent guardrails for future work; Phase 0 only establishes the documentation and governance structure it lands in.
 
 #### Phase 0 - Acceptance criteria / Done
 
-- Documentation structure exists.
-- All base documents exist, even if simple.
-- There is a clear versioning and update convention.
-- The Step 0 startup choices are recorded.
-- If brownfield: the codebase inventory exists and gaps are named.
-- A new person can understand the project in up to 15 minutes.
+- Every Phase 0 `required` artifact exists, even if simple (`verify-gate.js --phase=0` reports `GATE PASS` where the project adopted it).
+- `governance.md` names the versioning and update conventions - Semantic Versioning, Keep a Changelog, Conventional Commits - and holds the project's Definition of Done.
+- The Step 0 startup choices are recorded in `status.md`.
+- If brownfield: the codebase inventory exists and names each gap.
+- Cold read: someone who has not worked on the project reads only `README.md` and answers five fixed questions - what it is, why it exists, how to run it, where the status is, how to contribute. Each question left unanswered is a defect in the README, not in the reader.
 
 #### Phase 0 - Expected result
 
@@ -259,16 +259,16 @@ Transform a raw problem, or an existing system's actual behavior, into a validat
 
 #### Phase 1 - Acceptance criteria / Done
 
-- Problem clearly described.
-- At least 3 alternatives considered.
-- Functional and non-functional requirements separated.
+- The PRD's problem statement names who has the problem, the pain, the evidence for it, and its impact, with at least one measurable success metric (baseline and target).
+- The PRD's alternatives section compares at least 3 options on stated criteria, with a dated source for each claim that rests on one.
+- Functional and non-functional requirements are separated. Each non-functional requirement sits under an ISO/IEC 25010 quality characteristic (performance efficiency, reliability, security, usability, maintainability, compatibility, portability, functional suitability) with a measurable target, so Phase 6 can verify it.
 - If brownfield: current-state and desired-state requirements separated.
-- MVP scope defined.
-- If commercial: market research completed with useful references.
-- Existing skills, agents, and libraries researched and documented.
+- MVP versus future scope is named in the PRD.
+- If commercial: `market.md` compares at least 3 existing solutions, with dated sources.
+- Existing skills, agents, and libraries researched and recorded in `/docs/references/build-vs-buy.md`.
 - Build-vs-adopt verdict recorded in `/docs/references/build-vs-buy.md` (Activity 10).
-- SDD tooling decision made and recorded as an ADR.
-- PRD approved for planning.
+- SDD tooling decision recorded as an ADR.
+- PRD sign-off recorded in `status.md`: who, date, and PRD version.
 
 #### Phase 1 - Expected result
 
@@ -324,11 +324,11 @@ Transform the PRD into an executable plan with risks, dependencies, milestones, 
 
 #### Phase 2 - Acceptance criteria / Done
 
-- A plan with milestones and a clear sequence exists.
-- Priority risks are registered with mitigation.
-- Critical dependencies are mapped.
-- Initial backlog is organized as GitHub Issues and Milestones.
-- There is agreement on what comes first.
+- `delivery-plan.md` lists the milestones in order and names the first one's scope and target date.
+- Every risk rated high in likelihood or impact in `risks.md` has a mitigation and an owner.
+- `delivery-plan.md` lists each critical dependency with what it blocks.
+- The initial backlog exists as GitHub Issues, with the first milestone's Issues assigned to it.
+- Sign-off on the first milestone recorded in `status.md`: who, date, and delivery-plan version.
 
 #### Phase 2 - Expected result
 
@@ -393,11 +393,12 @@ Define how the system will be built before implementation starts.
 
 #### Phase 3 - Acceptance criteria / Done
 
-- High-level architecture defined.
-- Development and review rules documented.
-- Significant decisions recorded in ADRs.
-- The SPEC is ready to become tasks - specific enough that Phase 4 can decompose it without inventing scope. Phase 3 does not generate the tasks themselves; Activity 12 above stops at the first technical plan on purpose, and `/speckit-tasks` runs in Phase 4.
-- No critical ambiguity remains open.
+- `docs/architecture.md` has a C4 context diagram and a C4 container diagram.
+- Code, test, and review conventions are written in the constitution (Activity 7).
+- The stack and the architectural pattern each have an ADR, as does any other decision that would be expensive to reverse.
+- Zero `[NEEDS CLARIFICATION]` markers remain in `spec.md`, so Phase 4 can decompose it without inventing scope. Phase 3 does not generate the tasks themselves; Activity 12 above stops at the first technical plan on purpose, and `/speckit-tasks` runs in Phase 4.
+- The Constitution Check in `plan.md` passes, and any violation is justified in its Complexity Tracking table.
+- If Activity 7a's trigger fired: `plan.md` has its `## Threat model` section.
 
 #### Phase 3 - Expected result
 
@@ -448,14 +449,16 @@ Turn the SPEC into small, clear, traceable tasks.
 - `specs/[NNN-feature-name]/tasks.md` becomes the implementation base. There is no project-level task file: it would restate Spec Kit's.
 - The current task slice or sprint backlog defines what enters the current round.
 - Acceptance criteria are used in review and testing.
+- The **Definition of Ready** is the entry bar for Phase 5, the counterpart of the Definition of Done in `governance.md`: a task without an ID, a story link, exact file paths and a named test is not picked up, it goes back to decomposition.
 - For a visual, filterable view of tasks (not just the flat-file artifact) - one Issue per task, a Project board grouped by phase for execution, a table view for filtering - see `docs/manuals/role-operating-guide.md`, Section 6 and Part III.
 
 #### Phase 4 - Acceptance criteria / Done
 
-- Tasks are small and clear.
-- Every task has a definition of done.
-- No major hidden dependencies remain.
-- Current round scope is defined.
+- Every task in `tasks.md` follows Spec Kit's format: an ID, the `[P]` marker where it can run in parallel, its story label, and an exact file path.
+- Definition of Ready: every task entering Phase 5 has an ID, a link to its story, exact file paths, and a named test (for a task whose output is not executable code, a named validation).
+- Every functional requirement (`FR-###`) in `spec.md` maps to at least one task, and every acceptance scenario to a test task.
+- `/speckit-analyze` reports zero CRITICAL findings.
+- The current round's scope is the set of tasks assigned to the current milestone.
 - If this is the project's first round: its scope is a walking skeleton (minimal vertical slice), not the entire system.
 
 #### Phase 4 - Expected result
@@ -515,12 +518,13 @@ During sprint execution, actual system assets are generated.
 
 #### Phase 5 - Acceptance criteria / Done
 
-- Implementation compiles or runs.
-- Minimum tests pass.
-- Code respects constitution and SPEC.
+- The increment meets the Definition of Done in `governance.md`.
+- CI is green on the pull request: lint, type-check where the stack has one, and tests.
+- Dependency review and secret scan are green on the pull request. Generated projects inherit both through `pr-checks.yml`, which calls `ci-security.yml`; dependency review runs on pull requests into `staging` and `main`.
+- `/speckit-analyze` reports no constitution violation.
 - `/speckit-converge` reports `Converged` for the feature (no unbuilt work left in `tasks.md`).
-- Explicit human checkpoint happened.
-- Changes were recorded.
+- The pull request approval is the recorded human checkpoint: approver and date are on the pull request.
+- `CHANGELOG.md` `[Unreleased]` and `status.md` are updated.
 - If this is the project's first release cycle: it is a working walking skeleton (minimal end-to-end vertical slice), not a big-bang implementation.
 
 #### Phase 5 - Expected result
@@ -572,10 +576,9 @@ Ensure the increment behaves as expected before moving on.
 
 #### Phase 6 - Acceptance criteria / Done
 
-- Task acceptance criteria met.
-- No critical defect remains open.
-- Minimum testing evidence exists.
-- Increment approved for integration or delivery.
+- `test-report.md` shows pass or fail for every acceptance scenario in the slice, and the measured value against each non-functional target checked this cycle.
+- No `bug` Issue marked critical remains open for the slice.
+- Approval for integration or delivery recorded in `status.md`: who and date.
 
 #### Phase 6 - Expected result
 
@@ -630,9 +633,9 @@ Integrate the increment into the main project flow safely.
 
 #### Phase 7 - Acceptance criteria / Done
 
-- Change integrated without breaking the main flow.
-- Minimum documentation updated.
-- Next steps identified.
+- Post-integration verification (Activity 5) passed: the pipeline's smoke test is green on the deployed version.
+- `CHANGELOG.md` has the version's section, its release notes are published, and `status.md` records the deployed version.
+- `status.md` lists the next steps, and every unchecked task in `tasks.md` is disclosed there with its reason (Activity 6).
 - The deploy ran from the pipeline, not by hand; environment definitions live as versioned IaC (tool recorded in an ADR).
 - Production promotion was human-approved; a tested rollback path to the previous version exists.
 - If the P6 observability trigger fired, the deployed service exposes the health endpoint its pipeline smoke test checks; if it did not, the skip is recorded in one line.
@@ -686,9 +689,9 @@ Keep the project understandable, auditable, and evolvable over time.
 
 #### Phase 8 - Acceptance criteria / Done
 
-- The project remains readable for new participants.
-- Decisions remain traceable.
-- The next cycle can start without relying on informal memory.
+- The Phase 0 cold read, repeated against the current `README.md`, still answers its five questions.
+- Every decision of the cycle is in an ADR, the PRD, or a GitHub Issue.
+- `status.md`'s release-cycle index names the next cycle and its starting phase.
 - The process review produced at least one recorded decision, and the next cycle's starting phase is named explicitly.
 
 #### Phase 8 - Expected result

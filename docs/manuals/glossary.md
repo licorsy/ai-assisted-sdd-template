@@ -3,7 +3,7 @@ title: "Glossary"
 doc_type: manual
 description: "This operating model's vocabulary, stated in market-standard terms wherever one exists: the release cycle versus the Scrum Increment, the phase model named as Stage-Gate with each stage's agile equivalent, and the four delivery surfaces (Roadmap, Board, Backlog, Reports) mapped onto this repository's real artifacts. Exists so a reader who already knows Scrum, Kanban, or Stage-Gate does not have to learn a bespoke dialect first."
 status: active
-version: "1.5"
+version: "1.6"
 created: 2026-08-03
 updated: 2026-11-28
 language: en
@@ -17,9 +17,9 @@ related: [roadmap, operation-manual, role-operating-guide]
 
 Changelog of this document:
 
+- v1.6: the Definition of Done is one project-level bar in `governance.md`, acceptance criteria stay per story in `spec.md`, and the Definition of Ready is named (roadmap v3.38, issue #73).
 - v1.5: the Release cycle, Roadmap, Board and Backlog rows follow the trimmed roadmap: `delivery-plan.md`, Spec Kit's `tasks.md` only, the backlog in GitHub Issues (roadmap v3.37, issue #72).
 - v1.4: drops the go-to-market spelling exception, since the file stays and now says `release cycle` (prompt 026).
-- v1.3: the Board row's Phase 4 task artifact is `specs/[NNN-feature-name]/tasks.md`, where Spec Kit writes it, not `.specify/tasks/sprint-backlog.json` (`docs/prompts/024-fix-spec-kit-feature-paths.md`, issue #66).
 
 ---
 
@@ -80,6 +80,6 @@ Two false friends worth naming, because both have been mistaken for the Reports 
 
 Recorded so a future reader does not re-propose renaming them:
 
-- **`Acceptance criteria / Done`** stays the *phase*-level heading. `definition of done` already exists here at *task* level. They are different scopes, and collapsing them into one term would lose the distinction. `docs/references/gate-verification-template/verify-gate.js` also parses sibling headings in that file.
+- **`Acceptance criteria / Done`** stays the *phase*-level heading. The `Definition of Done` is one *project*-level quality bar, in `/docs/governance.md`, that every increment meets (Scrum Guide 2020); what varies per story is its acceptance criteria, written as Given/When/Then scenarios in Spec Kit's `spec.md`. There is no definition of done per task. The `Definition of Ready` is the matching entry bar for a task entering Phase 5 (roadmap, Phase 4). These are different scopes, and collapsing them into one term would lose the distinction. `docs/references/gate-verification-template/verify-gate.js` also parses sibling headings in that file.
 - **`Epic`, `Story`, `Task`, `Milestone`, `sprint`, `Kanban`, `WIP`** are already the market's words and are used as such.
 - **No estimation scale** is defined anywhere in this model — not story points, not t-shirt sizes. Phase 2 says "estimate effort" and leaves the unit to the project. A generated project that wants story points adds them; nothing here needs renaming for it to.

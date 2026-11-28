@@ -3,7 +3,7 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.39"
+version: "1.40"
 created: 2026-07-31
 updated: 2026-11-28
 language: en
@@ -49,5 +49,6 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `028-fix-generated-project-release-integrity` | active | Closes issue #84: `/template-init` resets an inherited template `CHANGELOG.md` to an empty `[Unreleased]`, the README keep/replace table names it, and `check-release-integrity.js` abstains while the repository has no tag; then cuts and promotes `v1.3.1`. |
 | `029-git-governance-in-bootstrap` | active | Closes issue #59: `/template-init` item 4b briefs the Git-governance setup through `/git-governance:git-check` and records whether branch protection is enforced or behavioral only; the adapters stop claiming protection works on every plan. |
 | `030-trim-roadmap-artifacts` | active | Closes issue #72: the roadmap keeps one document per purpose (README, PRD with sections, delivery plan, architecture, Spec Kit's per-feature files, GitHub Issues for backlog and defects), every artifact is marked required, conditional or optional, and `verify-gate.js` reads the marker. |
+| `031-dod-dor-checkable-criteria` | active | Closes issue #73: one project-level Definition of Done in `governance.md`, a Definition of Ready for Phase 5, and Done bullets a reviewer or a script can check in every phase. |
 
 Historical note: the pre-2026-07-31 prompt archive (numbered up to `109` at the time the private source repository was archived) is not migrated here and is not indexed by this table — see `docs/adr/0005-public-release.md` and `docs/prompts/001-restart-prompt-archive-and-source-of-truth.md` for why.

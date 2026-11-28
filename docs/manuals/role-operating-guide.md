@@ -3,7 +3,7 @@ title: "Role Operating Guide — Product, Delivery, and All Lifecycle Roles"
 doc_type: manual
 description: "Single operating guide covering the project/product/product-owner surface and its extension to every other lifecycle role (architect, engineer, QA, DevOps, scrum master, stakeholder) for one person operating solo across the full roadmap."
 status: active
-version: "2.15"
+version: "2.16"
 created: 2024-07-04
 updated: 2026-11-28
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, go-to-market, init]
 
 Changelog of this document:
 
+- v2.16: Section 11 checks the single project-level Definition of Done in `governance.md` through role lenses, instead of defining one per role; Section 13 step 3 points to it (roadmap v3.38, issue #73).
 - v2.15: role tables follow the trimmed roadmap: `delivery-plan.md`, `architecture.md`, the backlog as GitHub Issues and Milestones, defects as `bug` Issues (roadmap v3.37, issue #72).
 - v2.14: Section 13 item 4 runs the phase reviewer when the roadmap's Validation note requires it, not at every transition (prompt 026).
-- v2.13: the tooling table: the Product owner gets `/speckit-clarify`, `/speckit-tasks`, `/speckit-analyze`; the Developer gets `/speckit-converge` (docs-consistency audit of 2026-11-19).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -187,9 +187,9 @@ See `docs/manuals/operation-manual.md`, Step 15, for the general activity-to-too
 | Retrospective | A short entry in `docs/references/retrospective.md` (the roadmap's Phase 8 artifact): what worked, what to change next cycle, and the process-review decision - `CHANGELOG.md` and `/docs/status.md` carry pointers to it, not the narrative itself (`docs/strategy/roadmap.md`, Phase 8, activities 4 and 4c) |
 | Backlog refinement | A recurring pass over the backlog in GitHub Issues and Milestones, wearing the product owner hat specifically, not blended into development work |
 
-### 11. Definition of done, per role
+### 11. Checking the Definition of Done, per role
 
-A task is not "done" until every role that would normally sign off has, even when they are the same person:
+The project has one Definition of Done, in `/docs/governance.md` (roadmap, Phase 0 - Artifacts instructions), and each story has its own acceptance criteria in `spec.md`. The lenses below are how each role checks an increment against both; a task is not "done" until every role that would normally sign off has, even when they are the same person:
 
 - **Product owner**: acceptance criteria are met, with evidence, not assumption.
 - **Software engineer**: the code runs, compiles, and passes local checks.
@@ -214,7 +214,7 @@ When something goes wrong and there is no one else to escalate to:
 
 1. Open `/docs/status.md`; confirm current phase, the Step 0 startup choices, and next step (project manager / scrum master hat).
 2. Do the work the current phase calls for, one role at a time, naming the hat (see Section 7).
-3. Before closing a task, run the relevant Definition of Done checks from Section 11.
+3. Before closing a task, check it against its story's acceptance criteria and the Definition of Done in `/docs/governance.md`, through the role lenses in Section 11.
 4. When the roadmap phase's own Validation note (`docs/strategy/roadmap.md`, "Phase N - Validation") requires an independent review, run `agents/phase-reviewer.md` in a fresh context before approving the transition (stakeholder hat).
 5. Update `/docs/status.md` and `CHANGELOG.md` before ending the session; if the project has adopted `docs/telemetry/` (`docs/references/telemetry-template/`), append the session's entry to `docs/telemetry/sessions.jsonl` in the same step.
 
