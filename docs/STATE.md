@@ -3,7 +3,7 @@ title: "Repository State"
 doc_type: status-artifact
 description: "Generated single-read snapshot of every living document's title, type, status, version, and freshness. Answers 'where are we?' without a directory sweep; excludes docs/prompts/ regardless of status (kept lean), plus README.md, CLAUDE.md, and AGENTS.md (root entry points, but not part of doc-scope.js's narrower ROOT_FILES this generator sources from)."
 status: active
-version: "42"
+version: "43"
 created: 2026-07-13
 updated: 2026-11-28
 language: en
@@ -40,7 +40,7 @@ Documents without frontmatter show "—". Freshest source update: 2026-11-28.
 | [docs/adr/0005-public-release.md](adr/0005-public-release.md) | ADR-0005: Public-mirror release via licorsy/ai-assisted-sdd-template | adr | active | 1.5 | 2026-08-06 |
 | [docs/manuals/agent-design-guide.md](manuals/agent-design-guide.md) | Agent Design Guide | manual | active | 1.5 | 2026-08-06 |
 | [docs/manuals/documentation-metadata-standard.md](manuals/documentation-metadata-standard.md) | Documentation Metadata Standard | instruction | active | 1.34 | 2026-11-28 |
-| [docs/manuals/examples/adr-0001-documentation-and-governance-model.md](manuals/examples/adr-0001-documentation-and-governance-model.md) | ADR-0001: Documentation and Governance Model | adr | active | 1.1 | 2026-07-08 |
+| [docs/manuals/examples/adr-0001-documentation-and-governance-model.md](manuals/examples/adr-0001-documentation-and-governance-model.md) | ADR-0001: Documentation and Governance Model | adr | active | 1.2 | 2026-11-28 |
 | [docs/manuals/examples/governance.md](manuals/examples/governance.md) | Governance — Project | governance | active | 1.2 | 2026-07-08 |
 | [docs/manuals/examples/risks.md](manuals/examples/risks.md) | Risk Register — Project | governance | active | 1.2 | 2026-07-28 |
 | [docs/manuals/examples/spec-prfaq-template.md](manuals/examples/spec-prfaq-template.md) | PRFAQ Template | template | active | 1.1 | 2026-07-31 |
