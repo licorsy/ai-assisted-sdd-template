@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-28
+
 ### Added
 
 - Closed 18 findings from a licorsy org-wide documentation-consistency audit run alongside `.github`, `git-governance`, `docs-governance`, and `platform-workflows` (`docs/prompts/021-fix-cross-repo-doc-audit-findings.md`). Includes a new `documentation-metadata-standard.md` §2.1 distinction between mechanical-only and guidance-change edits (the former no longer needs a matching changelog entry), an ADR-0003 checker-enumeration fix, a `.specify/` best-effort qualifier restored to Step 9 and both adapters, and a narrowed `facts`-pinned permission gloss matching the org's actual promotion-PR-open-autonomy policy. Two new `facts` pins added to `.docgov.config.js` for facts this batch found restated in 2+ files with nothing keeping the copies honest.
