@@ -3,9 +3,9 @@ title: "Governance — Project"
 doc_type: governance
 description: "Defines decision rights, review cadence, and phase-transition checkpoints for the project. Ships as this template's own worked example; replace with the consuming project's actual governance decisions."
 status: active
-version: "1.2"
+version: "1.3"
 created: 2026-07-04
-updated: 2026-07-08
+updated: 2026-11-28
 language: en
 id: governance
 tags: [governance, decision-rights, review-cadence, example-content]
@@ -32,6 +32,21 @@ related: [risks, operation-manual]
 - Status review: weekly (status.md), or after each significant phase transition.
 - ADR creation: whenever a significant architectural or tooling decision is made.
 - Changelog update: after every artifact-producing session.
+
+## Definition of Done
+
+One quality bar every increment meets before it counts as done (roadmap, Phase 0 - Artifacts instructions); per-story acceptance criteria live in each feature's `spec.md`.
+
+- CI green on the pull request, including dependency review and secret scan.
+- Review approved.
+- A test for every acceptance scenario in the slice.
+- `CHANGELOG.md` and `status.md` updated.
+- Zero CRITICAL findings from `/speckit-analyze`.
+- `/speckit-converge` reports `Converged`.
+
+## Versioning conventions
+
+Semantic Versioning, Keep a Changelog, Conventional Commits.
 
 ## Review checkpoints
 

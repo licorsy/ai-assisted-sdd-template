@@ -3,9 +3,9 @@ title: "Prompt Engineering Guide"
 doc_type: manual
 description: "Authoring-quality guide for the individual prompts written during roadmap work - specification anatomy, example-driven specs, labeled context blocks, priority tags, staged multi-step prompting, chain-of-thought scaffolds, targeted refinement, comment-driven development - plus a versioned starter library of reusable prompt patterns including a security-audit checklist, each with a runtime trigger mapping it to its roadmap phase."
 status: active
-version: "1.12"
+version: "1.13"
 created: 2026-07-14
-updated: 2026-11-19
+updated: 2026-11-28
 language: en
 id: prompt-engineering-guide
 tags: [prompt-engineering, prompt-patterns, authoring-quality, code-generation, security-audit, runtime-triggers]
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap]
 
 Changelog of this document:
 
+- v1.13: P8's findings feed the PRD's alternatives section, not `brainstorm.md`; P4's confirmed findings become `bug` Issues, not a defect log (roadmap v3.37, issue #72).
 - v1.12: Spec Kit commands written as `/speckit-<command>`, the Claude Code skill syntax (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - v1.10: P10's scratch-doc scope now says **release cycle**; P4's security trigger keeps `increment`, which means the delivered capability, matching `docs/strategy/roadmap.md` and the visual overview's identical wording (`008-market-standard-vocabulary`).
-- v1.9: P9 (v1.0 -> v1.1) is now a throwaway **surface** prototype, not only a taste prototype: its trigger covers information design (which facts belong on a surface, in what decomposition) alongside taste, since a surface whose taste is settled can still be wrong about what it shows. Gains a pitfall forbidding plausible invented numbers in a prototype. Section 12's trigger row updated in the same edit, as were `docs/strategy/roadmap.md` Activity 4 and the visual overview's flowchart node - the same P9 pair desynced once before, per v1.6 below (`006-absorb-local-notes-011-accepted-items`).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -268,7 +268,8 @@ LOOK FOR: [COMPETING SOLUTIONS, INDUSTRY APPROACHES, KNOWN PITFALLS]
 
 Brief the human (Step 18 rule 4): why this research matters now, the prompt above to
 paste into their tool of choice, and what to report back - findings feed
-docs/references/brainstorm.md, docs/business/market.md, and docs/references/build-vs-buy.md.
+the alternatives section of docs/prd.md, docs/business/market.md (commercial
+products only), and docs/references/build-vs-buy.md.
 ```
 
 ### P9 - Throwaway surface prototype (v1.1)
@@ -327,4 +328,4 @@ The library stays fast because **skip is the default**: a pattern runs only when
 | P9 throwaway surface prototype | Phase 1 - Discovery (also Phase 3 design exploration; fast-track exploratory build, roadmap.md §4.3) | The outcome is a surface (page, report, view, CLI output shape) whose taste **or** information design must be resolved | The work is purely backend/architectural with no user-facing surface |
 | P10 external-dependency research spike | Phase 5 - Development | The task integrates an unfamiliar or complex external API/dependency | The dependency is already well-understood or thoroughly documented |
 
-**P4 is the trigger with teeth.** The roadmap makes it a conditional Phase 6 activity ([roadmap.md](../strategy/roadmap.md), Phase 6): when the trigger fires, run the audit and feed confirmed findings - concrete exploit example required - into the defect log; when it does not, one skip line in the test evidence and move on. Rule of thumb: **if unsure whether the increment is security-relevant, it is.** Compliance-sensitive domains (personal data, financial records, regulated industries) should treat their domain rules as an additional item 12 on the P4 checklist rather than a separate pattern.
+**P4 is the trigger with teeth.** The roadmap makes it a conditional Phase 6 activity ([roadmap.md](../strategy/roadmap.md), Phase 6): when the trigger fires, run the audit and open each confirmed finding - concrete exploit example required - as a `bug` Issue; when it does not, one skip line in the test evidence and move on. Rule of thumb: **if unsure whether the increment is security-relevant, it is.** Compliance-sensitive domains (personal data, financial records, regulated industries) should treat their domain rules as an additional item 12 on the P4 checklist rather than a separate pattern.

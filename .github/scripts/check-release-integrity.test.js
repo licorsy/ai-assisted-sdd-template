@@ -7,7 +7,9 @@ const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const { parseDeclaredVersion, extractUnreleasedSection, checkReleaseIntegrity } = require('./check-release-integrity.js');
+const { parseDeclaredVersion, extractUnreleasedSection, abstainReason, checkReleaseIntegrity } = require('./check-release-integrity.js');
+
+const SCRIPT = path.join(__dirname, 'check-release-integrity.js');
 
 function git(root, args) {
   execFileSync('git', args, { cwd: root, stdio: 'ignore' });
@@ -149,4 +151,47 @@ test('a non-empty [Unreleased] is not flagged when the declared version has no t
   const problems = checkReleaseIntegrity(root);
   assert.strictEqual(problems.length, 1);
   assert.match(problems[0], /tag 'v1\.2\.0' does not exist/);
+});
+
+// Issue #84: a project created from the template inherits its dated CHANGELOG
+// sections but none of its tags. The check must abstain there, legibly, and
+// must start enforcing again with the first tag.
+function runScript(root) {
+  try {
+    const stdout = execFileSync('node', [SCRIPT], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GITHUB_STEP_SUMMARY: '' } });
+    return { code: 0, output: stdout };
+  } catch (error) {
+    return { code: error.status, output: `${error.stdout}${error.stderr}` };
+  }
+}
+
+test('a repository with no tag at all abstains, naming the reason', () => {
+  const root = makeFixtureRepo({ changelog: changelogDeclaring('1.2.0') });
+  assert.match(abstainReason(root), /no tag yet/);
+});
+
+test('a repository with any tag does not abstain', () => {
+  const root = makeFixtureRepo({ changelog: changelogDeclaring('1.2.0'), tag: 'v0.1.0' });
+  assert.strictEqual(abstainReason(root), null);
+});
+
+test('the script exits 0 and says it abstained on a freshly generated project with an inherited changelog', () => {
+  const root = makeFixtureRepo({ changelog: changelogDeclaring('1.2.0') });
+  const { code, output } = runScript(root);
+  assert.strictEqual(code, 0);
+  assert.match(output, /abstained/);
+});
+
+test('the script exits 0 and says it abstained after /template-init reset the changelog to [Unreleased] only', () => {
+  const root = makeFixtureRepo({ changelog: ['# Changelog', '', '## [Unreleased]', ''].join('\n') });
+  const { code, output } = runScript(root);
+  assert.strictEqual(code, 0);
+  assert.match(output, /abstained/);
+});
+
+test('once any tag exists, the script enforces again and fails on a missing declared tag', () => {
+  const root = makeFixtureRepo({ changelog: changelogDeclaring('1.2.0'), tag: 'v1.1.0' });
+  const { code, output } = runScript(root);
+  assert.strictEqual(code, 1);
+  assert.match(output, /tag 'v1\.2\.0' does not exist/);
 });

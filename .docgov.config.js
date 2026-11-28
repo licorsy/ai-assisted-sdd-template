@@ -144,8 +144,11 @@ module.exports = {
           'governance.md', 'docs/governance.md', '/docs/governance.md',
           'plan.md', 'docs/plan.md', '/docs/plan.md',
           'prd.md', 'docs/prd.md', '/docs/prd.md',
+          'delivery-plan.md', 'docs/delivery-plan.md', '/docs/delivery-plan.md',
+          'architecture.md', 'docs/architecture.md', '/docs/architecture.md',
+          'data-model.md', 'docs/references/incidents/YYYY-MM-DD-<slug>.md',
           'market.md', 'docs/business/market.md', '/docs/business/market.md',
-          'docs/task.md', 'tasks.md',
+          'docs/task.md', 'tasks.md', 'spec.md',
           'docs/references/retrospective.md',
           'docs/references/test-report.md', '/docs/references/test-report.md', 'test-report.md',
           'docs/references/build-vs-buy.md', '/docs/references/build-vs-buy.md', 'build-vs-buy.md',
@@ -163,6 +166,9 @@ module.exports = {
           // Caminho que nunca existe (o /speckit-clarify grava na própria spec),
           // mantido como citação histórica pelo prompt 024 (issue #66).
           '.specify/memory/clarifications.md',
+          // Nome de arquivo do repositório do Spec Kit (comando converge),
+          // citado no prompt 025, que é registro histórico congelado (issue #83).
+          'converge.md',
           '/docs/adr/0000-adr-template.md',
           // Referência futura a um ADR-0001 de um PROJETO GERADO por este
           // template - distinto de docs/manuals/examples/adr-0001-

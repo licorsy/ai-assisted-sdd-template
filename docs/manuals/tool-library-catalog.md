@@ -3,7 +3,7 @@ title: "Claude Tool Library Catalog"
 doc_type: tool-catalog
 description: "Single-file catalog of vetted, third-party Claude Code tools (Agents, Skills, Hooks, MCP servers, Commands) available for reuse across projects, so any roadmap activity needing a Claude-ecosystem capability can favor a proven, already-vetted tool over rebuilding it. Mode B's product frameworks/libraries (Phase 1, Activity 11a) go to the project's own build-vs-buy record instead, not here."
 status: active
-version: "2.9"
+version: "2.10"
 created: 2026-07-07
 updated: 2026-11-28
 language: en
@@ -18,9 +18,9 @@ lastreviewed: "2026-11-28"
 
 Changelog of this document:
 
+- v2.10: the docflow entry's coverage note says "README entry point", since the roadmap no longer has a handbook (roadmap v3.37, issue #72).
 - v2.9: Graphify is installed on the maintainer's machine, not for adopters; graphify and grilling entries scoped the same way; `lastreviewed` moves to 2026-11-28 for this edit (prompt 026).
 - v2.8: removes one third-party repository-infrastructure entry at the owner's request. Its idea (one idempotent command that applies this template's own repository-infrastructure templates) is tracked as [licorsy/git-governance#56](https://github.com/licorsy/git-governance/issues/56).
-- v2.6: `grilling` entry's dangling citation of prompt `085` (archived private-repo sequence) qualified as non-citable in this repository, per `docs/manuals/operation-manual.md` Step 12 rule 3 (`docs/prompts/003-close-restart-followon-drift.md`).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -94,7 +94,7 @@ Each cataloged tool is a level-3 heading with this fixed set of fields:
 - How to use: In Claude Code, `/plugin marketplace add EvolveHQ/docflow` then `/plugin install docflow@evolvehq`; run `/bootstrap` (or say "set up documentation-led conventions"). The bootstrap runs an interactive interview — pick a depth (express / guided / full), answer hard-to-reverse choices one at a time with recommended defaults, then sign off on the summarized plan before any files are written.
 - Vetting evidence: tested: unverified (169 commits and active tagged releases indicate real development, but no independent test/usage evidence beyond the repo itself) · validated: unverified (no third-party usage/testimonials found) · rating: 10 stars, 1 fork (GitHub, checked 2026-07-12) · last updated: v0.9.4 released 2026-07-03 (GitHub releases) · checked on: 2026-07-12
 - Security level: caution — MIT-licensed, actively maintained, and distributed as a proper Claude Code marketplace plugin with an interview-driven bootstrap that directly matches the "generate a Phase 0 scaffold from a short interview" need; but adoption is small (10 stars) and it is a single-org publisher with no independent testing/usage evidence.
-- Roadmap coverage: Phase 0 - Foundation, Activities 2 (documentation folder structure), 7 (ADR template + first ADR), and 8 (document ownership model, via `CONVENTIONS.md` status lifecycle + audit trail). Does not cover the handbook, status, changelog, or risk register artifacts.
+- Roadmap coverage: Phase 0 - Foundation, Activities 2 (documentation folder structure), 7 (ADR template + first ADR), and 8 (document ownership model, via `CONVENTIONS.md` status lifecycle + audit trail). Does not cover the README entry point, status, changelog, or risk register artifacts.
 - Status: candidate
 - Notes: Closest purpose-built match found for the "bootstrap a new SDD project" need, but partial — it covers only the ADR + conventions + folder-structure slice of Phase 0. Before adopting, weigh a convention clash: docflow imposes its own `AGENTS.md`/`CONVENTIONS.md`/`INDEX.md` layout and an ADR numbering/template scheme that differ from this repo's existing ADR format (`docs/adr/000X-*.md`) and the documentation-metadata standard.
 

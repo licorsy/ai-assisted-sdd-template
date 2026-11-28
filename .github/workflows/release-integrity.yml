@@ -31,6 +31,11 @@ name: Release integrity
 # required check that does so would block pull requests on a branch they have
 # not reached yet.
 #
+# Abstains, and says so, while the repository has no tag at all: a project
+# created from this template gets the files but none of the tags, and failed
+# here every day from day one. See
+# docs/prompts/028-fix-generated-project-release-integrity.md (issue #84).
+#
 # The job id must stay distinct from every other workflow's in this repository.
 # GitHub derives a check's context from the job's `name:`, falling back to the
 # job id, so five workflows that each called their only job `check` reported as

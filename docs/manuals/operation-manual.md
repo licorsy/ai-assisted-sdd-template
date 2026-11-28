@@ -3,7 +3,7 @@ title: "Operation Manual - Integrating Instructions Documents"
 doc_type: instruction
 description: "Operational guide for an AI-assisted software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.65"
+version: "3.66"
 created: 2024-07-04
 updated: 2026-11-28
 language: en
@@ -17,9 +17,9 @@ related: [orchestrator, roadmap, phase-reviewer, adversarial, doc-consistency, i
 
 Changelog of this document:
 
+- v3.66: the duplication rule's data-model example points to `docs/architecture.md`, since the project-level `docs/references/data-model.md` is gone; the retrieval row says README instead of handbook (roadmap v3.37, issue #72).
 - v3.65: Step 14 layer 3 points to the roadmap's per-phase Validation notes for when independent review is required; Step 10's "never skippable" covers the layers the current phase's Validation note requires (prompt 026).
 - v3.64: `specs/[NNN-feature-name]/` (feature artifacts) joins `.specify/` (Spec Kit's memory) in the Living memory and Spec Kit rows, Step 8, Step 9's frontmatter scope, the search rule and Step 15; `--no-model-invocation` becomes an option, with its cost for an orchestrator-driven session; the ci-security row says dependency review runs at `staging`/`main` PRs (docs-consistency audit of 2026-11-19).
-- v3.63: Step 1 installs the Specify CLI pinned to a release tag (v1.4.3, verified 2026-11-19) and adds the existing-project and upgrade commands; Step 2 drops the bare-URL `uvx`, offers `--no-model-invocation` as the Claude Code token-economy default and points other integrations to Spec Kit's own pages; Spec Kit commands are written `/speckit-<command>`; Steps 4-5 add `/speckit-converge` (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -422,7 +422,7 @@ Pick the reasoning structure that matches the shape of the problem.
 | Comparing several competing approaches before committing to one | Tree of Thought (ToT) | Explores multiple branches in parallel and exposes tradeoffs before a decision is locked in | Phase 1 - Discovery, alternative-approach brainstorming |
 | Executing a known, ordered procedure correctly | Chain of Thought (CoT) | Reduces skipped steps and arithmetic or sequencing errors in linear tasks | Phases 2, 4, and 5 - planning breakdowns, task decomposition, step-by-step implementation |
 | Checking a finished artifact against a fixed rubric | Checklist / rubric-grounded prompting | Anchors the model to explicit pass/fail criteria instead of open-ended judgment | Phase 6 - Testing, and the Reviewer Prompt |
-| Answering a natural-language question from existing documents | Retrieval-grounded prompting (read before answering) | Prevents confident but invented answers when the fact already exists in the repository | Step 13 above, and any status or handbook query |
+| Answering a natural-language question from existing documents | Retrieval-grounded prompting (read before answering) | Prevents confident but invented answers when the fact already exists in the repository | Step 13 above, and any status or README query |
 | Resolving a single open ambiguity with the human | Direct clarifying question, no chain-of-thought needed | The bottleneck is missing information, not reasoning depth | `/speckit-clarify`, and any blocked step under Step 6 |
 
 Do not apply Tree of Thought to a task that is really a checklist, and do not apply a checklist to a task that genuinely requires exploring unknown alternatives; mismatched technique is a common source of wasted effort.
@@ -451,7 +451,7 @@ This repository already contains manual governance and documentation files. If S
 
 Avoid split-brain documentation. If two files describe the same rule, reconcile them and keep only one canonical statement.
 
-This applies concretely to Spec Kit's own per-feature generated artifacts (their exact shape depends on the installed Spec Kit version — confirm against it rather than assuming): when one would duplicate an existing canonical `docs/` document, the `docs/` version stays authoritative, and the Spec Kit artifact becomes a pointer, a source-map/summary, or a feature-specific delta — never a verbatim second copy. For example, a feature's research notes should point back to `docs/references/build-vs-buy.md` rather than re-deriving it, and a feature's data-model artifact should record only what differs from `docs/references/data-model.md`, not restate it in full. See `docs/manuals/documentation-metadata-standard.md`'s scope section (Section 1) for the existing template-docs/`docs/`-artifacts/`.specify/` distinction this rule builds on.
+This applies concretely to Spec Kit's own per-feature generated artifacts (their exact shape depends on the installed Spec Kit version — confirm against it rather than assuming): when one would duplicate an existing canonical `docs/` document, the `docs/` version stays authoritative, and the Spec Kit artifact becomes a pointer, a source-map/summary, or a feature-specific delta — never a verbatim second copy. For example, a feature's research notes should point back to `docs/references/build-vs-buy.md` rather than re-deriving it, and a feature's `data-model.md` should record only that feature's entities, pointing to `docs/architecture.md` for the whole-system view rather than restating it. See `docs/manuals/documentation-metadata-standard.md`'s scope section (Section 1) for the existing template-docs/`docs/`-artifacts/`.specify/` distinction this rule builds on.
 
 ## Summary of the relationship between the components
 

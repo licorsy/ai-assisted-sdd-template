@@ -3,21 +3,21 @@ title: "ADR-0002: Intended Adopter Tier"
 doc_type: adr
 description: "Records the resolved adopter-tier decision - consultancy/agency, executed solo (2026-07-12) - the four candidate tiers considered, and the re-assessed status of each backlog item that had been blocked on it."
 status: active
-version: "2.5"
+version: "2.6"
 created: 2026-07-09
-updated: 2026-08-06
+updated: 2026-11-28
 language: en
 id: 0002-audience-tier
 tags: [adr, governance, audience-tier, decision-record, accepted]
 owner: Alexandre Clemente
-related: [adr-0001-documentation-and-governance-model, roadmap]
+related: [example-adr-0001-documentation-and-governance-model, roadmap]
 ---
 
 # ADR-0002: Intended Adopter Tier
 
 ## Status
 
-Accepted (2026-07-12). Amended 2026-07-28 (v2.0 → v2.2): frontmatter `status` corrected from a stale `draft`-like state to match this section's own already-Accepted body, and the "issue templates still not justified" bullet re-assessed against three issue templates that shipped since (`prompt-089`); re-confirmed with no further change (`prompt-090` (archived private-repo sequence, not a citable path in this repository)). Amended 2026-08-06 (v2.4 -> v2.5): the `spec-writer.md` deferral bullet gains the "not yet a citable path in this repository" anchor phrase, so a mechanical rule can recognize the deferral without a table row. Neither amendment changes the tier decision itself.
+Accepted (2026-07-12). Amended 2026-07-28 (v2.0 → v2.2): frontmatter `status` corrected from a stale `draft`-like state to match this section's own already-Accepted body, and the "issue templates still not justified" bullet re-assessed against three issue templates that shipped since (`prompt-089`); re-confirmed with no further change (`prompt-090` (archived private-repo sequence, not a citable path in this repository)). Amended 2026-08-06 (v2.4 -> v2.5): the `spec-writer.md` deferral bullet gains the "not yet a citable path in this repository" anchor phrase, so a mechanical rule can recognize the deferral without a table row. Amended 2026-11-28 (v2.5 -> v2.6): the `related` link follows the worked example's new `example-adr-0001-documentation-and-governance-model` id (issue #60). No amendment changes the tier decision itself.
 
 ## Context
 

@@ -45,19 +45,27 @@ function extractArtifactSection(roadmapContent, phase) {
   return bullets;
 }
 
-const CONDITIONAL_BULLET_RE = /^(if|optional)\b/i;
+// Every Generated-artifacts bullet in docs/strategy/roadmap.md carries a
+// marker after its subject: "<subject> - required", "- conditional (trigger)"
+// or "- optional". Only the subject (the text before the first " - ") is
+// read for the path; anything in the trailing parenthetical is commentary.
+const MARKER_RE = /\s-\s(required|conditional|optional)\b/i;
+const NOT_GUARANTEED_RE = /^(conditional|optional)$/i;
 
 function classifyBullet(bullet) {
-  if (CONDITIONAL_BULLET_RE.test(bullet)) {
+  const marker = bullet.match(MARKER_RE);
+  if (marker && NOT_GUARANTEED_RE.test(marker[1])) {
     return { checkable: false, target: bullet };
   }
 
-  const codeSpans = [...bullet.matchAll(CODE_SPAN_RE)].map((m) => m[1]);
+  const subject = marker ? bullet.slice(0, marker.index) : bullet;
+  const codeSpans = [...subject.matchAll(CODE_SPAN_RE)].map((m) => m[1]);
+  const startsWithSpan = subject.startsWith('`');
   const isSingleSpan = codeSpans.length === 1;
-  const hasAlternative = bullet.includes(' or ');
+  const hasAlternative = subject.includes(' or ');
   const hasPlaceholderOrWildcard = isSingleSpan && (codeSpans[0].includes('[') || codeSpans[0].includes('*'));
 
-  if (isSingleSpan && !hasAlternative && !hasPlaceholderOrWildcard) {
+  if (startsWithSpan && isSingleSpan && !hasAlternative && !hasPlaceholderOrWildcard) {
     return { checkable: true, target: codeSpans[0] };
   }
   return { checkable: false, target: bullet };
