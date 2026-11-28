@@ -1,7 +1,7 @@
 ---
 title: "ADR-0001: Documentation and Governance Model"
 doc_type: adr
-description: "Adopts Diataxis categories, ADRs, a handbook entry point, and a status snapshot as the documentation model, versioned in Git for RAG-friendly search. Ships as this template's own worked example ADR; a generated project should supersede or re-affirm it with its own decision."
+description: "Adopts Diataxis categories, ADRs, a README entry point, and a status snapshot as the documentation model, versioned in Git for RAG-friendly search. Ships as this template's own worked example ADR; a generated project should supersede or re-affirm it with its own decision."
 status: active
 version: "1.2"
 created: 2026-07-04
@@ -39,7 +39,7 @@ Adopt a documentation model combining:
 
 - Diataxis categories (tutorials, how-to, reference, explanation).
 - Architecture Decision Records (ADR) for all significant decisions.
-- A single `handbook.md` as the high-level entry point.
+- The project's `README.md` as the single high-level entry point.
 - A `status.md` as a lightweight, frequently updated project health snapshot.
 - All documents versioned in Git alongside the code, in a `/docs` folder.
 
