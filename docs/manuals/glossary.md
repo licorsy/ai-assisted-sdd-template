@@ -3,7 +3,7 @@ title: "Glossary"
 doc_type: manual
 description: "This operating model's vocabulary, stated in market-standard terms wherever one exists: the release cycle versus the Scrum Increment, the phase model named as Stage-Gate with each stage's agile equivalent, and the four delivery surfaces (Roadmap, Board, Backlog, Reports) mapped onto this repository's real artifacts. Exists so a reader who already knows Scrum, Kanban, or Stage-Gate does not have to learn a bespoke dialect first."
 status: active
-version: "1.4"
+version: "1.6"
 created: 2026-08-03
 updated: 2026-11-28
 language: en
@@ -17,9 +17,9 @@ related: [roadmap, operation-manual, role-operating-guide]
 
 Changelog of this document:
 
+- v1.6: the Definition of Done is one project-level bar in `governance.md`, acceptance criteria stay per story in `spec.md`, and the Definition of Ready is named (roadmap v3.38, issue #73).
+- v1.5: the Release cycle, Roadmap, Board and Backlog rows follow the trimmed roadmap: `delivery-plan.md`, Spec Kit's `tasks.md` only, the backlog in GitHub Issues (roadmap v3.37, issue #72).
 - v1.4: drops the go-to-market spelling exception, since the file stays and now says `release cycle` (prompt 026).
-- v1.3: the Board row's Phase 4 task artifact is `specs/[NNN-feature-name]/tasks.md`, where Spec Kit writes it, not `.specify/tasks/sprint-backlog.json` (`docs/prompts/024-fix-spec-kit-feature-paths.md`, issue #66).
-- v1.1: gains the body changelog this document was missing - it was the only file in `docs/manuals/` without one - and records that `docs/strategy/go-to-market.md` deliberately keeps the pre-split `increment` spelling until it leaves the repository, so the disagreement reads as intentional rather than as drift (`fix-verifier` pass).
 
 ---
 
@@ -33,7 +33,7 @@ These were the same word until 2026-08-03, in adjacent bullets of the same file,
 
 | Term | Means | Where you see it |
 | --- | --- | --- |
-| **Release cycle** | One bounded traversal of the phases that ships something. The *process instance* — "the third release cycle re-entered at Phase 2." | `status.md`'s current-position line, `backlog.md`'s status index, Phase 8's replanning activity, the outer loop |
+| **Release cycle** | One bounded traversal of the phases that ships something. The *process instance* — "the third release cycle re-entered at Phase 2." | `status.md`'s current-position line, `status.md`'s release-cycle index, Phase 8's replanning activity, the outer loop |
 | **Increment** | The working, usable capability a release cycle delivers. The *thing*, not the traversal. This is the Scrum Increment and was already correct. | Phase 5's expected result, Phase 6's acceptance criteria and expected result, Phase 7's goal and inputs |
 
 Two places name the delivered capability where the sentence alone leaves it open, and are settled deliberately: Phase 6's goal ("ensure the increment behaves as expected") and the security trigger ("if the increment is security-relevant"). Both mean the shipped change — what gets tested, and what touches an authentication surface, is the capability, not the traversal. The identical trigger wording in `docs/manuals/prompt-engineering-guide.md`'s P4, `docs/manuals/operation-manual.md`'s `/security-review` row, and the visual overview's decision flowchart resolves the same way.
@@ -66,9 +66,9 @@ Jira, Monday, and Asana all converged on the same four views. This model produce
 
 | Surface | Question it answers | This model's artifact |
 | --- | --- | --- |
-| **Roadmap / Timeline** | What comes when, by epic | `/docs/plan.md` (Phase 2) |
-| **Board** | What is in flight now | `docs/task.md` or `specs/[NNN-feature-name]/tasks.md` (Phase 4) |
-| **Backlog** | What has not started, ordered | `/docs/references/backlog.md`, with its release-cycle status index |
+| **Roadmap / Timeline** | What comes when, by epic | `/docs/delivery-plan.md` (Phase 2) |
+| **Board** | What is in flight now | `specs/[NNN-feature-name]/tasks.md` (Phase 4) |
+| **Backlog** | What has not started, ordered | GitHub Issues grouped by Milestone; the release-cycle index lives in `/docs/status.md` |
 | **Reports / Insights** | How the process is going | `/docs/status.md`, `docs/references/retrospective.md`, `docs/references/test-report.md`, and `docs/telemetry/sessions.jsonl` where a project adopted it |
 
 Two false friends worth naming, because both have been mistaken for the Reports surface:
@@ -80,6 +80,6 @@ Two false friends worth naming, because both have been mistaken for the Reports 
 
 Recorded so a future reader does not re-propose renaming them:
 
-- **`Acceptance criteria / Done`** stays the *phase*-level heading. `definition of done` already exists here at *task* level. They are different scopes, and collapsing them into one term would lose the distinction. `docs/references/gate-verification-template/verify-gate.js` also parses sibling headings in that file.
+- **`Acceptance criteria / Done`** stays the *phase*-level heading. The `Definition of Done` is one *project*-level quality bar, in `/docs/governance.md`, that every increment meets (Scrum Guide 2020); what varies per story is its acceptance criteria, written as Given/When/Then scenarios in Spec Kit's `spec.md`. There is no definition of done per task. The `Definition of Ready` is the matching entry bar for a task entering Phase 5 (roadmap, Phase 4). These are different scopes, and collapsing them into one term would lose the distinction. `docs/references/gate-verification-template/verify-gate.js` also parses sibling headings in that file.
 - **`Epic`, `Story`, `Task`, `Milestone`, `sprint`, `Kanban`, `WIP`** are already the market's words and are used as such.
 - **No estimation scale** is defined anywhere in this model — not story points, not t-shirt sizes. Phase 2 says "estimate effort" and leaves the unit to the project. A generated project that wants story points adds them; nothing here needs renaming for it to.

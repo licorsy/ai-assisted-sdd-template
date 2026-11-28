@@ -1,9 +1,9 @@
 ---
 title: "Template Init Prompt"
 doc_type: instruction
-description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, handbook stub, risk register, governance stub, telemetry ledger, changelog entry) with valid frontmatter, verify Spec Kit presence without installing anything, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
+description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, changelog reset) with valid frontmatter, verify Spec Kit presence without installing anything, brief the Git-governance setup (develop branch, hooks, merge settings, branch protection or behavioral-only) without applying it, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
 status: active
-version: "1.15"
+version: "1.19"
 created: 2026-07-13
 updated: 2026-11-28
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, documentation-metadata-standard, role-
 
 Changelog of this document:
 
-- v1.15: step 4 only reports `specify version`, and the human records it in `/docs/status.md` (Spec Kit is installed after init, and a second run is a no-op); the Spec Kit tag lives only in operation manual Step 1; a generated project deletes ADRs 0002-0005 and starts at 0001 (prompt 026).
-- v1.14: step 4 writes the reported `specify version` into `/docs/status.md` (docs-consistency audit of 2026-11-19).
-- v1.13: step 4's Spec Kit human task installs the Specify CLI pinned to a release tag (v1.4.3) instead of the bare Git URL, and the report records `specify version` (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
+- v1.19: the `/docs/governance.md` stub carries the versioning conventions and the seeded project-level Definition of Done (roadmap v3.38, issue #73).
+- v1.18: no handbook stub (the project's `README.md` is the entry point, listed as a human action since init never overwrites it); the telemetry ledger is opt-in, with skip as the recommended choice (roadmap v3.37, issue #72).
+- v1.17: new step 4b briefs the Git-governance setup through `/git-governance:git-check` (develop branch, pre-commit hooks, merge settings, branch protection), and `/docs/status.md` plus the final report record whether protection is enforced or behavioral only (`docs/prompts/029-git-governance-in-bootstrap.md`, issue #59).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -30,9 +30,9 @@ Turn "I just created a repository from this template" into a working Phase 0 sta
 
 ## The idempotency contract (read first)
 
-1. **Never overwrite.** An artifact that already exists is skipped and reported with the reason. If comparing would help the human (for example, an existing `docs/status.md` with a different shape), write `<name>.generated.md` beside it and report the pair - never replace the original.
+1. **Never overwrite.** An artifact that already exists is skipped and reported with the reason. One named exception: a `CHANGELOG.md` that still carries this template's own history is reset (see the `CHANGELOG.md` row in step 3), because that history describes the template, not the project, and only after the human confirms it in step 2. If comparing would help the human (for example, an existing `docs/status.md` with a different shape), write `<name>.generated.md` beside it and report the pair - never replace the original.
 2. **Second run is a no-op.** Running this procedure twice in a row must make the second run produce only the report, with every item listed as "skipped - already exists".
-3. **No installs, no git operations, no network.** Verify and report; the human executes anything with side effects beyond creating the files listed below.
+3. **No installs, no git operations, no network.** Read-only inspection (does a file or a local branch exist?) is allowed; anything that changes state is not. Verify and report; the human executes anything with side effects beyond creating the files listed below.
 
 ## Procedure
 
@@ -50,13 +50,14 @@ Each artifact carries valid frontmatter per `docs/manuals/documentation-metadata
 
 | Artifact | Content |
 | --- | --- |
-| `/docs/status.md` | `doc_type: status-artifact`. Records: what is being brought (unset until the orchestrator's Step 0 asks), starting condition (from step 1), roadmap path (unset until the orchestrator's Step 0 asks), interaction level (unset, default full-gate), phase-exit brief format (unset, default free-prose), telemetry-ledger adoption (unset until the `docs/telemetry/` row below is answered, asked in the `docs/manuals/operation-manual.md` Step 18 human-interaction format; default: scaffold now), GitHub tracking-issue and Project-board URLs (unset until item 4a below records them), current phase: `Phase 0 - Foundation`, blockers: none, next step: run the orchestrator. |
+| `/docs/status.md` | `doc_type: status-artifact`. Records: what is being brought (unset until the orchestrator's Step 0 asks), starting condition (from step 1), roadmap path (unset until the orchestrator's Step 0 asks), interaction level (unset, default full-gate), phase-exit brief format (unset, default free-prose), telemetry-ledger adoption (unset until the `docs/telemetry/` row below is answered, asked in the `docs/manuals/operation-manual.md` Step 18 human-interaction format; default: skip), GitHub tracking-issue and Project-board URLs (unset until item 4a below records them), Git governance (unset until item 4b below records it: `enforced`, `behavioral only` or `pending`), current phase: `Phase 0 - Foundation`, blockers: none, next step: run the orchestrator. |
 | `/docs/adr/0000-adr-template.md` | `doc_type: adr`, `status: draft`. A blank ADR scaffold (Context / Decision / Status / Consequences) for the project's future decisions. Never overwrite or renumber ADRs already present in `docs/adr/` (this template ships `0002`-`0005` as its own decisions; a generated project deletes them, per the keep/replace table in `README.md`, and numbers its first ADR `0001`); the worked-example ADR in `docs/manuals/examples/` stays untouched. |
-| `/docs/handbook.md` | `doc_type: status-artifact`, `status: draft`. A stub with the sections the roadmap expects the handbook to grow (project summary, links to status/risks/ADRs/plan). |
 | `/docs/risks.md` | `doc_type: governance`, `status: draft`. An empty risk-register scaffold (risk / likelihood / impact / mitigation / owner table) - roadmap Phase 0 requires an initial risk register and the flattened `/docs/risks.md` is its canonical location. |
-| `/docs/governance.md` | `doc_type: governance`, `status: draft`. A document-ownership/decision-rights stub - roadmap Phase 0 Activity 8 and Phase 0's Generated-artifacts list both name it. |
-| `docs/telemetry/` | README + empty `sessions.jsonl` + `session-entry.schema.json`, copied from [`docs/references/telemetry-template/`](../docs/references/telemetry-template/). Default-scaffolded, not mandatory - first ask a Step 18 choice, "A) Scaffold `docs/telemetry/` now - recommended" / "B) Skip - state why", and record the answer in `/docs/status.md` so the decision stays traceable. |
-| `CHANGELOG.md` entry | Append an `### Added` line recording the bootstrap under `[Unreleased]` - only if no bootstrap entry already exists. |
+| `/docs/governance.md` | `doc_type: governance`, `status: draft`. A document-ownership/decision-rights stub - roadmap Phase 0 Activity 8 and Phase 0's Generated-artifacts list both name it - plus the versioning conventions (Semantic Versioning, Keep a Changelog, Conventional Commits) and a `## Definition of Done` section seeded with the roadmap's default list: CI green on the pull request, including dependency review and secret scan; review approved; a test for every acceptance scenario in the slice; `CHANGELOG.md` and `status.md` updated; zero CRITICAL findings from `/speckit-analyze`; `/speckit-converge` reports `Converged` (roadmap, Phase 0 - Artifacts instructions). |
+| `docs/telemetry/` | README + empty `sessions.jsonl` + `session-entry.schema.json`, copied from [`docs/references/telemetry-template/`](../docs/references/telemetry-template/). Opt-in - first ask a Step 18 choice, "A) Skip for now - recommended; adopt later from the template when session metrics are wanted" / "B) Scaffold `docs/telemetry/` now", and record the answer in `/docs/status.md` so the decision stays traceable. |
+| `CHANGELOG.md` reset + entry | If `CHANGELOG.md` still opens with this template's intro line ("All notable changes to this template"), replace the whole file with `# Changelog`, a one-line intro naming the project, the Keep a Changelog format line, and an empty `## [Unreleased]`: the template's released sections describe the template, and a project that keeps them fails `release-integrity` once it has tags (issue #84). Any other `CHANGELOG.md` is the project's own and is never reset. Then append an `### Added` line recording the bootstrap under `[Unreleased]` - only if no bootstrap entry already exists. A second run finds the template intro gone and the bootstrap line present, so it skips both. `release-integrity.yml` abstains while the repository has no tag, and starts enforcing with the project's first tag. |
+
+`README.md` is not in the table: init never overwrites it, and the template's README describes the template. List "rewrite `README.md` as the project's entry point - what, why, how to run it, where the status is, how to contribute (roadmap Phase 0)" under **human actions needed**, unless the README no longer opens with the template's own title.
 
 ### 4. Verify Spec Kit - report, don't install
 
@@ -68,9 +69,28 @@ If `/docs/status.md` already records this choice, skip the question entirely and
 
 Otherwise: setting this up requires the GitHub API, which this procedure never touches directly - per the idempotency contract's "no installs, no git operations, no network," it is always a briefed human task, the same pattern item 4 above ("Verify Spec Kit - report, don't install") already uses. Ask a Step 18-style choice: "A) I'll walk you through setting up the GitHub tracking issue + Project board now - recommended" / "B) Skip - use `/docs/status.md` only." On (A), brief the numbered steps from `docs/manuals/role-operating-guide.md` Sections 14-15 (create the tracking Issue, paste the Section 17 checklist, create the Project, add the `Phase`/`Role` custom fields) and what to report back - report back explicitly includes the tracking-issue and Project-board URLs, so they can be recorded in `/docs/status.md` as clickable links (this is what makes `agents/orchestrator.md` Step 2's tracking-link rule satisfiable). Record the choice - and, on (B), the stated reason - in `/docs/status.md`.
 
+### 4b. Brief the Git-governance setup - report, don't apply
+
+If `/docs/status.md` already records Git governance as `enforced` or `behavioral only`, skip this item and report it under **skipped** ("already recorded").
+
+Otherwise, inspect read-only and report what is missing: whether a local `develop` branch exists, and whether `.git/hooks/pre-commit` and `.git/hooks/commit-msg` exist. A repository created from this template starts with `main` only, no hooks installed, and GitHub's default merge settings, none of which match the state the `git-governance` plugin expects.
+
+Then brief it as a human task, the same pattern items 4 and 4a use, because every fix changes state (`.git/hooks`, a pushed branch, remote GitHub settings):
+
+1. In Claude Code, run `/git-governance:git-check` (the plugin is enabled in `.claude/settings.json`). It audits the branch, the hooks, the merge settings and the branch protection, and offers each fix only after an explicit yes. It owns the expected state, so this procedure does not restate it.
+2. Without the plugin, the same fixes by hand: `git switch -c develop main && git push -u origin develop`; `pre-commit install && pre-commit install --hook-type commit-msg`; and `setup-branch-protection.sh <owner>/<repo>` from [licorsy/git-governance](https://github.com/licorsy/git-governance), which applies the rulesets and the merge settings.
+3. Report back whether the protection step succeeded.
+
+Two findings are expected and not defects:
+
+- **Private repository on a Free plan.** GitHub answers the rulesets API with HTTP 403, so protection cannot be enforced server-side. Protection is then **behavioral only**: every change goes through a pull request, and the local hooks are the only mechanical check. `git-check` reports this one gap, and it stays open until the plan changes or the repository goes public.
+- **Full `CLAUDE.md` with no `@AGENTS.md` import.** `git-check` flags this shape. In this template it is intended: `CLAUDE.md` and `AGENTS.md` are two thin, sync-enforced adapters, one per tool, by ADR-0003 principle 2 (`docs/adr/0003-document-architecture.md`). Do not replace `CLAUDE.md` with an import.
+
+Record the result in `/docs/status.md`: `enforced` (rulesets applied), `behavioral only` (the plan does not allow rulesets; name the reason), or `pending` (the human has not run it yet, which leaves it in **human actions needed**).
+
 ### 5. Report and hand off
 
-End with three lists: **created** (path + one-line purpose), **skipped** (path + reason), **human actions needed** (briefed per Step 18). Then hand off: in Claude Code, tell the human to run `/orchestrator`; in other tools, to load `agents/orchestrator.md` - its Step 0 records the startup choices this bootstrap left unset.
+End with three lists: **created** (path + one-line purpose), **skipped** (path + reason), **human actions needed** (briefed per Step 18). State on its own line whether branch protection is enforced, behavioral only, or still pending (item 4b). Then hand off: in Claude Code, tell the human to run `/orchestrator`; in other tools, to load `agents/orchestrator.md` - its Step 0 records the startup choices this bootstrap left unset.
 
 ## Scope boundaries
 

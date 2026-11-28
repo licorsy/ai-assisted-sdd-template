@@ -3,7 +3,7 @@ title: "Orchestrator Prompt"
 doc_type: instruction
 description: "Orchestrate the creation and evolution of a software product or platform as a generic AI-assisted development system, with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.28"
+version: "3.29"
 created: 2024-07-04
 updated: 2026-11-28
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, role-operating-guide]
 
 Changelog of this document:
 
+- v3.29: the source-of-truth list drops `/docs/handbook.md` for `README.md`, adds `/docs/prd.md`, `/docs/delivery-plan.md` and `/docs/architecture.md`; telemetry is opt-in at bootstrap (roadmap v3.37, issue #72).
 - v3.28: "never skippable" covers the Step 14 layers the current phase's Validation note requires; the end-of-phase checklist asks for independent review where the phase\'s Validation note requires it (prompt 026).
 - v3.27: the source-of-truth list gains `specs/[NNN-feature-name]/` (docs-consistency audit of 2026-11-19).
-- v3.26: the Spec Kit command list uses the Claude Code skill syntax `/speckit-<command>` and gains `/speckit-converge` (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -36,7 +36,8 @@ Use these files as source of truth and living memory:
 - `specs/[NNN-feature-name]/` (each feature's spec, plan and tasks)
 - `/docs/risks.md`
 - `/docs/adr/*.md`
-- `/docs/handbook.md`
+- `README.md` (the project entry point)
+- `/docs/prd.md`, `/docs/delivery-plan.md` and `/docs/architecture.md`
 - `/docs/status.md`
 - `docs/STATE.md` (the generated consolidated snapshot; read this first for "where are we?" - `docs/manuals/operation-manual.md`, Step 13)
 - `/docs/governance.md`
@@ -53,7 +54,7 @@ Current phase: [fill in the current phase, for example: Phase 1 - Discovery]
 
 Before confirming a phase, establish five choices. If this is not the first session, read them from `/docs/status.md` instead of asking again, unless the human wants to change them.
 
-1. **What is being brought** - ask: "What are you bringing - a problem with no solution yet, an idea, an already-thought-out solution, or a ready document (for example, a `problem-statement.md`)?" This does not create new activities; it just makes the existing entry point explicit. A problem or idea flows into Phase 1's "Initial problem, idea, or challenge" input; an already-thought-out solution or a ready document can still enter through Phase 1, or - if the roadmap path chosen in choice 3 below is fast-track - skip ahead into a lightweight Phase 3/5 pass per the roadmap document, section 4.3. Record the answer in `/docs/status.md`.
+1. **What is being brought** - ask: "What are you bringing - a problem with no solution yet, an idea, an already-thought-out solution, or a ready document (for example, a problem statement or a PRD)?" This does not create new activities; it just makes the existing entry point explicit. A problem or idea flows into Phase 1's "Initial problem, idea, or challenge" input; an already-thought-out solution or a ready document can still enter through Phase 1, or - if the roadmap path chosen in choice 3 below is fast-track - skip ahead into a lightweight Phase 3/5 pass per the roadmap document, section 4.3. Record the answer in `/docs/status.md`.
 2. **Starting condition** - ask: "Are we building a new project from an idea (greenfield), or bringing this operating model into an existing or already-in-production codebase (brownfield)?" Record the answer in `/docs/status.md`. See the roadmap document, section 3, for how this changes Phase 0 and Phase 1.
 3. **Roadmap path** - ask: "Do you want the full roadmap, a short path that explicitly skips named phases, or a fast-track path that starts from a solution or prototype and back-fills discovery and planning afterward?" Record the answer in `/docs/status.md`. See the roadmap document, section 4, for the path catalog and what each path defers versus skips permanently.
 4. **Interaction level** - ask: "How often should I stop for confirmation this session?" Record the answer in `/docs/status.md`; default to **full-gate** if unstated.
@@ -225,4 +226,4 @@ Never assume the next phase can start automatically. Ask for confirmation, wait 
 
 The offer to rotate sessions - Step 2's end-of-phase closing item (after either brief format), to summarize and start a fresh session - is not limited to phase boundaries: offer it at any point Step 1's "after executing" confirmation already fires for a non-trivial instruction, not only at phase gates.
 
-If the project has adopted `docs/telemetry/` (see `docs/references/telemetry-template/`; scaffolded by default at bootstrap per `agents/init.md`), append one session entry to `docs/telemetry/sessions.jsonl` as part of this same synchronization step - conditional on the directory actually existing, since a human who declined during bootstrap should not be silently re-enrolled.
+If the project has adopted `docs/telemetry/` (see `docs/references/telemetry-template/`; opt-in at bootstrap per `agents/init.md`), append one session entry to `docs/telemetry/sessions.jsonl` as part of this same synchronization step - conditional on the directory actually existing, since a human who declined during bootstrap should not be silently re-enrolled.

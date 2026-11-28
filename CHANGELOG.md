@@ -6,6 +6,28 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-28
+
+### Changed
+
+- Every phase's Acceptance criteria / Done bullet names something a reviewer or a script can check (`docs/prompts/031-dod-dor-checkable-criteria.md`, issue #73). The project has one Definition of Done in `docs/governance.md`, seeded by `/template-init`, instead of one per task; tasks entering Phase 5 meet a Definition of Ready; Phase 5 requires dependency review and secret scan green; non-functional requirements carry ISO/IEC 25010 targets that Phase 6 verifies; sign-offs are recorded with who, date and version.
+- The roadmap's generated artifacts are trimmed to one document per purpose, and every bullet is marked `required`, `conditional (trigger)` or `optional` (`docs/prompts/030-trim-roadmap-artifacts.md`, issue #72). `README.md` replaces the handbook; the problem statement, alternatives, requirements and MVP scope become sections of `prd.md`; user stories live only in Spec Kit's `spec.md`; `market.md` is conditional on a commercial product; `docs/plan.md` becomes `docs/delivery-plan.md`; the backlog and the defect log are GitHub Issues; Spec Kit's per-feature `data-model.md` and `contracts/` replace the project-level ones, next to a new `docs/architecture.md` (C4); `docs/task.md` is gone; telemetry is opt-in at bootstrap. `verify-gate.js` reads the marker and never existence-checks a conditional or optional artifact.
+
+### Added
+
+- `/template-init` briefs the Git-governance setup in a new item 4b (`docs/prompts/029-git-governance-in-bootstrap.md`, issue #59): it checks for `develop` and the pre-commit hooks read-only, hands the fixes to `/git-governance:git-check` as a human task, and records in `/docs/status.md` and in the final report whether branch protection is enforced or behavioral only. `CLAUDE.md` and `AGENTS.md` no longer claim the protection script always works: on a private Free-plan repository the rulesets API answers 403.
+
+### Fixed
+
+- `docgov` no longer reports `converge.md` in prompt 025 as a dead citation: it names a file in Spec Kit's repository, and the prompt is frozen history, so the target is allowlisted (issue #83).
+- The worked example ADR's `id` becomes `example-adr-0001-documentation-and-governance-model`, and the metadata standard names the `example-` prefix for files under `docs/manuals/examples/`, so a generated project's own ADR-0001 takes the plain id without a collision (issue #60, last residual).
+
+## [1.3.1] - 2026-11-28
+
+### Fixed
+
+- Projects created from the template no longer fail `release-integrity` every day from day one (`docs/prompts/028-fix-generated-project-release-integrity.md`, issue #84). `/template-init` resets an inherited `CHANGELOG.md` to an empty `[Unreleased]`, the README keep/replace table names the changelog, and `check-release-integrity.js` abstains, and says so, while the repository has no tag at all.
+
 ## [1.3.0] - 2026-11-28
 
 ### Added

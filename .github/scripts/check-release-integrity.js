@@ -109,6 +109,30 @@ function resolveRef(root, ref) {
   }
 }
 
+// A repository with no tag at all has never cut a release, so there is nothing
+// to hold `main` to. That is the state of every project created from this
+// template: "Use this template" copies files, not tags. Before this guard, a
+// generated project inherited the template's own dated CHANGELOG sections and
+// failed this scheduled check every day from day one (issue #84,
+// `docs/prompts/028-fix-generated-project-release-integrity.md`). A check that
+// is red from the first day trains people to ignore it, so the check abstains
+// and says so instead. The first tag the project pushes turns it back on.
+// Returns the reason string when the check should abstain, otherwise null.
+function abstainReason(root = '.') {
+  let tags = '';
+  try {
+    tags = execFileSync('git', ['tag', '--list'], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return null;
+  }
+  if (tags.trim() !== '') return null;
+  return 'the repository has no tag yet, so no release has been cut and there is nothing to compare main against';
+}
+
 function checkReleaseIntegrity(root = '.') {
   const changelog = path.join(root, CHANGELOG_FILE);
   if (!fs.existsSync(changelog)) return [`missing file: ${CHANGELOG_FILE}`];
@@ -162,6 +186,16 @@ function checkReleaseIntegrity(root = '.') {
 }
 
 function main() {
+  const reason = abstainReason();
+  if (reason) {
+    const message = `Release integrity abstained: ${reason}. The check starts enforcing with the first tag.`;
+    console.log(message);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Release integrity abstained\n\n${message}\n`);
+    }
+    return;
+  }
+
   const problems = checkReleaseIntegrity();
 
   if (problems.length > 0) {
@@ -194,5 +228,6 @@ module.exports = {
   parseDeclaredVersion,
   extractUnreleasedSection,
   resolveRef,
+  abstainReason,
   checkReleaseIntegrity,
 };
