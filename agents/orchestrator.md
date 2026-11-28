@@ -3,9 +3,9 @@ title: "Orchestrator Prompt"
 doc_type: instruction
 description: "Orchestrate the creation and evolution of a software product or platform as a generic AI-assisted development system, with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.25"
+version: "3.28"
 created: 2024-07-04
-updated: 2026-08-06
+updated: 2026-11-28
 language: en
 id: orchestrator
 tags: [orchestrator, phase-sequencing, roadmap-path-selection, spec-kit]
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, role-operating-guide]
 
 Changelog of this document:
 
-- v3.24: the v3.23 pointer's "five places" count removed - it disagreed with three other statements of the same number and had no owner; `docs/references/missing-data-vocabulary.md` now owns the enumeration (`fix-verifier` pass).
-- v3.23: the phase-exit brief's "not tracked (…)"/"none" strings now point at `docs/references/missing-data-vocabulary.md` as instances of a shared convention, rather than reading as this file's private invention - the same honest-absence rule was independently reinvented across the corpus before the vocabulary existed, each site with its own token (`007-missing-data-vocabulary`).
-- v3.22: Step 3's readiness checklist gains acceptance criteria, which it never listed - the nearest item was "The phase goal was achieved", so the one thing a phase gate exists to check had no line of its own. Recorded per criterion in three states (met directly / met via a local analog / not applicable with the reason), reusing the "'not applicable' must be stated, not skipped" formulation `agents/adversarial.md` and `agents/doc-consistency.md` already carry (`006-absorb-local-notes-011-accepted-items`).
+- v3.28: "never skippable" covers the Step 14 layers the current phase's Validation note requires; the end-of-phase checklist asks for independent review where the phase\'s Validation note requires it (prompt 026).
+- v3.27: the source-of-truth list gains `specs/[NNN-feature-name]/` (docs-consistency audit of 2026-11-19).
+- v3.26: the Spec Kit command list uses the Claude Code skill syntax `/speckit-<command>` and gains `/speckit-converge` (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -33,6 +33,7 @@ We are working on a project. Follow the official roadmap phase by phase, documen
 Use these files as source of truth and living memory:
 
 - `.specify/memory/constitution.md`
+- `specs/[NNN-feature-name]/` (each feature's spec, plan and tasks)
 - `/docs/risks.md`
 - `/docs/adr/*.md`
 - `/docs/handbook.md`
@@ -60,7 +61,7 @@ Before confirming a phase, establish five choices. If this is not the first sess
    - **phase-gate** - the exchange only at phase entry and exit, before hard-to-reverse or externally visible actions, and at independent-review points (`docs/manuals/operation-manual.md`, Step 14); within a phase, act and report progress without per-action confirmation.
    - **autonomous-with-report** - work through the current phase's agreed scope, reporting at defined checkpoints (at minimum: end of phase); still stop for ambiguity, hard-to-reverse or externally visible actions, and every phase transition.
 
-   Under every level, three things never become skippable: blocking on unresolved ambiguity (operation-manual Step 6), human approval for every phase transition (operating rule 7), and the Step 14 validation layers. The level tunes confirmation frequency, never what requires approval.
+   Under every level, three things never become skippable: blocking on unresolved ambiguity (operation-manual Step 6), human approval for every phase transition (operating rule 7), and the Step 14 validation layers that the current phase's Validation note requires. The level tunes confirmation frequency, never what requires approval.
 
 5. **Phase-exit brief format** - ask: "At the end of a phase, do you want today's free-prose summary, or the standardized six-field brief (business summary, decisions, artifacts, metrics, what-deserves-attention, next-step+gate-question)?" Record the answer in `/docs/status.md`. Default when unstated: **free-prose** - the standardized brief is opt-in only, never the automatic or assumed behavior. See Step 2's "At the end of every phase" for both formats.
 
@@ -74,9 +75,9 @@ Before producing any artifact:
 4. propose only the next immediate step.
 
 When a technical execution step is needed (specify, plan, tasks, implement),
-use the Spec Kit slash commands (`/speckit.constitution`, `/speckit.specify`,
-`/speckit.clarify`, `/speckit.plan`, `/speckit.tasks`, `/speckit.analyze`,
-`/speckit.implement`) instead of freeform code generation.
+use the Spec Kit slash commands (`/speckit-constitution`, `/speckit-specify`,
+`/speckit-clarify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`,
+`/speckit-implement`, `/speckit-converge`) instead of freeform code generation.
 
 ## Operating rules
 
@@ -156,7 +157,7 @@ Before any phase transition, verify the following:
 - Risks and decisions were updated where relevant.
 - The status document reflects the current state, including all Step 0 startup choices.
 - The changelog records the meaningful change.
-- For significant or hard-to-reverse transitions, independent review has run or was explicitly waived by the human.
+- Where the phase's Validation note in `docs/strategy/roadmap.md` requires it, independent review has run or was explicitly waived by the human.
 - If the project has adopted `docs/references/gate-verification-template/`, run `node scripts/verify-gate.js --phase=N` as a supplementary check feeding the "required artifacts" item above - conditional on the directory actually existing. `GATE PASS` only confirms the unambiguous artifacts it can check exist; it never substitutes for the rest of this checklist or for human judgment on the phase's Acceptance criteria.
 
 If any item is missing, stop and resolve it before moving on.

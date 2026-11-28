@@ -3,9 +3,9 @@ title: "Template Init Prompt"
 doc_type: instruction
 description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, handbook stub, risk register, governance stub, telemetry ledger, changelog entry) with valid frontmatter, verify Spec Kit presence without installing anything, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
 status: active
-version: "1.11"
+version: "1.15"
 created: 2026-07-13
-updated: 2026-08-06
+updated: 2026-11-28
 language: en
 id: init
 tags: [bootstrap, scaffold, idempotency, phase-0, template-init]
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, documentation-metadata-standard, role-
 
 Changelog of this document:
 
-- v1.9: the "never overwrite/renumber `docs/adr/`'s real ADRs" guard's occupied-range note updated from `0002`-`0004` to `0002`-`0005` - `docs/adr/0010-public-release.md` was renumbered to `0005` (`docs/prompts/002-renumber-adr-0010-to-0005.md`), so an adopter's first project ADR now needs `0006` or later to avoid a collision.
-- v1.8: doc-consistency-reviewer batch fix: the ADR-template scaffold row's location note corrected - the worked-example ADR actually lives in `docs/manuals/examples/`, not `docs/manuals/` directly - and gains an explicit "never overwrite/renumber `docs/adr/`'s real ADRs" guard, since this row scaffolds a blank template into that same directory (prompt-090).
-- v1.7: doc-consistency-reviewer batch fix: new `/docs/governance.md` scaffold row (roadmap Phase 0 Activity 8 and Generated-artifacts list both name it; propagated to README/QUICKSTART/`.claude/commands/template-init.md`'s scaffold-list mentions too); `/docs/status.md` scaffold row gains the "what is being brought" field (choice 1 now has a recorder, see `agents/orchestrator.md` v3.19); the telemetry-ledger/tracking-issue cell's ambiguous bare "Step 18"/"Step 4a" references - reintroduced by `prompt-087` (archived private-repo sequence, not a citable path in this repository) into a cell `prompt-086` v1.5 had already disambiguated once - corrected again (prompt-089).
+- v1.15: step 4 only reports `specify version`, and the human records it in `/docs/status.md` (Spec Kit is installed after init, and a second run is a no-op); the Spec Kit tag lives only in operation manual Step 1; a generated project deletes ADRs 0002-0005 and starts at 0001 (prompt 026).
+- v1.14: step 4 writes the reported `specify version` into `/docs/status.md` (docs-consistency audit of 2026-11-19).
+- v1.13: step 4's Spec Kit human task installs the Specify CLI pinned to a release tag (v1.4.3) instead of the bare Git URL, and the report records `specify version` (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -51,7 +51,7 @@ Each artifact carries valid frontmatter per `docs/manuals/documentation-metadata
 | Artifact | Content |
 | --- | --- |
 | `/docs/status.md` | `doc_type: status-artifact`. Records: what is being brought (unset until the orchestrator's Step 0 asks), starting condition (from step 1), roadmap path (unset until the orchestrator's Step 0 asks), interaction level (unset, default full-gate), phase-exit brief format (unset, default free-prose), telemetry-ledger adoption (unset until the `docs/telemetry/` row below is answered, asked in the `docs/manuals/operation-manual.md` Step 18 human-interaction format; default: scaffold now), GitHub tracking-issue and Project-board URLs (unset until item 4a below records them), current phase: `Phase 0 - Foundation`, blockers: none, next step: run the orchestrator. |
-| `/docs/adr/0000-adr-template.md` | `doc_type: adr`, `status: draft`. A blank ADR scaffold (Context / Decision / Status / Consequences) for the project's future decisions. Never overwrite or renumber ADRs already present in `docs/adr/` (this template ships `0002`-`0005` as its own real decisions - number your first project ADR `0006` or later); the worked-example ADR in `docs/manuals/examples/` stays untouched. |
+| `/docs/adr/0000-adr-template.md` | `doc_type: adr`, `status: draft`. A blank ADR scaffold (Context / Decision / Status / Consequences) for the project's future decisions. Never overwrite or renumber ADRs already present in `docs/adr/` (this template ships `0002`-`0005` as its own decisions; a generated project deletes them, per the keep/replace table in `README.md`, and numbers its first ADR `0001`); the worked-example ADR in `docs/manuals/examples/` stays untouched. |
 | `/docs/handbook.md` | `doc_type: status-artifact`, `status: draft`. A stub with the sections the roadmap expects the handbook to grow (project summary, links to status/risks/ADRs/plan). |
 | `/docs/risks.md` | `doc_type: governance`, `status: draft`. An empty risk-register scaffold (risk / likelihood / impact / mitigation / owner table) - roadmap Phase 0 requires an initial risk register and the flattened `/docs/risks.md` is its canonical location. |
 | `/docs/governance.md` | `doc_type: governance`, `status: draft`. A document-ownership/decision-rights stub - roadmap Phase 0 Activity 8 and Phase 0's Generated-artifacts list both name it. |
@@ -60,7 +60,7 @@ Each artifact carries valid frontmatter per `docs/manuals/documentation-metadata
 
 ### 4. Verify Spec Kit - report, don't install
 
-If `.specify/` is absent, report the exact commands from `docs/manuals/operation-manual.md` Steps 1-2 as a briefed human task (why + numbered steps + what to report back), for example: 1. Open the terminal; 2. Run `uvx --from git+https://github.com/github/spec-kit.git specify init --here --ai claude`; 3. Report back "done". If present, report the detected agent adapters.
+If `.specify/` is absent, report the exact commands from `docs/manuals/operation-manual.md` Steps 1-2 as a briefed human task (why + numbered steps + what to report back), for example: 1. Open the terminal; 2. Run the pinned `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@<tag>` command exactly as the manual's Step 1 gives it (that step owns the tag; check for a newer release first); 3. Run `specify init --here --integration claude --script sh`; 4. Report back the output of `specify version`. If present, report the detected agent adapters and the output of `specify version` (or "`specify` not on PATH" when the CLI is absent). Init only reports it: the human installs Spec Kit after init has finished, and a second init run is a no-op, so the human records the reported version in `/docs/status.md`.
 
 ### 4a. Offer the GitHub tracking-issue + Project board setup
 

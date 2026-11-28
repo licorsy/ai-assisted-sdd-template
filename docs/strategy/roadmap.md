@@ -3,9 +3,9 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.31"
+version: "3.36"
 created: 2024-07-04
-updated: 2026-08-06
+updated: 2026-11-28
 language: en
 id: roadmap
 tags: [roadmap, lifecycle, greenfield, brownfield, phase-gates]
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
-- v3.30: Phase 1 now states that Activities 9, 10 and 12 are product discovery and belong to this roadmap, and that a commercial-lifecycle roadmap builds on their output rather than re-deriving it. That ownership statement previously existed only inside `docs/strategy/go-to-market.md` - the file slated to leave - so removing it would have destroyed the only record of the boundary (`009-prepare-go-to-market-separation`).
-- v3.29: the two senses of `increment` split - the process instance (status line, backlog status index, first-cycle bullet, Phase 8 replanning) becomes **release cycle**; the delivered capability keeps `Increment`, the Scrum term it already was. Section 1 now names the phase model as **Stage-Gate** (Cooper), which it always was without saying so. Both point at the new `docs/manuals/glossary.md` (`008-market-standard-vocabulary`).
-- v3.28: Phase 3's acceptance criterion "SPEC becomes tasks" contradicted Activity 12 of its own phase (`/speckit.plan` "without breaking it into tasks yet") and every other document, which place task generation in Phase 4 - now states the condition Phase 3 reaches instead of the act Phase 4 performs. New Activity 10a: verify a data source exists and holds real data before scoping a feature on it. Phase 7 Activity 6 gains the task-artifact reconciliation at closure. `test-report.md`'s Phase 5 bullet now says what the metadata standard already did, that it may be authored in Phase 5 or 6. Activity 4's P9 trigger widened to information design (`006-absorb-local-notes-011-accepted-items`).
+- v3.36: Phase 0 and Phase 2 artifact lines name `/docs/risks.md` and `/docs/governance.md`, not the template's examples; Phase 5 Activity 6a runs once per feature; operating rule 6 escalates to independent review where each phase\'s Validation note requires it, and Activity 6a runs after every task has passed steps 1-8 (prompt 026).
+- v3.35: Phase 5's done list gains `/speckit-converge` reporting `Converged` (docs-consistency audit of 2026-11-19).
+- v3.34: Spec Kit commands written as `/speckit-<command>`; Phase 3 Activity 9's recovery step installs a pinned Specify CLI; Phase 5 gains Activity 6a, `/speckit-converge` until `Converged` (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -43,7 +43,7 @@ The system must remain generic, reusable, and process-oriented so it can be appl
 3. Every phase must produce artifacts that feed the next phase.
 4. Every important decision must be recorded in a durable document.
 5. Execute one phase and one task at a time.
-6. Validate acceptance criteria before progressing; escalate to independent review for significant or hard-to-reverse transitions (see `docs/manuals/operation-manual.md`, Step 14).
+6. Validate acceptance criteria before progressing; escalate to independent review where each phase's Validation note below requires it (see `docs/manuals/operation-manual.md`, Step 14).
 7. Documents are living memory and must be versioned with the repository.
 8. When information is missing or uncertain, record it and block progression until clarified.
 9. Prefer proven tools, libraries, and workflows over custom development unless a documented gap justifies building from scratch.
@@ -176,7 +176,7 @@ Create the minimum documentation, governance, and memory structure before starti
 
 - `handbook.md` is the project entry point.
 - `status.md` shows the current phase, blockers, the Step 0 startup choices, and next step - including which release cycle is in progress (the outer loop, Phase 8 re-entering Phases 1-7) alongside the current phase/step (the inner loop), since a single "current phase" field can't show both (`docs/manuals/operation-manual.md`, Step 14).
-- `docs/manuals/examples/risks.md` is consulted during discovery and planning.
+- `/docs/risks.md` is consulted during discovery and planning.
 - ADRs record architectural, operational, and tooling decisions.
 - The constitution (`.specify/memory/constitution.md`, produced in Phase 3) will define permanent guardrails for future work; Phase 0 only establishes the documentation and governance structure it lands in.
 
@@ -322,8 +322,8 @@ Transform the PRD into an executable plan with risks, dependencies, milestones, 
 
 - `plan.md` becomes the basis for architecture.
 - `backlog.md` guides future task decomposition. Keep a small status index at the top - release cycle | status (`candidate / decided / in-progress / delivered`) | link to the retrospective entry that recorded the decision - so next-cycle decisions stay scannable instead of existing only in retrospective prose. An index, not a duplicate: update it when a decision happens (Phase 8, activity 6), not a new table per release cycle.
-- `docs/manuals/examples/risks.md` influences architectural decisions.
-- `docs/manuals/examples/governance.md` defines decision rights and review checkpoints.
+- `/docs/risks.md` influences architectural decisions.
+- `/docs/governance.md` defines decision rights and review checkpoints.
 
 #### Phase 2 - Acceptance criteria / Done
 
@@ -368,17 +368,17 @@ Define how the system will be built before implementation starts.
 7. Define code, test, and review conventions.
 7a. Conditional: if the design is security-relevant - it touches authentication/authorization, input handling, secrets, payments, file or OS access, externally sourced data, or cryptography (same runtime trigger as P4, `docs/manuals/prompt-engineering-guide.md` Section 12) - sketch the threat model in the SPEC/plan: the attack vectors those surfaces expose and the mitigation each design decision provides, so the adversarial merit review can attack it. Otherwise record the skip in one line.
 8. Record decisions in ADRs.
-9. Verify Spec Kit was already initialized during bootstrap (`docs/manuals/operation-manual.md` Steps 1-2). If it was skipped, or this is a brownfield adoption where it never ran, run `specify init --here --ai <agent>` here as a recovery step — this is not the primary/expected first appearance of that command.
-10. Run `/speckit.constitution` to generate `.specify/memory/constitution.md`.
-11. Run `/speckit.specify` to generate `.specify/specs/[feature-name].md`.
-12. Run `/speckit.plan` to generate the first technical plan, without breaking it into tasks yet.
+9. Verify Spec Kit was already initialized during bootstrap (`docs/manuals/operation-manual.md` Steps 1-2). If it was skipped, or this is a brownfield adoption where it never ran, install the Specify CLI pinned to a release tag and run `specify init --here --integration <agent> --script sh` here as a recovery step (Steps 1-2 hold the pinned command) — this is not the primary/expected first appearance of that command.
+10. Run `/speckit-constitution` to generate `.specify/memory/constitution.md`.
+11. Run `/speckit-specify` to generate `specs/[NNN-feature-name]/spec.md` (Spec Kit numbers each feature directory, e.g. `specs/001-checkout/`).
+12. Run `/speckit-plan` to generate the first technical plan (`specs/[NNN-feature-name]/plan.md`), without breaking it into tasks yet.
 
 #### Phase 3 - Generated artifacts
 
-- `.specify/config.json` or equivalent core configuration file
+- `.specify/init-options.json` and `.specify/integration.json` (Spec Kit's core configuration, written by `specify init`)
 - `.specify/memory/constitution.md`
-- `.specify/specs/[feature-name].md` (initial bootstrap spec if generated by the chosen Spec Kit setup)
-- `.specify/plans/technical-strategy.md`
+- `specs/[NNN-feature-name]/spec.md`
+- `specs/[NNN-feature-name]/plan.md` (first pass; Phase 4 refines this same file)
 - `/docs/references/data-model.md`
 - `/docs/references/integration-points.md`
 - `/docs/adr/*.md`
@@ -389,7 +389,8 @@ Define how the system will be built before implementation starts.
 #### Phase 3 - Artifacts instructions
 
 - `.specify/memory/constitution.md` becomes the mandatory guardrail for future generation.
-- `.specify/specs/[feature-name].md` becomes the source of truth for task decomposition.
+- `specs/[NNN-feature-name]/spec.md` becomes the source of truth for task decomposition.
+- Two levels of specification, two folders: `docs/` holds the product-level documents (PRD, requirements, user stories, MVP scope, plan), and `specs/` holds Spec Kit's per-feature spec, plan and tasks. `.specify/` holds only Spec Kit's own memory (the constitution), templates and scripts, never feature artifacts.
 - ADRs explain why choices were made.
 - Diagrams help onboard new participants. Prefer text-based Mermaid checked into `/docs` (operation-manual Step 15); a C4-context-style diagram (system in its environment: users, external systems, boundaries) is the recommended starting altitude for the architecture.
 
@@ -398,7 +399,7 @@ Define how the system will be built before implementation starts.
 - High-level architecture defined.
 - Development and review rules documented.
 - Significant decisions recorded in ADRs.
-- The SPEC is ready to become tasks - specific enough that Phase 4 can decompose it without inventing scope. Phase 3 does not generate the tasks themselves; Activity 12 above stops at the first technical plan on purpose, and `/speckit.tasks` runs in Phase 4.
+- The SPEC is ready to become tasks - specific enough that Phase 4 can decompose it without inventing scope. Phase 3 does not generate the tasks themselves; Activity 12 above stops at the first technical plan on purpose, and `/speckit-tasks` runs in Phase 4.
 - No critical ambiguity remains open.
 
 #### Phase 3 - Expected result
@@ -426,10 +427,10 @@ Turn the SPEC into small, clear, traceable tasks.
 
 #### Phase 4 - Activities
 
-1. Run `/speckit.clarify` to record ambiguities and the human answers that resolve them.
-2. Run `/speckit.plan` to produce a rigorous technical plan for implementation.
-3. Run `/speckit.tasks` to generate atomic tasks, typically represented as a granular backlog.
-4. Run `/speckit.analyze` to check the spec, plan, and tasks against each other for gaps, conflicts, and constitution violations before any code is written (mandatory; see `docs/manuals/operation-manual.md`, Step 5a rule 2).
+1. Run `/speckit-clarify` to record ambiguities and the human answers that resolve them.
+2. Run `/speckit-plan` to produce a rigorous technical plan for implementation.
+3. Run `/speckit-tasks` to generate atomic tasks, typically represented as a granular backlog.
+4. Run `/speckit-analyze` to check the spec, plan, and tasks against each other for gaps, conflicts, and constitution violations before any code is written (mandatory; see `docs/manuals/operation-manual.md`, Step 5a rule 2).
 5. Classify priority.
 6. Identify task dependencies.
 7. Define execution order.
@@ -439,15 +440,15 @@ Turn the SPEC into small, clear, traceable tasks.
 
 #### Phase 4 - Generated artifacts
 
-- `.specify/memory/clarifications.md`
-- `.specify/plans/[feature-name]-tech-plan.md`
-- `docs/task.md` or `.specify/tasks/sprint-backlog.json`
+- `## Clarifications` section of `specs/[NNN-feature-name]/spec.md` (`/speckit-clarify` writes the answers into the spec itself)
+- `specs/[NNN-feature-name]/plan.md` (refined)
+- `docs/task.md` or `specs/[NNN-feature-name]/tasks.md`
 - `CHANGELOG.md` updated
 - `/docs/status.md` updated
 
 #### Phase 4 - Artifacts instructions
 
-- `docs/task.md` or `.specify/tasks/sprint-backlog.json` becomes the implementation base.
+- `docs/task.md` or `specs/[NNN-feature-name]/tasks.md` becomes the implementation base.
 - The current task slice or sprint backlog defines what enters the current round.
 - Acceptance criteria are used in review and testing.
 - For a visual, filterable view of tasks (not just the flat-file artifact) - one Issue per task, a Project board grouped by phase for execution, a table view for filtering - see `docs/manuals/role-operating-guide.md`, Section 6 and Part III.
@@ -490,10 +491,11 @@ During sprint execution, actual system assets are generated.
 
 1. Select one task at a time.
 2. Prepare context.
-3. Run `/speckit.implement` to generate source code and tests step by step. For a task that produces executable code, the default is a test-first cycle within this step: write a failing test, confirm it fails for the expected reason, then implement until it passes (red-green-refactor). This default does not apply verbatim to a task whose output is not executable code (documentation, configuration-only, research spikes) — those still need meaningful validation, just not a literal failing-test-first step. When the task integrates an unfamiliar or complex external API/dependency, use the external-dependency research-spike pattern (P10, `docs/manuals/prompt-engineering-guide.md`, Section 12) to cache exploration findings in a short-lived scratch doc.
+3. Run `/speckit-implement` to generate source code and tests step by step. For a task that produces executable code, the default is a test-first cycle within this step: write a failing test, confirm it fails for the expected reason, then implement until it passes (red-green-refactor). This default does not apply verbatim to a task whose output is not executable code (documentation, configuration-only, research spikes) — those still need meaningful validation, just not a literal failing-test-first step. When the task integrates an unfamiliar or complex external API/dependency, use the external-dependency research-spike pattern (P10, `docs/manuals/prompt-engineering-guide.md`, Section 12) to cache exploration findings in a short-lived scratch doc.
 4. Validate against the SPEC.
 5. Create or update tests.
 6. Run local validations.
+6a. Once per feature, after every one of its tasks has passed steps 1-8 (not per task), run `/speckit-converge`: it compares the code against the spec, plan, and tasks and appends any unbuilt work as new tasks. Implement those and repeat until it reports `Converged`.
 7. Submit to human checkpoint.
 8. Approve, correct, or reject.
 9. Record learnings.
@@ -519,6 +521,7 @@ During sprint execution, actual system assets are generated.
 - Implementation compiles or runs.
 - Minimum tests pass.
 - Code respects constitution and SPEC.
+- `/speckit-converge` reports `Converged` for the feature (no unbuilt work left in `tasks.md`).
 - Explicit human checkpoint happened.
 - Changes were recorded.
 - If this is the project's first release cycle: it is a working walking skeleton (minimal end-to-end vertical slice), not a big-bang implementation.
@@ -606,7 +609,7 @@ Integrate the increment into the main project flow safely.
 3. Update changelog.
 4. Update handbook or status if needed.
 5. Perform post-integration verification.
-6. Record pending items and next steps. Reconcile the cycle's task artifact (`docs/task.md` or `.specify/tasks/sprint-backlog.json`, per Phase 4) before doing so: every task is either checked, or disclosed here as unchecked with its reason. An unchecked box on work that actually shipped is the common case and the reason this is worth a minute - the record then disagrees with reality in the direction nobody notices, because the work is done and nothing is broken. This one is written guidance on purpose. Making it mechanical would need a task-artifact path this roadmap does not commit to (Phase 4 offers two alternatives), and `docs/references/gate-verification-template/verify-gate.js` deliberately never reads "Acceptance criteria / Done" bullets at all.
+6. Record pending items and next steps. Reconcile the cycle's task artifact (`docs/task.md` or `specs/[NNN-feature-name]/tasks.md`, per Phase 4) before doing so: every task is either checked, or disclosed here as unchecked with its reason. An unchecked box on work that actually shipped is the common case and the reason this is worth a minute - the record then disagrees with reality in the direction nobody notices, because the work is done and nothing is broken. This one is written guidance on purpose. Making it mechanical would need a task-artifact path this roadmap does not commit to (Phase 4 offers two alternatives), and `docs/references/gate-verification-template/verify-gate.js` deliberately never reads "Acceptance criteria / Done" bullets at all.
 7. Run the deploy from the CI/CD pipeline, triggered by the merge or tag - never by hand. First-time setup: start from the templates in `/docs/references/infra-templates/deploy/`.
 8. Describe environments as versioned Infrastructure as Code (Terraform/OpenTofu, containers, or the platform's native IaC); choose the tool per project and record it in an ADR.
 9. Promote through environments: staging deploys automatically; production promotion requires explicit human approval (for example a GitHub Environment with required reviewers).
@@ -765,12 +768,14 @@ If ambiguity exists:
 ```
 ├── .specify/
 │   ├── memory/
-│   │   ├── constitution.md
-│   │   └── clarifications.md
-│   ├── specs/
-│   │   └── [feature-name].md
-│   └── plans/
-│       └── technical-strategy.md
+│   │   └── constitution.md
+│   ├── templates/
+│   └── scripts/
+├── specs/
+│   └── [NNN-feature-name]/
+│       ├── spec.md
+│       ├── plan.md
+│       └── tasks.md
 ├── docs/
 │   ├── handbook.md
 │   ├── status.md

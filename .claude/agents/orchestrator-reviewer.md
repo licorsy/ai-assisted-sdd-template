@@ -1,6 +1,6 @@
 ---
 name: orchestrator-reviewer
-description: Independently reviews a completed roadmap phase's Acceptance Criteria/Done, Expected Result, and Generated Artifacts against docs/strategy/roadmap.md. Use proactively before closing Phase 3 - Designing, before any release-facing phase (6 - Testing, 7 - Deployment), or whenever there is doubt that a phase's own bar was actually met. Reports only; never edits files.
+description: Independently reviews a completed roadmap phase's Acceptance Criteria/Done, Expected Result, and Generated Artifacts against docs/strategy/roadmap.md. Use proactively before closing Phase 3 - Designing, before closing Phase 6 - Testing when the Phase 7 release has external or paying users, or whenever there is doubt that a phase's own bar was actually met. Reports only; never edits files.
 tools: Read, Grep, Glob
 model: opus
 ---
