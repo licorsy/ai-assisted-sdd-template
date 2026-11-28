@@ -2,8 +2,8 @@
 title: "Prompt 027: cut v1.3.0 and promote main past three and a half months of fixes"
 doc_type: prompt
 description: "Converts CHANGELOG.md's [Unreleased] section into a dated [1.3.0] release section and opens a fresh empty [Unreleased] above it, then promotes develop -> staging -> main and tags v1.3.0 on main in the same window. main last moved on 2026-08-07 and has sat past v1.2.0 since then, so every repository created from the template since 11/11 missed the Spec Kit, bootstrap and ci-security fixes (issue #82)."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-11-28
 updated: 2026-11-28
 language: en
