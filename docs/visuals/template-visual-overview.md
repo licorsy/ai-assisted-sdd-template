@@ -3,9 +3,9 @@ title: "Template Visual Overview"
 doc_type: manual
 description: "Six Mermaid diagrams orienting a new reader in the template's architecture - document map, roadmap state machine, phase-execution sequence, prompt-lifecycle workflow, Spec Kit artifact flow, and the runtime-trigger decision flow. Diagrams orient, prose governs: every diagram links to the canonical document that owns its content."
 status: active
-version: "1.18"
+version: "1.19"
 created: 2026-07-14
-updated: 2026-11-19
+updated: 2026-11-28
 language: en
 id: template-visual-overview
 tags: [visual-documentation, mermaid, diagrams, onboarding, overview]
@@ -17,14 +17,14 @@ related: [operation-manual, roadmap, orchestrator, prompt-engineering-guide]
 
 Changelog of this document:
 
+- v1.19: the state diagram marks P6→P7 "review if external users" and sequence layer 3 says "where the phase requires it"; drops a section reference to an unrelated guide section (prompt 026).
 - v1.18: Section 3's map splits `.specify/` (constitution, templates) from `specs/NNN-feature/` (spec, plan, tasks), and Section 4's sequence returns artifacts in `specs/` too (docs-consistency audit of 2026-11-19).
 - v1.17: Section 5's Spec Kit flow uses `/speckit-<command>` and gains the `/speckit-converge` loop back to implement (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
-- v1.16: Section 5's Spec Kit flow points at `specs/NNN-feature/` (`spec.md`, `plan.md`, `tasks.md`) and at the spec's own Clarifications section, matching roadmap v3.33 (`docs/prompts/024-fix-spec-kit-feature-paths.md`, issue #66).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
 
-**Diagrams orient, prose governs.** No rule lives only here: each diagram links to the canonical document that owns its content, and node labels stay at stable altitude (phase names, document names, gate names) so the pictures rarely need to change. When the documents a diagram visualizes change shape, review the diagram in the same change ([prompt-engineering-guide.md](../manuals/prompt-engineering-guide.md), Section 11).
+**Diagrams orient, prose governs.** No rule lives only here: each diagram links to the canonical document that owns its content, and node labels stay at stable altitude (phase names, document names, gate names) so the pictures rarely need to change. When the documents a diagram visualizes change shape, review the diagram in the same change.
 
 ## 1. Document map
 
@@ -71,10 +71,10 @@ stateDiagram-v2
     P0 --> P1: human gate
     P1 --> P2: human gate
     P2 --> P3: human gate
-    P3 --> P4: human gate + independent review
+    P3 --> P4: human gate + independent review (always)
     P4 --> P5: human gate
     P5 --> P6: human gate
-    P6 --> P7: human gate
+    P6 --> P7: human gate + review if external users
     P7 --> P8: human gate
     P8 --> P1: next cycle needs fresh discovery
     P8 --> P2: problem understood, replan only
@@ -107,7 +107,7 @@ sequenceDiagram
     O->>O: Layer 1 - self-check vs phase criteria
     O->>AR: Layer 2 - merit review (design phases, security-relevant specs)
     AR-->>O: findings (proposes, never edits)
-    O->>OR: Layer 3 - independent review (significant transitions)
+    O->>OR: Layer 3 - independent review (where the phase requires it)
     OR-->>O: pass / gaps report
     O->>H: summarize results, request transition
     H-->>O: Layer 4 - human approval (mandatory, every transition)
