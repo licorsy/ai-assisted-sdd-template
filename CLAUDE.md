@@ -3,7 +3,7 @@ title: "CLAUDE.md"
 doc_type: instruction
 description: "Claude Code's entry point for this repository: the always-on confirmation rule, the documentation metadata rule, and the pointers to the operation manual and governance plugins that own the full text of each."
 status: active
-version: "1.0.5"
+version: "1.0.6"
 created: 2026-07-30
 updated: 2026-11-28
 language: en
@@ -43,7 +43,7 @@ To independently verify a completed phase against its own Acceptance Criteria / 
 
 ## Git operations
 
-Before creating a branch, naming it, or proposing a merge — and always before any operation that touches `staging` or `main` — use the `git-governance-advisor` subagent (installed via the `git-governance` plugin, [licorsy/git-governance](https://github.com/licorsy/git-governance)) instead of restating its branch-naming taxonomy and permission matrix (autonomous up to and including opening a PR into `staging`/`main`; explicit human permission required to merge one) here. This repository's actual GitHub-side enforcement — no direct push, force-push, or deletion on `develop`, `staging`, or `main` — is configured via the same plugin's `setup-branch-protection.sh` script (recorded as `101-prompt-git-governance-adoption.md`, archived private-repo sequence, not a citable path in this repository, per `docs/manuals/operation-manual.md` Step 12 rule 3).
+Before creating a branch, naming it, or proposing a merge — and always before any operation that touches `staging` or `main` — use the `git-governance-advisor` subagent (installed via the `git-governance` plugin, [licorsy/git-governance](https://github.com/licorsy/git-governance)) instead of restating its branch-naming taxonomy and permission matrix (autonomous up to and including opening a PR into `staging`/`main`; explicit human permission required to merge one) here. This repository's actual GitHub-side enforcement — no direct push, force-push, or deletion on `develop`, `staging`, or `main` — is configured via the same plugin's `setup-branch-protection.sh` script where the owner's GitHub plan supports it. A private repository on a Free plan gets HTTP 403 from the rulesets API; there, protection is behavioral only (every change through a pull request, with the local pre-commit hooks as the only mechanical check), and `/template-init` records which of the two applies in `/docs/status.md` (`agents/init.md`, item 4b). The adoption was recorded as `101-prompt-git-governance-adoption.md`, archived private-repo sequence, not a citable path in this repository, per `docs/manuals/operation-manual.md` Step 12 rule 3).
 
 ## Canonical documents
 
