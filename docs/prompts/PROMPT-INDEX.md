@@ -3,7 +3,7 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.40"
+version: "1.41"
 created: 2026-07-31
 updated: 2026-11-28
 language: en
@@ -46,7 +46,7 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `025-fix-spec-kit-pin-syntax-converge` | archived | Closes issue #71: Spec Kit installed pinned to a release tag (v1.4.3), commands written `/speckit-<command>`, `/speckit-converge` added to Phase 5, upgrade and existing-project commands, `--no-model-invocation` offered as an option for Claude Code. |
 | `026-fix-doc-audit-2026-11-28` | archived | Named batch closing a full-corpus doc-consistency audit of 2026-11-28: one owner (the roadmap's Validation notes) for when independent review is required, init back inside its idempotency contract, first project ADR `0001` with `0002`-`0005` deleted, `/docs/` paths instead of the example files, adapters pointing to the operation manual's Document map, and go-to-market staying in the template. |
 | `027-cut-release-v1-3-0` | archived | Cuts `v1.3.0`: `[Unreleased]` becomes a dated `[1.3.0]` section, then `develop -> staging -> main` is promoted with the tag in the same window, closing issue #82 (`main` unchanged since 2026-08-07). Completed 2026-11-28: `v1.3.0` tagged on `main` and the GitHub Release published; issues #82 and #71 closed. |
-| `028-fix-generated-project-release-integrity` | active | Closes issue #84: `/template-init` resets an inherited template `CHANGELOG.md` to an empty `[Unreleased]`, the README keep/replace table names it, and `check-release-integrity.js` abstains while the repository has no tag; then cuts and promotes `v1.3.1`. |
+| `028-fix-generated-project-release-integrity` | archived | Closes issue #84: `/template-init` resets an inherited template `CHANGELOG.md` to an empty `[Unreleased]`, the README keep/replace table names it, and `check-release-integrity.js` abstains while the repository has no tag; then cuts and promotes `v1.3.1`. |
 | `029-git-governance-in-bootstrap` | active | Closes issue #59: `/template-init` item 4b briefs the Git-governance setup through `/git-governance:git-check` and records whether branch protection is enforced or behavioral only; the adapters stop claiming protection works on every plan. |
 | `030-trim-roadmap-artifacts` | active | Closes issue #72: the roadmap keeps one document per purpose (README, PRD with sections, delivery plan, architecture, Spec Kit's per-feature files, GitHub Issues for backlog and defects), every artifact is marked required, conditional or optional, and `verify-gate.js` reads the marker. |
 | `031-dod-dor-checkable-criteria` | active | Closes issue #73: one project-level Definition of Done in `governance.md`, a Definition of Ready for Phase 5, and Done bullets a reviewer or a script can check in every phase. |

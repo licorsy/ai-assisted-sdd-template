@@ -2,8 +2,8 @@
 title: "Prompt 028: generated projects start with a green release-integrity, then cut v1.3.1"
 doc_type: prompt
 description: "Closes issue #84. A project created from the template inherits the template's dated CHANGELOG sections but none of its tags, so the scheduled release-integrity check fails every day from day one. /template-init resets an inherited CHANGELOG.md to an empty [Unreleased], the README keep/replace table names the changelog, and check-release-integrity.js abstains, legibly, while the repository has no tag at all. Then [Unreleased] is cut as [1.3.1] and promoted develop -> staging -> main with the tag in the same window."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-11-28
 updated: 2026-11-28
 language: en
