@@ -19,6 +19,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `docgov` no longer reports `converge.md` in prompt 025 as a dead citation: it names a file in Spec Kit's repository, and the prompt is frozen history, so the target is allowlisted (issue #83).
 - The worked example ADR's `id` becomes `example-adr-0001-documentation-and-governance-model`, and the metadata standard names the `example-` prefix for files under `docs/manuals/examples/`, so a generated project's own ADR-0001 takes the plain id without a collision (issue #60, last residual).
 
 ## [1.3.1] - 2026-11-28
