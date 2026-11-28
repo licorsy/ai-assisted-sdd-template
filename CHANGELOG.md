@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `/template-init` briefs the Git-governance setup in a new item 4b (`docs/prompts/029-git-governance-in-bootstrap.md`, issue #59): it checks for `develop` and the pre-commit hooks read-only, hands the fixes to `/git-governance:git-check` as a human task, and records in `/docs/status.md` and in the final report whether branch protection is enforced or behavioral only. `CLAUDE.md` and `AGENTS.md` no longer claim the protection script always works: on a private Free-plan repository the rulesets API answers 403.
+
 ## [1.3.1] - 2026-11-28
 
 ### Fixed
