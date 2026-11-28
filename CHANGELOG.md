@@ -8,6 +8,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `.claude/settings.json` declares the marketplaces of the plugins it enables (`extraKnownMarketplaces`, `github: licorsy/git-governance` and `licorsy/docs-governance`), so a generated project resolves them on a machine that never registered them, once the folder is trusted (#75, licorsy/git-governance#63).
 - `.pre-commit-config.yaml`'s commented docs-governance entry now points at the published `docgov-changed` hook (`repo: https://github.com/licorsy/docs-governance`, `rev: v1.7.1`) instead of a `repo: local` block with a machine-specific path to docgov, which could never be committed (licorsy/git-governance#64, licorsy/docs-governance#64). Uncomment it in a generated project that has a `.docgov.config.js`.
 
 ## [1.4.0] - 2026-11-28
