@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-11-28
+
 ### Fixed
 
 - Projects created from the template no longer fail `release-integrity` every day from day one (`docs/prompts/028-fix-generated-project-release-integrity.md`, issue #84). `/template-init` resets an inherited `CHANGELOG.md` to an empty `[Unreleased]`, the README keep/replace table names the changelog, and `check-release-integrity.js` abstains, and says so, while the repository has no tag at all.
