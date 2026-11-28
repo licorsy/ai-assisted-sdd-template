@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-28
+
 ### Changed
 
 - Every phase's Acceptance criteria / Done bullet names something a reviewer or a script can check (`docs/prompts/031-dod-dor-checkable-criteria.md`, issue #73). The project has one Definition of Done in `docs/governance.md`, seeded by `/template-init`, instead of one per task; tasks entering Phase 5 meet a Definition of Ready; Phase 5 requires dependency review and secret scan green; non-functional requirements carry ISO/IEC 25010 targets that Phase 6 verifies; sign-offs are recorded with who, date and version.
