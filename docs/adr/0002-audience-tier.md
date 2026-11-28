@@ -10,7 +10,7 @@ language: en
 id: 0002-audience-tier
 tags: [adr, governance, audience-tier, decision-record, accepted]
 owner: Alexandre Clemente
-related: [adr-0001-documentation-and-governance-model, roadmap]
+related: [example-adr-0001-documentation-and-governance-model, roadmap]
 ---
 
 # ADR-0002: Intended Adopter Tier
