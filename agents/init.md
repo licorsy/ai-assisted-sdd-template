@@ -1,9 +1,9 @@
 ---
 title: "Template Init Prompt"
 doc_type: instruction
-description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, handbook stub, risk register, governance stub, telemetry ledger, changelog entry) with valid frontmatter, verify Spec Kit presence without installing anything, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
+description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, handbook stub, risk register, governance stub, telemetry ledger, changelog reset) with valid frontmatter, verify Spec Kit presence without installing anything, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
 status: active
-version: "1.15"
+version: "1.16"
 created: 2026-07-13
 updated: 2026-11-28
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, documentation-metadata-standard, role-
 
 Changelog of this document:
 
+- v1.16: `CHANGELOG.md` row resets an inherited template changelog to a header plus an empty `[Unreleased]` before recording the bootstrap, the one confirmed exception to never-overwrite; `release-integrity` abstains until the project's first tag (`docs/prompts/028-fix-generated-project-release-integrity.md`, issue #84).
 - v1.15: step 4 only reports `specify version`, and the human records it in `/docs/status.md` (Spec Kit is installed after init, and a second run is a no-op); the Spec Kit tag lives only in operation manual Step 1; a generated project deletes ADRs 0002-0005 and starts at 0001 (prompt 026).
 - v1.14: step 4 writes the reported `specify version` into `/docs/status.md` (docs-consistency audit of 2026-11-19).
-- v1.13: step 4's Spec Kit human task installs the Specify CLI pinned to a release tag (v1.4.3) instead of the bare Git URL, and the report records `specify version` (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -30,7 +30,7 @@ Turn "I just created a repository from this template" into a working Phase 0 sta
 
 ## The idempotency contract (read first)
 
-1. **Never overwrite.** An artifact that already exists is skipped and reported with the reason. If comparing would help the human (for example, an existing `docs/status.md` with a different shape), write `<name>.generated.md` beside it and report the pair - never replace the original.
+1. **Never overwrite.** An artifact that already exists is skipped and reported with the reason. One named exception: a `CHANGELOG.md` that still carries this template's own history is reset (see the `CHANGELOG.md` row in step 3), because that history describes the template, not the project, and only after the human confirms it in step 2. If comparing would help the human (for example, an existing `docs/status.md` with a different shape), write `<name>.generated.md` beside it and report the pair - never replace the original.
 2. **Second run is a no-op.** Running this procedure twice in a row must make the second run produce only the report, with every item listed as "skipped - already exists".
 3. **No installs, no git operations, no network.** Verify and report; the human executes anything with side effects beyond creating the files listed below.
 
@@ -56,7 +56,7 @@ Each artifact carries valid frontmatter per `docs/manuals/documentation-metadata
 | `/docs/risks.md` | `doc_type: governance`, `status: draft`. An empty risk-register scaffold (risk / likelihood / impact / mitigation / owner table) - roadmap Phase 0 requires an initial risk register and the flattened `/docs/risks.md` is its canonical location. |
 | `/docs/governance.md` | `doc_type: governance`, `status: draft`. A document-ownership/decision-rights stub - roadmap Phase 0 Activity 8 and Phase 0's Generated-artifacts list both name it. |
 | `docs/telemetry/` | README + empty `sessions.jsonl` + `session-entry.schema.json`, copied from [`docs/references/telemetry-template/`](../docs/references/telemetry-template/). Default-scaffolded, not mandatory - first ask a Step 18 choice, "A) Scaffold `docs/telemetry/` now - recommended" / "B) Skip - state why", and record the answer in `/docs/status.md` so the decision stays traceable. |
-| `CHANGELOG.md` entry | Append an `### Added` line recording the bootstrap under `[Unreleased]` - only if no bootstrap entry already exists. |
+| `CHANGELOG.md` reset + entry | If `CHANGELOG.md` still opens with this template's intro line ("All notable changes to this template"), replace the whole file with `# Changelog`, a one-line intro naming the project, the Keep a Changelog format line, and an empty `## [Unreleased]`: the template's released sections describe the template, and a project that keeps them fails `release-integrity` once it has tags (issue #84). Any other `CHANGELOG.md` is the project's own and is never reset. Then append an `### Added` line recording the bootstrap under `[Unreleased]` - only if no bootstrap entry already exists. A second run finds the template intro gone and the bootstrap line present, so it skips both. `release-integrity.yml` abstains while the repository has no tag, and starts enforcing with the project's first tag. |
 
 ### 4. Verify Spec Kit - report, don't install
 
