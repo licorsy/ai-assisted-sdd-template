@@ -148,7 +148,7 @@ module.exports = {
           'architecture.md', 'docs/architecture.md', '/docs/architecture.md',
           'data-model.md', 'docs/references/incidents/YYYY-MM-DD-<slug>.md',
           'market.md', 'docs/business/market.md', '/docs/business/market.md',
-          'docs/task.md', 'tasks.md',
+          'docs/task.md', 'tasks.md', 'spec.md',
           'docs/references/retrospective.md',
           'docs/references/test-report.md', '/docs/references/test-report.md', 'test-report.md',
           'docs/references/build-vs-buy.md', '/docs/references/build-vs-buy.md', 'build-vs-buy.md',
