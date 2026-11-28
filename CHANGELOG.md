@@ -8,6 +8,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Every phase's Acceptance criteria / Done bullet names something a reviewer or a script can check (`docs/prompts/031-dod-dor-checkable-criteria.md`, issue #73). The project has one Definition of Done in `docs/governance.md`, seeded by `/template-init`, instead of one per task; tasks entering Phase 5 meet a Definition of Ready; Phase 5 requires dependency review and secret scan green; non-functional requirements carry ISO/IEC 25010 targets that Phase 6 verifies; sign-offs are recorded with who, date and version.
 - The roadmap's generated artifacts are trimmed to one document per purpose, and every bullet is marked `required`, `conditional (trigger)` or `optional` (`docs/prompts/030-trim-roadmap-artifacts.md`, issue #72). `README.md` replaces the handbook; the problem statement, alternatives, requirements and MVP scope become sections of `prd.md`; user stories live only in Spec Kit's `spec.md`; `market.md` is conditional on a commercial product; `docs/plan.md` becomes `docs/delivery-plan.md`; the backlog and the defect log are GitHub Issues; Spec Kit's per-feature `data-model.md` and `contracts/` replace the project-level ones, next to a new `docs/architecture.md` (C4); `docs/task.md` is gone; telemetry is opt-in at bootstrap. `verify-gate.js` reads the marker and never existence-checks a conditional or optional artifact.
 
 ### Added

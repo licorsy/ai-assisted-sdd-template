@@ -3,7 +3,7 @@ title: "Gate Verification Template - how to apply"
 doc_type: product-doc
 description: "Ready-to-apply, opt-in phase-gate artifact check (verify-gate.js) for projects generated from this template: checks a phase's roadmap.md Generated-artifacts bullets for file existence, only when a bullet is a single unambiguous path. This template repository does not adopt the check for itself."
 status: active
-version: "1.7"
+version: "1.8"
 created: 2026-07-27
 updated: 2026-11-28
 language: en
@@ -26,7 +26,7 @@ It resolves `R008-2.1` from `docs/reports/PROPOSAL-TRACKING.md`, previously defe
 
 ## What this is not
 
-- **Not an Acceptance-criteria checker.** Each phase's separate "Acceptance criteria / Done" section is prose and judgment ("A new person can understand the project in up to 15 minutes") and is never read by this script. `GATE PASS` means "no missing unambiguous artifacts" - it does not mean "phase is done." Independent review (`docs/manuals/operation-manual.md`, Step 14) still applies in full.
+- **Not an Acceptance-criteria checker.** Each phase's separate "Acceptance criteria / Done" section is checked by a reviewer, not a parser (for example, Phase 0's five-question cold read of `README.md`), and is never read by this script. `GATE PASS` means "no missing unambiguous artifacts" - it does not mean "phase is done." Independent review (`docs/manuals/operation-manual.md`, Step 14) still applies in full.
 - **Not a new source of truth.** There is no sidecar manifest file to keep in sync - the script parses `docs/strategy/roadmap.md` directly, so the roadmap stays the only place phase artifacts are defined (consistent with `ADR-0003`'s pointer-over-copy principle).
 - **Not automatic.** Not scaffolded by `/template-init`, not wired into CI. A human runs it by hand at a phase-exit moment, same spirit as any other manual pre-merge check.
 
