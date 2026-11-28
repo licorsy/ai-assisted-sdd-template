@@ -30,7 +30,7 @@ Issue #72, from a review of Phases 0-8 on 2026-11-12. The rule applied: document
    - Phase 1: `prd.md` holds the problem statement, alternatives, requirements, MVP scope, value proposition and feature list as sections; `brainstorm.md`, `tree-of-thought-brainstorm.md` and `user-stories.md` go; `market.md` is conditional on a commercial product.
    - Phase 2: `docs/plan.md` becomes `docs/delivery-plan.md`, with one sentence separating it from Spec Kit's per-feature `plan.md`; `docs/references/backlog.md` goes, the backlog is GitHub Issues and Milestones, and the release-cycle index moves to `status.md`.
    - Phase 3: `data-model.md` and `integration-points.md` go for Spec Kit's per-feature `data-model.md` and `contracts/`; `docs/architecture.md` holds the C4 context and container diagrams; Activity 7a's threat model is a `## Threat model` section of the feature's `plan.md`, by STRIDE.
-   - Phase 4: only `specs/NNN-feature/tasks.md`; Activity 3 asks `/speckit-tasks` for a test task per acceptance scenario.
+   - Phase 4: only `specs/[NNN-feature-name]/tasks.md`; Activity 3 asks `/speckit-tasks` for a test task per acceptance scenario.
    - Phases 6-8: defects are `bug` Issues; Phase 7 lists the version tag and release notes, the deployment record and the rollback steps; Phase 8 adds the conditional incident postmortem under `docs/references/incidents/`.
    - Every Generated-artifacts bullet is marked `required`, `conditional (trigger)` or `optional`; Section 10's tree follows.
 2. `verify-gate.js` reads the marker: `conditional` and `optional` bullets are never existence-checked, and only the subject before the marker is read for the path. Its README explains the rule.
