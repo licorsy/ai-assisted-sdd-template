@@ -26,11 +26,11 @@ Documents without frontmatter show "—". Freshest source update: 2026-11-28.
 | [CHANGELOG.md](../CHANGELOG.md) | — | — | — | — | — |
 | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | CODE_OF_CONDUCT.md | instruction | active | 1.0 | 2026-08-06 |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | CONTRIBUTING.md | instruction | active | 1.1 | 2026-11-19 |
-| [QUICKSTART.md](../QUICKSTART.md) | Quickstart | product-doc | active | 1.4 | 2026-11-28 |
+| [QUICKSTART.md](../QUICKSTART.md) | Quickstart | product-doc | active | 1.5 | 2026-11-28 |
 | [SECURITY.md](../SECURITY.md) | SECURITY.md | instruction | active | 1.0 | 2026-08-06 |
 | [agents/adversarial.md](../agents/adversarial.md) | Adversarial Review Prompt | instruction | active | 1.2 | 2026-11-12 |
 | [agents/doc-consistency.md](../agents/doc-consistency.md) | Doc Consistency Reviewer Prompt | instruction | active | 1.11 | 2026-08-07 |
-| [agents/init.md](../agents/init.md) | Template Init Prompt | instruction | active | 1.16 | 2026-11-28 |
+| [agents/init.md](../agents/init.md) | Template Init Prompt | instruction | active | 1.17 | 2026-11-28 |
 | [agents/orchestrator.md](../agents/orchestrator.md) | Orchestrator Prompt | instruction | active | 3.28 | 2026-11-28 |
 | [agents/phase-reviewer.md](../agents/phase-reviewer.md) | Orchestrator Reviewer Prompt | instruction | active | 1.3 | 2026-11-28 |
 | [agents/tool-discovery.md](../agents/tool-discovery.md) | Tool Hunter Prompt | instruction | active | 1.10 | 2026-11-19 |
