@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-29
+
 ### Added
 
 - `.github/dependabot.yml`, copied from the git-governance scaffold (v1.10.0): monthly version updates for the `github-actions` ecosystem, opened against `develop` and grouped into one PR, with first-party `licorsy/*` references ignored. A generated project gets it too (licorsy/.github#63, #74).
