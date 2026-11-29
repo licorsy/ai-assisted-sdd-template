@@ -3,24 +3,24 @@ title: "Claude Tool Library Catalog"
 doc_type: tool-catalog
 description: "Single-file catalog of vetted, third-party Claude Code tools (Agents, Skills, Hooks, MCP servers, Commands) available for reuse across projects, so any roadmap activity needing a Claude-ecosystem capability can favor a proven, already-vetted tool over rebuilding it. Mode B's product frameworks/libraries (Phase 1, Activity 11a) go to the project's own build-vs-buy record instead, not here."
 status: active
-version: "2.10"
+version: "2.11"
 created: 2026-07-07
-updated: 2026-11-28
+updated: 2026-11-29
 language: en
 id: tool-library-catalog
 tags: [tool-library, catalog, agents, skills, hooks, mcp, discovery, build-vs-buy]
 owner: Alexandre Clemente
 related: [tool-discovery, operation-manual, documentation-metadata-standard, roadmap]
-lastreviewed: "2026-11-28"
+lastreviewed: "2026-11-29"
 ---
 
 # Claude Tool Library Catalog
 
 Changelog of this document:
 
+- v2.11: graphify re-vetted (issue #76): the repository moved to the `Graphify-Labs` organization and is now Apache-2.0; two high-severity advisories are listed with their patched versions; `lastreviewed` moves to 2026-11-29.
 - v2.10: the docflow entry's coverage note says "README entry point", since the roadmap no longer has a handbook (roadmap v3.37, issue #72).
 - v2.9: Graphify is installed on the maintainer's machine, not for adopters; graphify and grilling entries scoped the same way; `lastreviewed` moves to 2026-11-28 for this edit (prompt 026).
-- v2.8: removes one third-party repository-infrastructure entry at the owner's request. Its idea (one idempotent command that applies this template's own repository-infrastructure templates) is tracked as [licorsy/git-governance#56](https://github.com/licorsy/git-governance/issues/56).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -113,11 +113,11 @@ Each cataloged tool is a level-3 heading with this fixed set of fields:
 ### graphify
 
 - Kind: Skill (multi-agent CLI skill; Python package `graphifyy`, optional MCP stdio mode via `--mcp`)
-- Source: https://github.com/safishamsi/graphify
+- Source: https://github.com/Graphify-Labs/graphify (moved from `safishamsi/graphify`, which redirects)
 - What it does: Turns a folder of code, docs, PDFs, images, or video into a persistent, queryable knowledge graph (`graphify-out/graph.json` + a plain-language `GRAPH_REPORT.md`), with community detection and an EXTRACTED/INFERRED/AMBIGUOUS audit trail. An agent answers repo questions by traversing the graph (`graphify query "..."`, `path`, `explain`) instead of grepping or full-reading files — directly targeting the "agents re-read many Markdown docs each session" token cost.
 - How to use: Installed on this repository's maintainer machine at `~/.claude/skills/graphify`; an adopter installs it first from the Source above. Run `/graphify` once to build the graph over the repo, then `/graphify query "<question>"`; `--update` re-extracts only changed files; `--mcp` exposes it to agents as an MCP server. Code is extracted locally via tree-sitter AST at zero LLM cost; Markdown docs use semantic extraction (Gemini if `GEMINI_API_KEY`/`GOOGLE_API_KEY` is set, otherwise the host agent).
-- Vetting evidence: tested: yes (installed and operational at `~/.claude/skills/graphify`; SKILL.md pipeline read and verified locally) · validated: strong adoption signal, but no independent test of the token-saving claim for this specific repo · rating: 84.7k stars, MIT (GitHub, checked 2026-07-13); cross-checked at ~76.3k via the SkillsLLM aggregator · last updated: v0.9.15 released 2026-07-13 (GitHub) · checked on 2026-07-13
-- Security level: trusted — MIT-licensed, actively maintained (release same day), single but widely-adopted verified publisher (safishamsi), no known unpatched issues, and already installed and usable by the owner. Caveat (usage, not security): building or refreshing the graph over Markdown docs uses token-costing semantic extraction up front, though results are cached and `--update` is incremental — net saving depends on query frequency versus rebuild cost.
+- Vetting evidence: tested: yes (installed and operational at `~/.claude/skills/graphify`; SKILL.md pipeline read and verified locally) · validated: strong adoption signal, but no independent test of the token-saving claim for this specific repo · rating: 154.9k stars, Apache-2.0 (GitHub API, checked 2026-11-29; was 84.7k and MIT on 2026-07-13) · last updated: v0.9.123 released 2026-11-28 (GitHub) · checked on 2026-11-29
+- Security level: trusted, on a patched version — Apache-2.0, actively maintained (release the day before the check), published by the `Graphify-Labs` organization, no known unpatched issue. Two high-severity advisories are fixed upstream: [GHSA-pcc4-rvhr-2pr8](https://github.com/Graphify-Labs/graphify/security/advisories/GHSA-pcc4-rvhr-2pr8) (host-file read when indexing an untrusted repository; fixed in 0.9.70) and [GHSA-g6c9-j4vm-mwq4](https://github.com/Graphify-Labs/graphify/security/advisories/GHSA-g6c9-j4vm-mwq4) (outbound SMB authentication on Windows when indexing an untrusted repository; fixed in 0.9.115). Install or upgrade to 0.9.115 or later, and do not index an untrusted repository with an older version. Caveat (usage, not security): building or refreshing the graph over Markdown docs uses token-costing semantic extraction up front, though results are cached and `--update` is incremental — net saving depends on query frequency versus rebuild cost.
 - Roadmap coverage: Cross-phase operating efficiency (`docs/manuals/operation-manual.md` Step 15) — lets agents query repo content instead of full-reading `docs/` artifacts across all phases; also supports Phase 1 Activity 11 prior-art / repo Q&A.
 - Status: adopted — adoption decision recorded 2026-07-13 in `docs/references/token-economy.md` (prompt-037); surfaced to users in `README.md`'s Key documents list (prompt-076).
 - Notes: Strongest match found for the token-economy need, and installed on the maintainer's machine. Its built-in token-reduction benchmark (auto-runs on corpora over 5,000 words) can quantify the saving before committing. Complements — does not replace — the existing `docs/STATE.md` consolidated snapshot.
