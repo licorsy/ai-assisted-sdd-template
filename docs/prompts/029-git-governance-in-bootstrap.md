@@ -2,10 +2,10 @@
 title: "Prompt 029: /template-init briefs the Git-governance setup"
 doc_type: prompt
 description: "Closes issue #59. A repository created from the template starts with main only, no hooks and GitHub's default merge settings, none of which match what the git-governance plugin expects, and nothing in the bootstrap says so. /template-init gains item 4b: read-only inspection of the develop branch and the hooks, the fixes handed to /git-governance:git-check as a human task, and the result (enforced, behavioral only, pending) recorded in /docs/status.md and the final report. CLAUDE.md and AGENTS.md stop claiming branch protection works on every GitHub plan."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 language: en
 id: 029-git-governance-in-bootstrap
 tags: [prompt, bootstrap, template-init, git-governance, branch-protection]
