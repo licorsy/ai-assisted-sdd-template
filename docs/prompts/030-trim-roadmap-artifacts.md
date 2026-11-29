@@ -2,10 +2,10 @@
 title: "Prompt 030: trim the roadmap's generated artifacts"
 doc_type: prompt
 description: "Closes issue #72. Phases 0-3 listed about 26 documents before any code, heavy for the solo-operator audience of ADR-0002, and several restated each other or Spec Kit's per-feature artifacts. The roadmap keeps one document per purpose: README.md replaces the handbook, the Phase 1 references become sections of prd.md, user stories live only in Spec Kit's spec.md, market.md becomes conditional, docs/plan.md becomes docs/delivery-plan.md, the backlog and the defect log become GitHub Issues, data-model.md and integration-points.md give way to Spec Kit's per-feature ones plus docs/architecture.md (C4), docs/task.md goes, telemetry becomes opt-in, Phase 7 names the tag, release notes, deployment record and rollback steps, and Phase 8 gains the incident postmortem. Every Generated-artifacts bullet is marked required, conditional (trigger) or optional, and verify-gate.js reads the marker."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 language: en
 id: 030-trim-roadmap-artifacts
 tags: [prompt, roadmap, artifacts, spec-kit, verify-gate]
