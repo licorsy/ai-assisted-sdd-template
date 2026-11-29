@@ -6,6 +6,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-11-29
+
+### Changed
+
+- The `graphify` entry in `docs/manuals/tool-library-catalog.md` is re-vetted: the source moved to `Graphify-Labs/graphify`, the license is Apache-2.0 (also fixed in `docs/references/token-economy.md`), and two fixed high-severity advisories set the minimum version to 0.9.115 (issue #76).
+
 ## [1.5.0] - 2026-11-29
 
 ### Added
