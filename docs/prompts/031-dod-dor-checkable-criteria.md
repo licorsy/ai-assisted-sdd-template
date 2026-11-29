@@ -2,10 +2,10 @@
 title: "Prompt 031: one Definition of Done, a Definition of Ready, and checkable phase criteria"
 doc_type: prompt
 description: "Closes issue #73. Phase 4 asked for a definition of done per task, which multiplies criteria nobody checks, and 14 Done bullets could not be checked as written ('a new person can understand the project in up to 15 minutes', 'PRD approved', 'minimum tests pass'). The roadmap gets one project-level Definition of Done in governance.md, seeded by /template-init; a Definition of Ready for tasks entering Phase 5; and Done bullets that each name something a reviewer or a script can check, including the security checks Phase 5 lacked and ISO/IEC 25010 targets for non-functional requirements."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 language: en
 id: 031-dod-dor-checkable-criteria
 tags: [prompt, roadmap, definition-of-done, definition-of-ready, acceptance-criteria]
