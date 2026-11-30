@@ -3,9 +3,9 @@ title: "Gate Verification Template - how to apply"
 doc_type: product-doc
 description: "Ready-to-apply, opt-in phase-gate artifact check (verify-gate.js) for projects generated from this template: checks a phase's roadmap.md Generated-artifacts bullets for file existence, only when a bullet is a single unambiguous path. This template repository does not adopt the check for itself."
 status: active
-version: "1.8"
+version: "1.9"
 created: 2026-07-27
-updated: 2026-11-28
+updated: 2026-11-30
 language: en
 id: gate-verification-template
 tags: [phase-gate, verification, tooling, reference-template, how-to]
@@ -56,6 +56,18 @@ Every Generated-artifacts bullet in `docs/strategy/roadmap.md` has the shape `<s
 Before the marker existed (roadmap v3.37, issue #72), the check looked only at a bullet's leading "If"/"Optional" word, and a mid-sentence condition such as Phase 7's old "`/docs/handbook.md` updated if needed" was existence-checked as if guaranteed. The marker removes that case: the condition is never mid-sentence any more.
 
 A checkable bullet is also only ever an *existence* check, not a content or freshness check. Bullets whose own prose says "updated" rather than "created" (for example, `` `CHANGELOG.md` updated ``) still only confirm the file exists, not that this phase actually touched it - `GATE PASS` never implies the phase's own changes landed there.
+
+## The gate log check (`check-gate-log.js`)
+
+[`check-gate-log.js`](check-gate-log.js) validates the `## Gate log` section of the generated project's `docs/status.md`, whose grammar is owned by `agents/orchestrator.md`, Step 2 (one line per phase entry and exit). It validates **positively**: every non-blank line in the section must match the grammar, a `CLOSED` line needs an earlier `ENTERED` line for the same phase, and dates never go backwards. An off-grammar line fails loudly instead of being skipped, because a boundary record that silently drops a line is the failure this log exists to prevent: the template's live pilot mined phase boundaries from prose, and the marker broke nine times without a single error.
+
+Copy it next to `verify-gate.js` and run it from the project root at each phase exit:
+
+```bash
+node scripts/check-gate-log.js
+```
+
+`GATE LOG PASS` (exit code 0) or `GATE LOG FAIL` (exit code 1) with each offending line. Its tests ([`check-gate-log.test.js`](check-gate-log.test.js)) run in this template's Governance scripts tests workflow. Like `verify-gate.js`, it is opt-in and never scaffolded by `/template-init`; the `## Gate log` section itself is, as an empty section of the `status.md` stub.
 
 ## Non-goals (deferred, not forgotten)
 

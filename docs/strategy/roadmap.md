@@ -3,9 +3,9 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.38"
+version: "3.39"
 created: 2024-07-04
-updated: 2026-11-28
+updated: 2026-11-30
 language: en
 id: roadmap
 tags: [roadmap, lifecycle, greenfield, brownfield, phase-gates]
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
+- v3.39: evidence reaches the human as a decision (issue #110): the phase transition records a gate log line in `status.md`; the seeded Definition of Done reports measured results with a comparison, n and confidence; the Phase 1 success metric and the Definition of Ready require a metric definition card; Phase 8 reads production signals against their cards' bands.
 - v3.38: every Acceptance criteria / Done bullet names something a reviewer or a script can check (issue #73): one project-level Definition of Done in `governance.md`, a Definition of Ready for tasks entering Phase 5, the Phase 0 five-question cold read of `README.md`, measurable success metric and ISO/IEC 25010 non-functional targets in the PRD, sign-offs recorded with who, date and version, C4 diagrams and zero `[NEEDS CLARIFICATION]` markers in Phase 3, `FR-###` coverage in Phase 4, dependency review and secret scan in Phase 5, per-scenario results in Phase 6.
 - v3.37: generated artifacts trimmed and each one marked `required`, `conditional (trigger)` or `optional` (issue #72): `README.md` replaces the handbook as the entry point; the problem statement, requirements, MVP scope and alternatives become sections of `prd.md`; user stories live only in Spec Kit's `spec.md`; `market.md` is conditional on a commercial product; `docs/plan.md` becomes `docs/delivery-plan.md`; the backlog is GitHub Issues and Milestones, its release-cycle index moves to `status.md`; `data-model.md` and `integration-points.md` give way to Spec Kit's per-feature ones plus one `docs/architecture.md` (C4); `docs/task.md` is gone; the defect log is `bug` Issues; Phase 7 names the tag, release notes, deployment record and rollback steps; Phase 8 adds the incident postmortem; telemetry is opt-in.
-- v3.36: Phase 0 and Phase 2 artifact lines name `/docs/risks.md` and `/docs/governance.md`, not the template's examples; Phase 5 Activity 6a runs once per feature; operating rule 6 escalates to independent review where each phase\'s Validation note requires it, and Activity 6a runs after every task has passed steps 1-8 (prompt 026).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -180,7 +180,7 @@ Each artifact is marked `required`, `conditional (trigger)` or `optional`; the s
 - `status.md` shows the current phase, blockers, the Step 0 startup choices, and next step - including which release cycle is in progress (the outer loop, Phase 8 re-entering Phases 1-7) alongside the current phase/step (the inner loop), since a single "current phase" field can't show both (`docs/manuals/operation-manual.md`, Step 14).
 - `/docs/risks.md` is consulted during discovery and planning.
 - ADRs record architectural, operational, and tooling decisions.
-- `governance.md` holds the project's single **Definition of Done**: the one quality bar every increment meets before it counts as done (Scrum Guide 2020). What varies per story is its acceptance criteria, written as Given/When/Then scenarios in Spec Kit's `spec.md`, not a definition of done per task. `agents/init.md` seeds it with: CI green on the pull request, including dependency review and secret scan; review approved; a test for every acceptance scenario in the slice; `CHANGELOG.md` and `status.md` updated; zero CRITICAL findings from `/speckit-analyze`; `/speckit-converge` reports `Converged`. The project may add to it, and records the change like any other governance decision.
+- `governance.md` holds the project's single **Definition of Done**: the one quality bar every increment meets before it counts as done (Scrum Guide 2020). What varies per story is its acceptance criteria, written as Given/When/Then scenarios in Spec Kit's `spec.md`, not a definition of done per task. `agents/init.md` seeds it with: CI green on the pull request, including dependency review and secret scan; review approved; a test for every acceptance scenario in the slice; `CHANGELOG.md` and `status.md` updated; zero CRITICAL findings from `/speckit-analyze`; `/speckit-converge` reports `Converged`; every measured result the increment reports (a metric, a benchmark, a pass rate) states its comparison, its n and its confidence, per `docs/manuals/operation-manual.md` Step 18 rule 8. The project may add to it, and records the change like any other governance decision.
 - The constitution (`.specify/memory/constitution.md`, produced in Phase 3) will define permanent guardrails for future work; Phase 0 only establishes the documentation and governance structure it lands in.
 
 #### Phase 0 - Acceptance criteria / Done
@@ -259,7 +259,7 @@ Transform a raw problem, or an existing system's actual behavior, into a validat
 
 #### Phase 1 - Acceptance criteria / Done
 
-- The PRD's problem statement names who has the problem, the pain, the evidence for it, and its impact, with at least one measurable success metric (baseline and target).
+- The PRD's problem statement names who has the problem, the pain, the evidence for it, and its impact, with at least one measurable success metric (baseline and target) that has a metric definition card (`docs/manuals/glossary.md`, Evidence at a gate).
 - The PRD's alternatives section compares at least 3 options on stated criteria, with a dated source for each claim that rests on one.
 - Functional and non-functional requirements are separated. Each non-functional requirement sits under an ISO/IEC 25010 quality characteristic (performance efficiency, reliability, security, usability, maintainability, compatibility, portability, functional suitability) with a measurable target, so Phase 6 can verify it.
 - If brownfield: current-state and desired-state requirements separated.
@@ -449,13 +449,13 @@ Turn the SPEC into small, clear, traceable tasks.
 - `specs/[NNN-feature-name]/tasks.md` becomes the implementation base. There is no project-level task file: it would restate Spec Kit's.
 - The current task slice or sprint backlog defines what enters the current round.
 - Acceptance criteria are used in review and testing.
-- The **Definition of Ready** is the entry bar for Phase 5, the counterpart of the Definition of Done in `governance.md`: a task without an ID, a story link, exact file paths and a named test is not picked up, it goes back to decomposition.
+- The **Definition of Ready** is the entry bar for Phase 5, the counterpart of the Definition of Done in `governance.md`: a task without an ID, a story link, exact file paths and a named test is not picked up, it goes back to decomposition. A task that collects or displays a metric also links that metric's definition card (`docs/manuals/glossary.md`, Evidence at a gate), so nothing is measured before someone has said which decision it serves and what counts as good.
 - For a visual, filterable view of tasks (not just the flat-file artifact) - one Issue per task, a Project board grouped by phase for execution, a table view for filtering - see `docs/manuals/role-operating-guide.md`, Section 6 and Part III.
 
 #### Phase 4 - Acceptance criteria / Done
 
 - Every task in `tasks.md` follows Spec Kit's format: an ID, the `[P]` marker where it can run in parallel, its story label, and an exact file path.
-- Definition of Ready: every task entering Phase 5 has an ID, a link to its story, exact file paths, and a named test (for a task whose output is not executable code, a named validation).
+- Definition of Ready: every task entering Phase 5 has an ID, a link to its story, exact file paths, and a named test (for a task whose output is not executable code, a named validation); a task that collects or displays a metric links its metric definition card.
 - Every functional requirement (`FR-###`) in `spec.md` maps to at least one task, and every acceptance scenario to a test task.
 - `/speckit-analyze` reports zero CRITICAL findings.
 - The current round's scope is the set of tasks assigned to the current milestone.
@@ -660,7 +660,7 @@ Keep the project understandable, auditable, and evolvable over time.
 
 - History from previous phases
 - Human feedback
-- Production signals - usage metrics, error-tracking trends, support feedback (from the P6 observability baseline, where it exists)
+- Production signals - usage metrics, error-tracking trends, support feedback (from the P6 observability baseline, where it exists), each read against the bands of its metric definition card
 - Scope changes
 - New risks and learnings
 
@@ -713,7 +713,8 @@ Do not move forward without:
 3. recording remaining decisions and open questions,
 4. updating project status,
 5. running independent review where this section calls for it,
-6. explicitly asking: "Can we move to the next phase?"
+6. explicitly asking: "Can we move to the next phase?", with the criteria shown as the gate summary of `agents/orchestrator.md` Step 2,
+7. recording the exit, and the next phase's entry, in the `## Gate log` of `/docs/status.md` (grammar in `agents/orchestrator.md` Step 2).
 
 If the answer is no:
 

@@ -3,9 +3,9 @@ title: "Glossary"
 doc_type: manual
 description: "This operating model's vocabulary, stated in market-standard terms wherever one exists: the release cycle versus the Scrum Increment, the phase model named as Stage-Gate with each stage's agile equivalent, and the four delivery surfaces (Roadmap, Board, Backlog, Reports) mapped onto this repository's real artifacts. Exists so a reader who already knows Scrum, Kanban, or Stage-Gate does not have to learn a bespoke dialect first."
 status: active
-version: "1.6"
+version: "1.7"
 created: 2026-08-03
-updated: 2026-11-28
+updated: 2026-11-30
 language: en
 id: glossary
 tags: [glossary, vocabulary, stage-gate, scrum, delivery-surfaces, onboarding]
@@ -17,9 +17,10 @@ related: [roadmap, operation-manual, role-operating-guide]
 
 Changelog of this document:
 
+- v1.7: new section "Evidence at a gate": finding card, gate summary, gate log, metric definition card, input and output metric (roadmap v3.39, issue #110).
 - v1.6: the Definition of Done is one project-level bar in `governance.md`, acceptance criteria stay per story in `spec.md`, and the Definition of Ready is named (roadmap v3.38, issue #73).
 - v1.5: the Release cycle, Roadmap, Board and Backlog rows follow the trimmed roadmap: `delivery-plan.md`, Spec Kit's `tasks.md` only, the backlog in GitHub Issues (roadmap v3.37, issue #72).
-- v1.4: drops the go-to-market spelling exception, since the file stays and now says `release cycle` (prompt 026).
+- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
 
@@ -75,6 +76,18 @@ Two false friends worth naming, because both have been mistaken for the Reports 
 
 - **`docs/reports/`** holds *external improvement reports* about this template and their proposal-tracking index. It has nothing to do with delivery reporting.
 - **Observability**, in this repository, means the P6 runtime baseline — structured logs, error tracking, a health endpoint. It is production instrumentation, not a document set.
+
+## Evidence at a gate
+
+How a measured fact reaches the human who decides. The market frame is Gartner's four analytics levels - descriptive (what happened), diagnostic (why), predictive (what comes next), prescriptive (what to do) - and GQM (Goal → Question → Metric): a metric exists to answer a question that serves a decision.
+
+| Term | Meaning | Owner |
+| --- | --- | --- |
+| **Finding card** | One measured fact that needs a decision, in five lines: what it is, what happened against a comparison, likely cause with confidence and n, if nothing changes, one action with its success check. Only a fact an action can remove becomes a card (the removability test); history is context | `docs/manuals/operation-manual.md`, Step 18 rule 8 |
+| **Gate summary** | The phase's acceptance criteria, one line each with ✅ / ➖ / ❌ / ❓ and its evidence, then at most three finding cards, then the recommendation | `agents/orchestrator.md`, Step 2 |
+| **Gate log** | The `## Gate log` section of `/docs/status.md`: one fixed-grammar line per phase entry and exit, the boundary record tools read without mining prose | `agents/orchestrator.md`, Step 2 |
+| **Metric definition card** | What a metric is before it is collected: the decision it serves, the question, the metric, its unit, its source, its bands (good / watch / act), its owner, and how an absent value is shown (`docs/references/missing-data-vocabulary.md`). Required by the Phase 1 success metric and the Definition of Ready | This table |
+| **Input and output metric** | An input metric is one the team controls directly (reviews done, questions asked); an output metric is the result it is meant to move (defects, revenue). Also called leading and lagging indicators. A card's action targets an input | This table |
 
 ## Deliberately unchanged
 
