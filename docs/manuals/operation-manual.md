@@ -3,9 +3,9 @@ title: "Operation Manual - Integrating Instructions Documents"
 doc_type: instruction
 description: "Operational guide for an AI-assisted software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.66"
+version: "3.67"
 created: 2024-07-04
-updated: 2026-11-28
+updated: 2026-11-30
 language: en
 id: operation-manual
 tags: [operating-model, phase-gates, governance, human-in-the-loop, living-documentation]
@@ -17,9 +17,9 @@ related: [orchestrator, roadmap, phase-reviewer, adversarial, doc-consistency, i
 
 Changelog of this document:
 
+- v3.67: Step 18 gains rule 8, measured results come as finding cards (what it is, what happened against a comparison, likely cause with confidence and n, if nothing changes, one action with its success check), with the removability test (issue #110, prompt 032).
 - v3.66: the duplication rule's data-model example points to `docs/architecture.md`, since the project-level `docs/references/data-model.md` is gone; the retrieval row says README instead of handbook (roadmap v3.37, issue #72).
 - v3.65: Step 14 layer 3 points to the roadmap's per-phase Validation notes for when independent review is required; Step 10's "never skippable" covers the layers the current phase's Validation note requires (prompt 026).
-- v3.64: `specs/[NNN-feature-name]/` (feature artifacts) joins `.specify/` (Spec Kit's memory) in the Living memory and Spec Kit rows, Step 8, Step 9's frontmatter scope, the search rule and Step 15; `--no-model-invocation` becomes an option, with its cost for an orchestrator-driven session; the ci-security row says dependency review runs at `staging`/`main` PRs (docs-consistency audit of 2026-11-19).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -431,7 +431,7 @@ This table maps *which* reasoning technique fits *which* activity shape. For how
 
 ## Step 18 - Human-interaction protocol
 
-Steps 10 and 14 define *when* the human must be consulted; this step defines *how*. Free-form prose questions push the parsing cost onto the human; these seven rules push it back onto the agent.
+Steps 10 and 14 define *when* the human must be consulted; this step defines *how*. Free-form prose questions push the parsing cost onto the human; these eight rules push it back onto the agent.
 
 Language: respond in the language the request was written in (Portuguese or English); default to Portuguese when ambiguous. The labels below have PT/EN pairs - use the pair matching the response language, never mixing the two in one list.
 
@@ -442,6 +442,15 @@ Language: respond in the language the request was written in (Portuguese or Engl
 5. **Action lists distinguish sequential from parallel.** Sequential actions render as a numbered markdown list in chronological order, one distinct step per line - never as an inline prose enumeration ("1. x; 2. y" inside a paragraph). Parallel or concurrent actions render as a bulleted list, one action per line. Both use tight spacing (a blank line between items only when a step is long or multi-sentence), and a next-step lead-in gets a bold section heading (for example: `### **Your next step**`).
 6. **Crucial context is never buried in a list.** Vital information or high-priority details are summarized objectively at the very end of the response, preceded by a single blank line, with the key sentence highlighted in bold - so a scanning reader cannot miss them inside a list body.
 7. **Code fences are for verbatim content only.** Reserve triple-backtick blocks for content meant to be copied exactly - commands, file paths to paste, strings to type. Never wrap ordinary prose lists in code fences: fencing strips markdown link formatting (file and PR references stop being clickable, breaking rule 3) and misuses a construct meant for literal content.
+
+8. **Measured results come as finding cards.** A number reported to the human - a metric, a test pass rate, a criterion's status, a duration - carries a comparison (target, baseline or previous value) and its sample size, or it is not reported as a finding. When it needs the human's attention, it comes as a **finding card**, one line per field, in this order:
+   - **What it is** - the name and a one-line definition, with the source document as a link (rule 3);
+   - **What happened** (descriptive) - the value with its unit, against its target, band or previous value;
+   - **Likely cause** (diagnostic) - a hypothesis labelled with its confidence (low / medium / high) and its n; with fewer than four data points it is a *pattern to watch*, never a conclusion;
+   - **If nothing changes** (predictive) - the consequence, and when its trigger fires;
+   - **What to do** (prescriptive) - one action, its deadline, and the check that will show it worked.
+
+   A card exists only if an action can remove it (the removability test); a fact no action can change - history - is context and stays in its document. An absent value uses `docs/references/missing-data-vocabulary.md`, never an estimate. At most three cards per response; the rest go to the living document they came from.
 
 This protocol governs the *form* of interactions, not their *frequency*; when to ask remains governed by Step 10 and the session's chosen interaction level.
 

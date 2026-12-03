@@ -6,6 +6,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-03
+
+### Added
+
+- Evidence reaches the human as a decision at every gate (`docs/prompts/032-data-to-decision-gates.md`, issue #110). Operation manual Step 18 gains rule 8: measured results come as **finding cards** (what it is, what happened against a comparison, likely cause with confidence and n, if nothing changes, one action with its success check). Both phase-exit formats in `agents/orchestrator.md` validate the criteria as a **gate summary**, and every phase entry and exit appends a fixed-grammar line to the new `## Gate log` of `/docs/status.md`. The reference `check-gate-log.js` validates that grammar, and its tests run in the Governance scripts tests workflow.
+
+### Changed
+
+- The seeded Definition of Done requires every measured result to state its comparison, n and confidence. The Phase 1 success metric and the Definition of Ready require a **metric definition card** (glossary, new section "Evidence at a gate"). Phase 8 reads production signals against their cards' bands, and the role guide's Section 11 gains a data lens.
+
 ## [1.5.1] - 2026-11-29
 
 ### Changed

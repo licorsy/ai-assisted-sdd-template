@@ -3,9 +3,9 @@ title: "Role Operating Guide — Product, Delivery, and All Lifecycle Roles"
 doc_type: manual
 description: "Single operating guide covering the project/product/product-owner surface and its extension to every other lifecycle role (architect, engineer, QA, DevOps, scrum master, stakeholder) for one person operating solo across the full roadmap."
 status: active
-version: "2.16"
+version: "2.17"
 created: 2024-07-04
-updated: 2026-11-28
+updated: 2026-11-30
 language: en
 id: role-operating-guide
 tags: [project-management, product-management, product-ownership, all-roles, solo-operator, role-switching, github-issues, scrum]
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, go-to-market, init]
 
 Changelog of this document:
 
+- v2.17: Section 11 adds the data lens: a measured result is checked for its comparison, n and confidence, and a metric task for its definition card (roadmap v3.39, issue #110).
 - v2.16: Section 11 checks the single project-level Definition of Done in `governance.md` through role lenses, instead of defining one per role; Section 13 step 3 points to it (roadmap v3.38, issue #73).
 - v2.15: role tables follow the trimmed roadmap: `delivery-plan.md`, `architecture.md`, the backlog as GitHub Issues and Milestones, defects as `bug` Issues (roadmap v3.37, issue #72).
-- v2.14: Section 13 item 4 runs the phase reviewer when the roadmap's Validation note requires it, not at every transition (prompt 026).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -198,6 +198,7 @@ The project has one Definition of Done, in `/docs/governance.md` (roadmap, Phase
 - **DevOps**: the change can actually be deployed with the current pipeline, not just run locally.
 - **Project manager**: the change is recorded in the plan, status, and changelog.
 - **Stakeholder**: the change still serves the goal recorded in the PRD.
+- **Data (any role that reports a number)**: every measured result states its comparison, its n and its confidence, and every metric the change collects or displays has a metric definition card (`docs/manuals/glossary.md`, Evidence at a gate).
 
 If time pressure makes it tempting to skip one of these checks, that is precisely the situation `agents/phase-reviewer.md` is designed to catch.
 
