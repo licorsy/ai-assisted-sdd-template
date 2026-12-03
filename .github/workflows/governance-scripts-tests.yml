@@ -35,4 +35,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run governance script tests
-        run: node --test .github/scripts/*.test.js
+        # The reference scripts under docs/references/ ship to generated
+        # projects; their tests run here so they cannot rot unseen (prompt 032).
+        run: node --test .github/scripts/*.test.js docs/references/gate-verification-template/*.test.js

@@ -3,9 +3,9 @@ title: "Orchestrator Prompt"
 doc_type: instruction
 description: "Orchestrate the creation and evolution of a software product or platform as a generic AI-assisted development system, with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.29"
+version: "3.30"
 created: 2024-07-04
-updated: 2026-11-28
+updated: 2026-11-30
 language: en
 id: orchestrator
 tags: [orchestrator, phase-sequencing, roadmap-path-selection, spec-kit]
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, role-operating-guide]
 
 Changelog of this document:
 
+- v3.30: both phase-exit formats validate the criteria as a gate summary (one line per criterion with its Step 3 determination and evidence, then at most three finding cards per `docs/manuals/operation-manual.md` Step 18 rule 8), and every phase entry and exit appends a fixed-grammar line to the `## Gate log` of `/docs/status.md` (issue #110, prompt 032).
 - v3.29: the source-of-truth list drops `/docs/handbook.md` for `README.md`, adds `/docs/prd.md`, `/docs/delivery-plan.md` and `/docs/architecture.md`; telemetry is opt-in at bootstrap (roadmap v3.37, issue #72).
 - v3.28: "never skippable" covers the Step 14 layers the current phase's Validation note requires; the end-of-phase checklist asks for independent review where the phase\'s Validation note requires it (prompt 026).
-- v3.27: the source-of-truth list gains `specs/[NNN-feature-name]/` (docs-consistency audit of 2026-11-19).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -129,18 +129,28 @@ At the end of every phase, report using the format chosen at Step 0, choice 5 ("
 1. Summarize what changed.
 2. List created or updated artifacts.
 3. State how the artifacts will be used next.
-4. Validate the phase acceptance criteria.
+4. Validate the phase acceptance criteria as a **gate summary** (defined below).
 5. Recommend whether an independent review via `agents/phase-reviewer.md` is warranted for this transition (see `docs/manuals/operation-manual.md`, Step 14).
 6. Ask explicitly whether you may move forward.
 
-**Standardized six-field brief (opt-in, Step 0 choice 5 only - never automatic):** first validate the phase acceptance criteria and decide on an independent-review recommendation, as internal pre-checks - same substance as free-prose items 4-5 above, not restated as separate fields - then report exactly these six fields, in this fixed order, sized to fit one Slack message (soft budget: roughly 2000 characters; a field that would blow the budget links out to the living doc instead of inlining):
+**Standardized six-field brief (opt-in, Step 0 choice 5 only - never automatic):** first validate the phase acceptance criteria as a **gate summary** (defined below) and decide on an independent-review recommendation, as internal pre-checks - same substance as free-prose items 4-5 above, not restated as separate fields - then report exactly these six fields, in this fixed order, sized to fit one Slack message (soft budget: roughly 2000 characters; a field that would blow the budget links out to the living doc instead of inlining):
 
 1. **Summary (business level)** - what / why / how, in plain, non-technical language.
 2. **Decisions made** - the concrete calls taken this phase, each linking its ADR or decision-log entry if one exists.
 3. **Artifacts created/changed** - as clickable relative links.
-4. **Metrics** - tokens and duration for the phase, read from `docs/telemetry/sessions.jsonl` if the project adopted it; if not adopted, state "not tracked (telemetry not adopted)" for both. Cost always reads "not tracked (no cost data collected)" regardless of adoption - `docs/references/telemetry-template/session-entry.schema.json` has no cost field at all. Never estimate any of the three. These "not tracked (…)" strings and the "none" below are this brief's own instances of the shared convention in `docs/references/missing-data-vocabulary.md` - an absent value is named, never silently omitted and never guessed at.
-5. **What actually deserves their attention** - the one thing, if anything, that needs founder judgment beyond a rubber-stamp (a risk, an ambiguity, a deviation); write "none" explicitly when there isn't one - never omit the field.
+4. **Metrics** - each reported per Step 18 rule 8 (a comparison and its n, or a named absence) - tokens and duration for the phase, read from `docs/telemetry/sessions.jsonl` if the project adopted it; if not adopted, state "not tracked (telemetry not adopted)" for both. Cost always reads "not tracked (no cost data collected)" regardless of adoption - `docs/references/telemetry-template/session-entry.schema.json` has no cost field at all. Never estimate any of the three. These "not tracked (…)" strings and the "none" below are this brief's own instances of the shared convention in `docs/references/missing-data-vocabulary.md` - an absent value is named, never silently omitted and never guessed at.
+5. **What actually deserves their attention** - the one thing, if anything, that needs founder judgment beyond a rubber-stamp (a risk, an ambiguity, a deviation), as a finding card (Step 18 rule 8); write "none" explicitly when there isn't one - never omit the field.
 6. **Next step + the gate question** - what happens next if approved, and the literal go/no-go question, formatted per Step 18's lettered style when there is a real choice to offer.
+
+**Gate summary (both formats).** One line per acceptance criterion of the phase, in the roadmap's order, each with its Step 3 determination as a symbol and its evidence as a link: ✅ met (directly, or via a named local analog), ➖ not applicable (with the reason), ❌ not met, ❓ not measured (named per `docs/references/missing-data-vocabulary.md`). Then at most three finding cards (`docs/manuals/operation-manual.md`, Step 18 rule 8) for the ❌ and ❓ lines that need a decision, then the recommendation. A ❌ line blocks the transition until it is fixed or the human records an exception.
+
+**Gate log (both formats).** When a phase is entered, and again when the human approves its exit, append one line to the `## Gate log` section of `/docs/status.md`, in this exact grammar:
+
+`- YYYY-MM-DD | Phase N | ENTERED`
+
+`- YYYY-MM-DD | Phase N | CLOSED | met M | n/a A | not met F | not measured U | human-min H`
+
+`H` is the human's own estimate of their minutes in the phase, asked once at the exit and recorded as given, or `-` when not given; it is a heuristic, never a measurement. The log is the phase-boundary record other tools read: `docs/telemetry/sessions.jsonl` holds the sessions, this log holds the boundaries. `docs/references/gate-verification-template/check-gate-log.js` validates the grammar where the project adopted it.
 
 Either format is followed by:
 
@@ -176,7 +186,7 @@ Any question about the project, asked in plain language, should be answered by r
 
 **Reverse the conversation direction.** Steps 0-2 already put this into practice: don't wait passively for direction - proactively state the current phase, propose the smallest next step, and ask whether to proceed, at every turn where that's warranted. This names an existing pattern; it does not add a new one (term inspired by AI-DLC's vocabulary for the same practice, adopted here with no dependency on that framework).
 
-Apply all seven rules of `docs/manuals/operation-manual.md`, Step 18, verbatim — they are canonical there and are not restated here. Two additions specific to this session:
+Apply all eight rules of `docs/manuals/operation-manual.md`, Step 18, verbatim — they are canonical there and are not restated here. Two additions specific to this session:
 
 - Distinguish facts, assumptions, and proposed actions.
 - Keep scope narrow enough to complete the current phase cleanly.
