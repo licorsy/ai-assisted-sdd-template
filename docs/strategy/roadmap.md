@@ -3,9 +3,9 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.39"
+version: "3.40"
 created: 2024-07-04
-updated: 2026-11-30
+updated: 2026-12-10
 language: en
 id: roadmap
 tags: [roadmap, lifecycle, greenfield, brownfield, phase-gates]
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
+- v3.40: the Definition of Done asks for the secret scan on every pull request and dependency review at the promotion pull request, and says what runs outside `licorsy` (issues #116 and #108).
 - v3.39: evidence reaches the human as a decision (issue #110): the phase transition records a gate log line in `status.md`; the seeded Definition of Done reports measured results with a comparison, n and confidence; the Phase 1 success metric and the Definition of Ready require a metric definition card; Phase 8 reads production signals against their cards' bands.
 - v3.38: every Acceptance criteria / Done bullet names something a reviewer or a script can check (issue #73): one project-level Definition of Done in `governance.md`, a Definition of Ready for tasks entering Phase 5, the Phase 0 five-question cold read of `README.md`, measurable success metric and ISO/IEC 25010 non-functional targets in the PRD, sign-offs recorded with who, date and version, C4 diagrams and zero `[NEEDS CLARIFICATION]` markers in Phase 3, `FR-###` coverage in Phase 4, dependency review and secret scan in Phase 5, per-scenario results in Phase 6.
-- v3.37: generated artifacts trimmed and each one marked `required`, `conditional (trigger)` or `optional` (issue #72): `README.md` replaces the handbook as the entry point; the problem statement, requirements, MVP scope and alternatives become sections of `prd.md`; user stories live only in Spec Kit's `spec.md`; `market.md` is conditional on a commercial product; `docs/plan.md` becomes `docs/delivery-plan.md`; the backlog is GitHub Issues and Milestones, its release-cycle index moves to `status.md`; `data-model.md` and `integration-points.md` give way to Spec Kit's per-feature ones plus one `docs/architecture.md` (C4); `docs/task.md` is gone; the defect log is `bug` Issues; Phase 7 names the tag, release notes, deployment record and rollback steps; Phase 8 adds the incident postmortem; telemetry is opt-in.
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -180,7 +180,7 @@ Each artifact is marked `required`, `conditional (trigger)` or `optional`; the s
 - `status.md` shows the current phase, blockers, the Step 0 startup choices, and next step - including which release cycle is in progress (the outer loop, Phase 8 re-entering Phases 1-7) alongside the current phase/step (the inner loop), since a single "current phase" field can't show both (`docs/manuals/operation-manual.md`, Step 14).
 - `/docs/risks.md` is consulted during discovery and planning.
 - ADRs record architectural, operational, and tooling decisions.
-- `governance.md` holds the project's single **Definition of Done**: the one quality bar every increment meets before it counts as done (Scrum Guide 2020). What varies per story is its acceptance criteria, written as Given/When/Then scenarios in Spec Kit's `spec.md`, not a definition of done per task. `agents/init.md` seeds it with: CI green on the pull request, including dependency review and secret scan; review approved; a test for every acceptance scenario in the slice; `CHANGELOG.md` and `status.md` updated; zero CRITICAL findings from `/speckit-analyze`; `/speckit-converge` reports `Converged`; every measured result the increment reports (a metric, a benchmark, a pass rate) states its comparison, its n and its confidence, per `docs/manuals/operation-manual.md` Step 18 rule 8. The project may add to it, and records the change like any other governance decision.
+- `governance.md` holds the project's single **Definition of Done**: the one quality bar every increment meets before it counts as done (Scrum Guide 2020). What varies per story is its acceptance criteria, written as Given/When/Then scenarios in Spec Kit's `spec.md`, not a definition of done per task. `agents/init.md` seeds it with: CI green on the pull request, including a secret scan that ran and passed (a skipped job does not count); dependency review green on the promotion pull request into `staging` or `main`; review approved; a test for every acceptance scenario in the slice; `CHANGELOG.md` and `status.md` updated; zero CRITICAL findings from `/speckit-analyze`; `/speckit-converge` reports `Converged`; every measured result the increment reports (a metric, a benchmark, a pass rate) states its comparison, its n and its confidence, per `docs/manuals/operation-manual.md` Step 18 rule 8. The project may add to it, and records the change like any other governance decision.
 - The constitution (`.specify/memory/constitution.md`, produced in Phase 3) will define permanent guardrails for future work; Phase 0 only establishes the documentation and governance structure it lands in.
 
 #### Phase 0 - Acceptance criteria / Done
@@ -520,7 +520,7 @@ During sprint execution, actual system assets are generated.
 
 - The increment meets the Definition of Done in `governance.md`.
 - CI is green on the pull request: lint, type-check where the stack has one, and tests.
-- Dependency review and secret scan are green on the pull request. Generated projects inherit both through `pr-checks.yml`, which calls `ci-security.yml`; dependency review runs on pull requests into `staging` and `main`.
+- The secret scan passed on the pull request, and dependency review passes on the promotion pull request into `staging` or `main`. In `pr-checks.yml`, a project owned by `licorsy` gets both from `ci-security.yml`; any other owner gets the secret scan from the local `secret-scan` job and no dependency review until it re-points or un-guards `ci-security`. A private repository without GitHub Advanced Security cannot run dependency review: its `governance.md` records that. Check the job list of the run: one scan job shows as passed and the other as skipped, and two skipped jobs are not a pass.
 - `/speckit-analyze` reports no constitution violation.
 - `/speckit-converge` reports `Converged` for the feature (no unbuilt work left in `tasks.md`).
 - The pull request approval is the recorded human checkpoint: approver and date are on the pull request.

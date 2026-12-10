@@ -3,8 +3,9 @@
 # local pre-commit is the continuous gate everywhere including develop; the
 # pre-commit job here (file-content hooks only) is the remote backstop, run only
 # at the two deliberate promotion points (staging, main) or on demand, to
-# save Actions minutes. ci-docs/ci-security are NOT branch-restricted: docs
-# correctness and secret scanning should be caught as early as develop.
+# save Actions minutes. ci-docs, ci-security and secret-scan are NOT
+# branch-restricted: docs correctness and secret scanning should be caught as
+# early as develop.
 #
 # No `push:` trigger, deliberately. It used to run on develop and main, which
 # re-reported the same check contexts a second time on any pull request whose
@@ -91,11 +92,12 @@ jobs:
   # ADOPTERS, READ THIS. This repository is a GitHub template, so a project
   # created from it inherits a dependency on workflow definitions the Licorsy
   # organization controls and could change or delete. The owner guard on this
-  # job and the next makes that explicit rather than silent: outside `licorsy`
-  # both are skipped, and no documentation or security check runs until you
+  # job and on ci-security makes that explicit: outside `licorsy` both are
+  # skipped, so no documentation check and no dependency review runs until you
   # decide what should. To turn them on, either repoint the `uses:` lines at
   # your own copies of these workflows, or delete the `if:` if you are content
-  # to consume Licorsy's.
+  # to consume Licorsy's. Secret scanning does not depend on that decision: the
+  # secret-scan job below covers every other owner.
   #
   # The guard is a job-level `if:` on purpose. A reusable-workflow call
   # supports only job-level conditions, and `hashFiles()` is not a recognized
@@ -126,3 +128,39 @@ jobs:
       contents: read
       pull-requests: read
     secrets: inherit
+
+  # Secret scanning for every owner ci-security skips (issue #116): a skipped
+  # job reports success, so without this a generated project merged unscanned
+  # pull requests that looked green. Runs the gitleaks CLI, which needs no
+  # GITLEAKS_LICENSE (gitleaks-action does, on organization repositories) and
+  # no Licorsy-controlled workflow. Dependabot does not update this binary:
+  # bump version and checksum together, from the release's checksums file.
+  secret-scan:
+    if: github.repository_owner != 'licorsy'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP" gitleaks
+          rm gitleaks.tar.gz
+      # A pull request is scanned over its own commits; a manual run scans the
+      # whole history.
+      - name: Scan for secrets
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          range=()
+          if [ -n "$BASE_SHA" ]; then range=("--log-opts=${BASE_SHA}..${HEAD_SHA}"); fi
+          "$RUNNER_TEMP/gitleaks" git --redact --verbose "${range[@]}" .
