@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-10
+
 ### Fixed
 
 - Secret scanning runs in generated projects whatever their owner: `pr-checks.yml` gains a local `secret-scan` job (gitleaks CLI, pinned by version and checksum, no `GITLEAKS_LICENSE`) for every owner that `ci-security` skips (`docs/prompts/033-secret-scan-any-owner.md`, issue #116).
