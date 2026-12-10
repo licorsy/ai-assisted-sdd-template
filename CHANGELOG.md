@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-10
+
 ### Fixed
 
 - Documentation drift after v1.4.0-v1.5.1 and the 2026-12-05 review (`docs/prompts/034-fix-doc-drift-after-1-5.md`, issue #109): `example-` ids on the worked examples, the missing measured-result item in the example Definition of Done, the always-on rule's carve-out in the adapters, and stale pointers.
