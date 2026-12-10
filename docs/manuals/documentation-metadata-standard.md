@@ -3,9 +3,9 @@ title: "Documentation Metadata Standard"
 doc_type: instruction
 description: "Defines the mandatory YAML frontmatter schema for every Markdown documentation file and roadmap-generated artifact in this repository, and the rule for applying it whenever such a file is created or materially updated."
 status: active
-version: "1.34"
+version: "1.35"
 created: 2026-07-07
-updated: 2026-11-28
+updated: 2026-12-10
 language: en
 id: documentation-metadata-standard
 tags: [frontmatter, metadata, documentation-standard, retrieval, rag, diataxis]
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, example-adr-0001-documentation-and-governan
 
 Changelog of this document:
 
+- v1.35: drift fixes from the documentation reviews (issue #109).
 - v1.34: Section 7's artifact table follows the trimmed roadmap (v3.37, issue #72): `docs/handbook.md`, the Phase 1 references folded into `docs/prd.md`, `docs/references/backlog.md`, `data-model.md`, `integration-points.md` and `docs/task.md` leave; `docs/delivery-plan.md`, `docs/architecture.md`, Spec Kit's per-feature `data-model.md` and `contracts/`, and `docs/references/incidents/` enter.
 - v1.33: the `id` row names the `example-` prefix for worked examples under `docs/manuals/examples/`, so a generated project's own documents take the plain id (issue #60).
-- v1.32: states the Diataxis commitment itself (the example ADR-0001 only illustrates it); the governance row names `/docs/` paths; catalog `lastreviewed` also moves on entry removal; Section 5 heading drops "and ADR-0001" (prompt 026).
 - Older entries: see `git log --follow` on this file.
 
 ---
@@ -33,6 +33,7 @@ Applies to:
 - `agents/` — live subagent operating instructions: `agents/orchestrator.md`, `agents/phase-reviewer.md`, `agents/tool-discovery.md`, `agents/adversarial.md`, `agents/init.md`, `agents/doc-consistency.md`.
 - `docs/manuals/` — the operation manual, this standard, the role guide, the glossary, the prompt-engineering and agent-design guides, and the tool catalog; `docs/manuals/examples/` holds the worked examples an adopter replaces (governance, risk register, example ADR, and an optional Phase 1 PRFAQ scaffold).
 - `docs/strategy/` — the execution roadmap and the optional go-to-market roadmap.
+- `docs/business/` — business artifacts the roadmap generates, such as `market.md`.
 - `docs/adr/` — this template's real ADRs (`0002`-`0005`).
 - `docs/visuals/` — the template visual overview.
 - `docs/references/` — this template's own reference material for adopters: token-economy decisions, the unvetted tools-ecosystem shortlist, the missing-data vocabulary, and the `infra-templates/`, `telemetry-template/`, and `gate-verification-template/` READMEs (nested one level deep; the lint walks recursively).
@@ -173,7 +174,7 @@ related: [orchestrator, roadmap, phase-reviewer, documentation-metadata-standard
 
 ## 9. Verification checklist
 
-Enforcement is prompt-based for the checks below; a GitHub Action (`.github/workflows/pr-checks.yml`'s `ci-docs` job, delegating to `licorsy/platform-workflows`'s reusable `ci-docs.yml`, which runs `licorsy/docs-governance`; originally `docs-frontmatter-lint.yml`, prompt-013, then the standalone `docs-governance.yml`, prompt-NNN — TBD) automates checks 1, 2, and 3 for every directory in `.github/scripts/doc-scope.js`'s `CATEGORY_DIRS`, plus `QUICKSTART.md` (Section 1's one in-scope root file), on every push and pull request; the same workflow's `internal-links` rule (originally `.github/scripts/check-internal-links.js`, prompt-017) automates check 4 for link-formatted references. **In a project created from this template outside the `licorsy` organization, none of that automation runs**: the `ci-docs` job is guarded by `if: github.repository_owner == 'licorsy'`, so an adopter who has not repointed the `uses:` line at their own copy is running every check below manually, not just the ones listed as manual. What stays manual: check 2's `adr`-status-mirrors-body rule, check 4 for paths mentioned as inline code rather than as Markdown links, and check 5's `tool-catalog` freshness bump. Whoever creates or updates an in-scope file confirms:
+Enforcement is prompt-based for the checks below; a GitHub Action (`.github/workflows/pr-checks.yml`'s `ci-docs` job, delegating to `licorsy/platform-workflows`'s reusable `ci-docs.yml`, which runs `licorsy/docs-governance`; originally `docs-frontmatter-lint.yml`, prompt-013, then the standalone `docs-governance.yml`) automates checks 1, 2, and 3 for every directory in `.github/scripts/doc-scope.js`'s `CATEGORY_DIRS`, plus the root files Section 1 lists (`SCOPE_FILES` in `.github/scripts/doc-scope.js`), on every push and pull request; the same workflow's `internal-links` rule (originally `.github/scripts/check-internal-links.js`, prompt-017) automates check 4 for link-formatted references. **In a project created from this template outside the `licorsy` organization, none of that automation runs**: the `ci-docs` job is guarded by `if: github.repository_owner == 'licorsy'`, so an adopter who has not repointed the `uses:` line at their own copy is running every check below manually, not just the ones listed as manual. What stays manual: check 2's `adr`-status-mirrors-body rule, check 4 for paths mentioned as inline code rather than as Markdown links, and check 5's `tool-catalog` freshness bump. Whoever creates or updates an in-scope file confirms:
 
 1. **Structural** — the file starts with `---`, has a closing `---` before the H1, and all 8 required fields (Section 2) are present and non-empty.
 2. **Enum** — `doc_type` matches the file's actual location (Section 4); `status` is one of the four allowed values; for `adr`-typed files, frontmatter `status` matches the body's own `## Status` section.

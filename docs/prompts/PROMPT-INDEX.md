@@ -3,7 +3,7 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.44"
+version: "1.47"
 created: 2026-07-31
 updated: 2026-12-10
 language: en
@@ -51,6 +51,10 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `030-trim-roadmap-artifacts` | archived | Closes issue #72: the roadmap keeps one document per purpose (README, PRD with sections, delivery plan, architecture, Spec Kit's per-feature files, GitHub Issues for backlog and defects), every artifact is marked required, conditional or optional, and `verify-gate.js` reads the marker. |
 | `031-dod-dor-checkable-criteria` | archived | Closes issue #73: one project-level Definition of Done in `governance.md`, a Definition of Ready for Phase 5, and Done bullets a reviewer or a script can check in every phase. |
 | `032-data-to-decision-gates` | archived | Closes issue #110: finding cards for measured results (Step 18 rule 8), a gate summary and a fixed-grammar gate log at every phase exit, a metric definition card in the Definition of Ready, and the measured-result item in the seeded Definition of Done. |
-| `033-secret-scan-any-owner` | active | Closes issues #116 and #108: a local `secret-scan` job covers owners that `ci-security` skips, and the seeded Definition of Done asks for dependency review at the promotion pull request. |
+| `033-secret-scan-any-owner` | archived | Closes issues #116 and #108: a local `secret-scan` job covers owners that `ci-security` skips, and the seeded Definition of Done asks for dependency review at the promotion pull request. |
+| `034-fix-doc-drift-after-1-5` | active | Named batch closing issue #109: example ids, the example Definition of Done, adapter carve-out, wrapper and stale pointers. |
+| `034-context-budget` | active | Context-budget item of issue #112: `check-context-budget.js` and its workflow fail a pull request when `AGENTS.md` or `CLAUDE.md` passes 200 lines or 25 KB, and warn above 100 lines. |
+| `035-project-board-setup` | active | Closes issue #58: optional `Role` board field and the current GitHub Projects click path. |
+| `036-requirements-elicitation` | active | Closes issue #63: Phase 1 elicitation in two passes, requirement format, and the two interview skills cataloged. |
 
 Historical note: the pre-2026-07-31 prompt archive (numbered up to `109` at the time the private source repository was archived) is not migrated here and is not indexed by this table — see `docs/adr/0005-public-release.md` and `docs/prompts/001-restart-prompt-archive-and-source-of-truth.md` for why.

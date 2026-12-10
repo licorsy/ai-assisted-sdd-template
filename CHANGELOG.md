@@ -6,6 +6,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-10
+
+### Fixed
+
+- Documentation drift after v1.4.0-v1.5.1 and the 2026-12-05 review (`docs/prompts/034-fix-doc-drift-after-1-5.md`, issue #109): `example-` ids on the worked examples, the missing measured-result item in the example Definition of Done, the always-on rule's carve-out in the adapters, and stale pointers.
+
+### Changed
+
+- Phase 1 requirements elicitation has a method: an operator interview, then a stakeholder questionnaire, with a measurable acceptance criterion per functional requirement (`docs/prompts/036-requirements-elicitation.md`, issue #63).
+- Project board setup: the `Role` field is optional and the steps follow the current GitHub Projects UI (`docs/prompts/035-project-board-setup.md`, issue #58).
+
+### Added
+
+- A context budget for the files loaded in every session: a pull request fails when `AGENTS.md` or `CLAUDE.md` passes 200 lines or 25 KB, and warns above 100 lines (`docs/prompts/034-context-budget.md`, issue #112).
+
 ## [1.6.1] - 2026-12-10
 
 ### Fixed
@@ -40,7 +55,6 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Every third-party action in this repository's own workflows is pinned by commit SHA with a `# vX.Y.Z` comment, per the organization's single pinning policy (`SECURITY-BASELINE.md` "Third-party actions"), and bumped to current releases: `actions/checkout` v7.0.1, `actions/setup-python` v7.1.0, `actions/upload-artifact` v7.0.2, `github/codeql-action/upload-sarif` v4.39.5, `ossf/scorecard-action` v2.6.0 (#74).
 - The shipped `docs/references/infra-templates/` workflows move to the same comment format (trailing `# vX.Y.Z`, which Dependabot keeps current) and to current releases: `actions/checkout` v7.0.1, `amannn/action-semantic-pull-request` v6.1.4, `googleapis/release-please-action` v5.0.0 (its only breaking change is the Node 24 runtime) (#74).
 - `.pre-commit-config.yaml` revisions follow the git-governance scaffold: `pre-commit-hooks` v6.0.0, `conventional-pre-commit` v4.5.0; the hooks pass on the whole tree (#74).
-
 - `.claude/settings.json` declares the marketplaces of the plugins it enables (`extraKnownMarketplaces`, `github: licorsy/git-governance` and `licorsy/docs-governance`), so a generated project resolves them on a machine that never registered them, once the folder is trusted (#75, licorsy/git-governance#63).
 - `.pre-commit-config.yaml`'s commented docs-governance entry now points at the published `docgov-changed` hook (`repo: https://github.com/licorsy/docs-governance`, `rev: v1.7.1`) instead of a `repo: local` block with a machine-specific path to docgov, which could never be committed (licorsy/git-governance#64, licorsy/docs-governance#64). Uncomment it in a generated project that has a `.docgov.config.js`.
 

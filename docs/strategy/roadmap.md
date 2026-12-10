@@ -3,7 +3,7 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.40"
+version: "3.42"
 created: 2024-07-04
 updated: 2026-12-10
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
+- v3.42: Phase 1 Activities 5 and 6 gain an elicitation method (operator interview, then stakeholder questionnaire) and a requirement format, with a matching Done item (issue #63).
+- v3.41: drift fixes from the documentation reviews (issue #109).
 - v3.40: the Definition of Done asks for the secret scan on every pull request and dependency review at the promotion pull request, and says what runs outside `licorsy` (issues #116 and #108).
-- v3.39: evidence reaches the human as a decision (issue #110): the phase transition records a gate log line in `status.md`; the seeded Definition of Done reports measured results with a comparison, n and confidence; the Phase 1 success metric and the Definition of Ready require a metric definition card; Phase 8 reads production signals against their cards' bands.
-- v3.38: every Acceptance criteria / Done bullet names something a reviewer or a script can check (issue #73): one project-level Definition of Done in `governance.md`, a Definition of Ready for tasks entering Phase 5, the Phase 0 five-question cold read of `README.md`, measurable success metric and ISO/IEC 25010 non-functional targets in the PRD, sign-offs recorded with who, date and version, C4 diagrams and zero `[NEEDS CLARIFICATION]` markers in Phase 3, `FR-###` coverage in Phase 4, dependency review and secret scan in Phase 5, per-scenario results in Phase 6.
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -220,8 +220,8 @@ Transform a raw problem, or an existing system's actual behavior, into a validat
 2. Brainstorm 3 to 5 approaches. When the problem resembles a well-served commodity category (calendars, CRM, payments, scheduling, and similar), one of the brainstormed approaches must be "adopt an existing product or service, build nothing custom" - not mandatory when the problem is genuinely novel or the product itself is the differentiator; record a one-line note either way (included, or explicitly excluded and why).
 3. Perform a Tree of Thought analysis to compare alternatives and expose gaps, risks, and opportunities (see `docs/manuals/operation-manual.md`, Step 17).
 4. Refine the strongest approach or combine compatible ideas. If the outcome is a surface - a page, a report, a view, a CLI output shape - whose "taste" or whose information design must be resolved, spike disposable variants first (P9, `docs/manuals/prompt-engineering-guide.md`, Section 12) and have the human react to one before continuing.
-5. Gather functional requirements.
-6. Gather non-functional requirements.
+5. Gather functional requirements in two passes: (a) interview the human operator one question at a time, walking the decision tree, with a recommended answer for each question, and look facts up in the repository instead of asking for them; (b) turn the gaps only an external stakeholder can fill into a questionnaire they answer asynchronously, or record in one line that there are none. Write each requirement as one statement with a measurable acceptance criterion; the EARS pattern ("When <trigger>, the system shall <response>") is a suggested form. The method depends on no tool; optional aids are cataloged in `docs/manuals/tool-library-catalog.md`.
+6. Gather non-functional requirements with the same two passes.
 7. If brownfield: separate "how it works today" from "how it should work" explicitly (section 3).
 8. Define MVP scope versus future scope.
 9. Research market and competitors. If the problem/market/prior-art isn't yet validated, or needs deeper research capability than the agent itself has, use the guided external deep-research handoff pattern (P8, `docs/manuals/prompt-engineering-guide.md`, Section 12).
@@ -250,7 +250,7 @@ Transform a raw problem, or an existing system's actual behavior, into a validat
 
 #### Phase 1 - Artifacts instructions
 
-- `prd.md` is what and why, in one place. Its sections: problem statement, alternatives considered (Activities 2-4: the options and why one won), functional and non-functional requirements, MVP versus future scope, value proposition, open questions, and the feature list. These were separate documents that "fed the PRD", which meant copying their content into it; now they are its sections.
+- `prd.md` is what and why, in one place. Its sections: problem statement, alternatives considered (Activities 2-4: the options and why one won), functional and non-functional requirements, MVP versus future scope, value proposition, open questions, and the feature list. A fact obtained from a person enters the PRD with its source and date. These were separate documents that "fed the PRD", which meant copying their content into it; now they are its sections.
 - The brainstorm and the Tree of Thought are process, not artifacts. Their durable part, the alternatives and why one won, goes in the PRD's alternatives section or in the ADR of that decision.
 - The PRD lists features only. User stories, with priority and Given/When/Then acceptance scenarios, live once, in Spec Kit's `specs/[NNN-feature-name]/spec.md` (Phase 3).
 - `market.md` supports business justification and differentiation. When the product is not commercial (an internal tool, research), skip it and say so in one line of the PRD; Activity 10's comparison then goes in the PRD's alternatives section.
@@ -261,6 +261,7 @@ Transform a raw problem, or an existing system's actual behavior, into a validat
 
 - The PRD's problem statement names who has the problem, the pain, the evidence for it, and its impact, with at least one measurable success metric (baseline and target) that has a metric definition card (`docs/manuals/glossary.md`, Evidence at a gate).
 - The PRD's alternatives section compares at least 3 options on stated criteria, with a dated source for each claim that rests on one.
+- Each functional requirement has a measurable acceptance criterion, and each fact obtained from a person carries its source and date.
 - Functional and non-functional requirements are separated. Each non-functional requirement sits under an ISO/IEC 25010 quality characteristic (performance efficiency, reliability, security, usability, maintainability, compatibility, portability, functional suitability) with a measurable target, so Phase 6 can verify it.
 - If brownfield: current-state and desired-state requirements separated.
 - MVP versus future scope is named in the PRD.
@@ -712,7 +713,7 @@ Do not move forward without:
 2. confirming required artifacts were generated,
 3. recording remaining decisions and open questions,
 4. updating project status,
-5. running independent review where this section calls for it,
+5. running independent review where the phase's Validation notes call for it,
 6. explicitly asking: "Can we move to the next phase?", with the criteria shown as the gate summary of `agents/orchestrator.md` Step 2,
 7. recording the exit, and the next phase's entry, in the `## Gate log` of `/docs/status.md` (grammar in `agents/orchestrator.md` Step 2).
 
@@ -750,7 +751,7 @@ When a phase is completed:
 1. summarize what was done,
 2. list generated or updated artifacts,
 3. explain how they will be used in the next phase,
-4. validate acceptance criteria,
+4. validate acceptance criteria, shown as the gate summary and recorded in the `## Gate log` of `/docs/status.md` (both in `agents/orchestrator.md` Step 2),
 5. state whether independent review ran, was waived, or is still needed,
 6. explicitly ask whether you may move forward.
 
@@ -807,7 +808,7 @@ If ambiguity exists:
 └── README.md
 ```
 
-Illustrative, not exhaustive: each phase's own "Generated artifacts" list is canonical for what actually gets created; `docs/business/market.md` (commercial products only) and `docs/references/incidents/` are omitted here for brevity.
+Illustrative, not exhaustive: each phase's own "Generated artifacts" list is canonical for what actually gets created; `docs/references/incidents/` is omitted here for brevity; `docs/business/market.md` applies to commercial products only.
 
 `existing-system-inventory.md` only applies to brownfield projects (section 3).
 
