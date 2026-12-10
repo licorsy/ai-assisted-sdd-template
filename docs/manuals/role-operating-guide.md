@@ -3,9 +3,9 @@ title: "Role Operating Guide — Product, Delivery, and All Lifecycle Roles"
 doc_type: manual
 description: "Single operating guide covering the project/product/product-owner surface and its extension to every other lifecycle role (architect, engineer, QA, DevOps, scrum master, stakeholder) for one person operating solo across the full roadmap."
 status: active
-version: "2.17"
+version: "2.18"
 created: 2024-07-04
-updated: 2026-11-30
+updated: 2026-12-10
 language: en
 id: role-operating-guide
 tags: [project-management, product-management, product-ownership, all-roles, solo-operator, role-switching, github-issues, scrum]
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, go-to-market, init]
 
 Changelog of this document:
 
+- v2.18: Section 15 makes the `Role` field optional and follows the current GitHub Projects click path (issue #58).
 - v2.17: Section 11 adds the data lens: a measured result is checked for its comparison, n and confidence, and a metric task for its definition card (roadmap v3.39, issue #110).
 - v2.16: Section 11 checks the single project-level Definition of Done in `governance.md` through role lenses, instead of defining one per role; Section 13 step 3 points to it (roadmap v3.38, issue #73).
-- v2.15: role tables follow the trimmed roadmap: `delivery-plan.md`, `architecture.md`, the backlog as GitHub Issues and Milestones, defects as `bug` Issues (roadmap v3.37, issue #72).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -123,7 +123,7 @@ Condensed decision tables; the frameworks themselves are general knowledge and a
 **Work tracking (GitHub-native):**
 
 - **Issues are the atomic record**: one issue = one coherent deliverable, with context, acceptance criteria, labels, and links to spec/ADR; split when too large, state the blocker when blocked, close by referencing the resolved artifact.
-- **Projects are the planning view**: board for execution, table for filtering, roadmap view for milestones; recommended custom fields `Phase` (roadmap phase names) and `Role` (Section 2's roles). Never duplicate an issue's full text into the board.
+- **Projects are the planning view**: board for execution, table for filtering, roadmap view for milestones; recommended custom field `Phase` (roadmap phase names), plus `Role` (Section 2's roles) when more than one person works the board. Never duplicate an issue's full text into the board.
 - **Whole-roadmap visibility**: the tracking-issue pattern, Part III.
 
 **Cadence and status format**: weekly — review active issues, reorder by evidence, check blockers, confirm the next highest-value item, update the board, write a short `/docs/status.md` update. Every update answers five things: what changed, why it matters, what is next, what is blocked, what decision is needed. Do not hide risk from yourself by skipping `/docs/risks.md`; do not present assumptions as commitments.
@@ -235,11 +235,11 @@ GitHub's native tooling supports following the entire roadmap as one live checkl
 
 ### 15. Project board setup
 
-1. Create one GitHub Project for the whole roadmap.
-2. Add a custom field `Phase` with one option per roadmap phase (Phase 0 through Phase 8).
-3. Add a custom field `Role` with one option per role from Section 2, so board items can be filtered by which hat currently owns them.
-4. Use a Board view grouped by `Phase` for execution, and a Table view for filtering by `Role` or `Status`.
-5. Link the tracking issue itself to the Project so overall progress is visible alongside individual work items.
+1. Create one GitHub Project for the whole roadmap. If the "Create project" dialog offers **Import items from repository**, choose this project's own repository: the preselected one can be an unrelated repository of the organization.
+2. Add a custom field `Phase` with one option per roadmap phase (Phase 0 through Phase 8): in the Project's settings, click **+** next to **Fields**, then the **Create a project field** link inside the **Add issue fields** dialog (the dialog's own list holds organization-level fields), and pick **Single select**.
+3. Optional, recommended when more than one person works the board: add a custom field `Role` with one option per role from Section 2, so board items can be filtered by which hat currently owns them. A single operator may skip it and record the skip in `/docs/status.md`.
+4. Use a Board view grouped by `Phase` for execution, and a Table view for filtering by `Status` (and by `Role`, if the field exists).
+5. Link the tracking issue itself to the Project so overall progress is visible alongside individual work items. If step 1's import already added it, there is nothing to do.
 6. Record the tracking Issue's and Project's URLs in `/docs/status.md` as clickable links, so `agents/orchestrator.md`'s Step 2 rule can resurface them at every session start and phase exit.
 
 ### 16. When to update the checklist versus when to update status.md

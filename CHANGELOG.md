@@ -10,6 +10,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Documentation drift after v1.4.0-v1.5.1 and the 2026-12-05 review (`docs/prompts/034-fix-doc-drift-after-1-5.md`, issue #109): `example-` ids on the worked examples, the missing measured-result item in the example Definition of Done, the always-on rule's carve-out in the adapters, and stale pointers.
 
+### Changed
+
+- Phase 1 requirements elicitation has a method: an operator interview, then a stakeholder questionnaire, with a measurable acceptance criterion per functional requirement (`docs/prompts/036-requirements-elicitation.md`, issue #63).
+- Project board setup: the `Role` field is optional and the steps follow the current GitHub Projects UI (`docs/prompts/035-project-board-setup.md`, issue #58).
+
 ### Added
 
 - A context budget for the files loaded in every session: a pull request fails when `AGENTS.md` or `CLAUDE.md` passes 200 lines or 25 KB, and warns above 100 lines (`docs/prompts/034-context-budget.md`, issue #112).

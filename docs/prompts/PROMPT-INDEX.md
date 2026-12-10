@@ -3,7 +3,7 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.46"
+version: "1.47"
 created: 2026-07-31
 updated: 2026-12-10
 language: en
@@ -54,5 +54,7 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `033-secret-scan-any-owner` | archived | Closes issues #116 and #108: a local `secret-scan` job covers owners that `ci-security` skips, and the seeded Definition of Done asks for dependency review at the promotion pull request. |
 | `034-fix-doc-drift-after-1-5` | active | Named batch closing issue #109: example ids, the example Definition of Done, adapter carve-out, wrapper and stale pointers. |
 | `034-context-budget` | active | Context-budget item of issue #112: `check-context-budget.js` and its workflow fail a pull request when `AGENTS.md` or `CLAUDE.md` passes 200 lines or 25 KB, and warn above 100 lines. |
+| `035-project-board-setup` | active | Closes issue #58: optional `Role` board field and the current GitHub Projects click path. |
+| `036-requirements-elicitation` | active | Closes issue #63: Phase 1 elicitation in two passes, requirement format, and the two interview skills cataloged. |
 
 Historical note: the pre-2026-07-31 prompt archive (numbered up to `109` at the time the private source repository was archived) is not migrated here and is not indexed by this table — see `docs/adr/0005-public-release.md` and `docs/prompts/001-restart-prompt-archive-and-source-of-truth.md` for why.
