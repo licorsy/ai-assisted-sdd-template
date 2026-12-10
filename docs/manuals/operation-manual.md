@@ -3,9 +3,9 @@ title: "Operation Manual - Integrating Instructions Documents"
 doc_type: instruction
 description: "Operational guide for an AI-assisted software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.67"
+version: "3.68"
 created: 2024-07-04
-updated: 2026-11-30
+updated: 2026-12-10
 language: en
 id: operation-manual
 tags: [operating-model, phase-gates, governance, human-in-the-loop, living-documentation]
@@ -17,9 +17,9 @@ related: [orchestrator, roadmap, phase-reviewer, adversarial, doc-consistency, i
 
 Changelog of this document:
 
+- v3.68: the CI table says which secret-scan job runs for which owner, and that dependency review runs only for `licorsy` (issue #116).
 - v3.67: Step 18 gains rule 8, measured results come as finding cards (what it is, what happened against a comparison, likely cause with confidence and n, if nothing changes, one action with its success check), with the removability test (issue #110, prompt 032).
 - v3.66: the duplication rule's data-model example points to `docs/architecture.md`, since the project-level `docs/references/data-model.md` is gone; the retrieval row says README instead of handbook (roadmap v3.37, issue #72).
-- v3.65: Step 14 layer 3 points to the roadmap's per-phase Validation notes for when independent review is required; Step 10's "never skippable" covers the layers the current phase's Validation note requires (prompt 026).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -360,7 +360,7 @@ Use the tool that matches the activity; do not default to freeform generation wh
 | Automated testing | The project's own test runner, invoked by `/speckit-implement` or directly | Human review alone does not scale and misses regressions |
 | Enforcing frontmatter, resolvable internal links, the newest-3 changelog retention cap, the version bump, and the declared-fact pins | `.docgov.config.js`, run by the shared `licorsy/docs-governance` engine through `pr-checks.yml`'s `ci-docs` job | One engine replaced three repo-local scripts and their three workflows (`docs-frontmatter-lint.yml`, `broken-link-check.yml`, `changelog-retention-check.yml`, all retired). The config declares data, never logic: a check that does not exist yet belongs in the engine, not here. `dead_citations` and `version_citations` run as **shadow** — they report and never fail, pending a precision measurement on this corpus. This job and `ci-security` below are owner-guarded and do not run for adopters outside `licorsy`; `docs/manuals/documentation-metadata-standard.md` Section 9 holds the canonical caveat |
 | Enforcing that a promotion pull request comes from the branch below it | `pr-checks.yml`'s `promotion-source` job, pinned by the `promotion-chain-develop-staging-main` fact in `.docgov.config.js` | Rulesets require a pull request but place no constraint on where it comes *from*; a single-parent commit reached `main` that way once. The `facts` pin keeps the YAML enforcement and the prose permission matrix in `CLAUDE.md`/`AGENTS.md` from drifting apart |
-| Dependency review and secret scanning | `pr-checks.yml`'s `ci-security` job (`dependency-review-action`, `gitleaks`) | Catches a committed secret at PR time, and a vulnerable dependency at PRs into `staging`/`main` (where dependency review is self-gated), rather than after merge |
+| Dependency review and secret scanning | `pr-checks.yml`'s `ci-security` job (`dependency-review-action`, `gitleaks`) for the `licorsy` organization; for any other owner, the local `secret-scan` job (`gitleaks` only, no dependency review) | Catches a committed secret at PR time, and a vulnerable dependency at PRs into `staging`/`main` (where dependency review is self-gated), rather than after merge |
 | Supply-chain posture scoring | `.github/workflows/scorecard.yml` (OpenSSF Scorecard) | Audits overall repository posture — branch protection, code review, token permissions — which is a property of the repository, not of any one diff, so it runs on its own schedule instead of per PR |
 | Detecting that `main` no longer carries the version `CHANGELOG.md` declares | `.github/scripts/check-release-integrity.js` + `.github/workflows/release-integrity.yml` (`docs/prompts/011-release-integrity-check.md`) | `main` moving past a tag is invisible in any single diff, and it happened twice here before anything watched for it. Scheduled rather than per-PR, and never on push to `main`: tagging follows the merge, so a push trigger would fail on every release by construction. Deliberately **not** a required check — it reports on `main`, and requiring it would block pull requests on a branch they have not reached |
 | Keeping CODEOWNERS' protected paths in sync with `doc-scope.js`'s `PROCESS_DIRS` | `.github/scripts/check-scope-consistency.js` + `.github/workflows/scope-consistency-check.yml` (prompt-088) | Makes "which directories are living documents" single-sourced in `.github/scripts/doc-scope.js`; `.docgov.config.js` now `require()`s `CATEGORY_DIRS`/`SCOPE_FILES` directly (not `PROCESS_DIRS`, which only CODEOWNERS uses), so CODEOWNERS — the one file that can't literally import anything — is the only remaining target this check needs to compare |
