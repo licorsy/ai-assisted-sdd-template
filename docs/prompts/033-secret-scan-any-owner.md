@@ -2,8 +2,8 @@
 title: "Prompt 033: secret scan for any owner, and a Definition of Done an increment can meet"
 doc_type: prompt
 description: "Closes issues #116 and #108. ci-security was guarded to the licorsy owner, so a generated project under any other owner skipped secret scanning and still looked green, and the seeded Definition of Done asked an increment pull request into develop for a dependency review that only runs on promotions. This prompt adds a local secret-scan job for other owners and rewords the criterion."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-12-10
 updated: 2026-12-10
 language: en

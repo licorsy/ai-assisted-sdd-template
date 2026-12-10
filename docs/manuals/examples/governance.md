@@ -3,14 +3,14 @@ title: "Governance — Project"
 doc_type: governance
 description: "Defines decision rights, review cadence, and phase-transition checkpoints for the project. Ships as this template's own worked example; replace with the consuming project's actual governance decisions."
 status: active
-version: "1.4"
+version: "1.5"
 created: 2026-07-04
 updated: 2026-12-10
 language: en
-id: governance
+id: example-governance
 tags: [governance, decision-rights, review-cadence, example-content]
 owner: Alexandre Clemente
-related: [risks, operation-manual]
+related: [example-risks, operation-manual]
 ---
 
 # Governance — Project
@@ -43,6 +43,7 @@ One quality bar every increment meets before it counts as done (roadmap, Phase 0
 - `CHANGELOG.md` and `status.md` updated.
 - Zero CRITICAL findings from `/speckit-analyze`.
 - `/speckit-converge` reports `Converged`.
+- Every measured result the increment reports states its comparison, its n and its confidence.
 
 ## Versioning conventions
 

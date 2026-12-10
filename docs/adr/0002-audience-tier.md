@@ -3,9 +3,9 @@ title: "ADR-0002: Intended Adopter Tier"
 doc_type: adr
 description: "Records the resolved adopter-tier decision - consultancy/agency, executed solo (2026-07-12) - the four candidate tiers considered, and the re-assessed status of each backlog item that had been blocked on it."
 status: active
-version: "2.6"
+version: "2.7"
 created: 2026-07-09
-updated: 2026-11-28
+updated: 2026-12-10
 language: en
 id: 0002-audience-tier
 tags: [adr, governance, audience-tier, decision-record, accepted]
@@ -34,7 +34,7 @@ Backlog items, re-assessed against this decision rather than left uniformly bloc
 
 - **`/proposals` and `/contracts` top-level folders** — now justified by the business-model choice. Not created by this ADR itself; adopting them is its own follow-up change with its own prompt, per this ADR's original Consequences commitment.
 - **Issue templates** — deferred here, later adopted on different grounds: `prompt-075`/`prompt-080` (archived private-repo sequence, not a citable path in this repository) shipped `.github/ISSUE_TEMPLATE/` for external adopters reporting against this template, not for internal multi-owner collaboration. This bullet's original reasoning stands for the collaboration case; the artifact exists.
-- **`agents/spec-writer.md` (a fifth subagent, alongside orchestrator-reviewer, adversarial-reviewer, tool-hunter, and doc-consistency-reviewer)** — still deferred, not yet a citable path in this repository. Revisit only if real client-engagement spec volume actually becomes a bottleneck, not preemptively.
+- **`agents/spec-writer.md` (a fifth subagent, alongside orchestrator-reviewer, adversarial-reviewer, tool-hunter, and doc-consistency-reviewer, the ones that shipped when this was decided)** — still deferred, not yet a citable path in this repository. Revisit only if real client-engagement spec volume actually becomes a bottleneck, not preemptively.
 - **Optional product-level CI/CD guidance for repositories generated from this template** — still premature. No real client engagement exists yet to write concrete guidance against.
 
 ## Alternatives considered
@@ -47,7 +47,7 @@ Backlog items, re-assessed against this decision rather than left uniformly bloc
 + Every future audience-dependent proposal now has one place to check and to point at, instead of re-deriving "has this been decided yet?" from scattered prose each time.
 + `/proposals` and `/contracts` are now a justified, concrete extension rather than a speculative "if chosen" branch — but still requires its own follow-up prompt to actually create, per the original commitment below.
 
-- The `spec-writer` subagent (a fifth, alongside the four that already ship) remains deliberately deferred (issue templates, previously grouped with it here, have since shipped for external-adopter use - see the Decision section above); this decision resolves the business-model axis, not the staffing or spec-volume axes that item is actually gated on.
+- The `spec-writer` subagent (a fifth, alongside the four that shipped when this was decided) remains deliberately deferred (issue templates, previously grouped with it here, have since shipped for external-adopter use - see the Decision section above); this decision resolves the business-model axis, not the staffing or spec-volume axes that item is actually gated on.
 - Unblocking `/proposals`/`/contracts` (or any other now-justified item) still requires its own separate change and its own `docs/prompts/NNN-<slug>.md`, per the change-as-prompt rule — this ADR records the decision, it does not itself build the folders.
 
 ## Confidence

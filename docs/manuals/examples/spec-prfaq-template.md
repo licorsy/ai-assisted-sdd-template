@@ -3,11 +3,11 @@ title: "PRFAQ Template"
 doc_type: template
 description: "Optional Phase 1 Discovery scaffold for articulating a product's value proposition before writing specs, using Amazon's 'working backwards' technique: a mock press release plus an FAQ. Fill in and delete the guidance comments; not a gate, not required by the roadmap."
 status: active
-version: "1.1"
+version: "1.2"
 created: 2026-07-24
-updated: 2026-07-31
+updated: 2026-12-10
 language: en
-id: spec-prfaq-template
+id: example-spec-prfaq-template
 tags: [template, discovery, prfaq, working-backwards]
 owner: Alexandre Clemente
 related: [roadmap]

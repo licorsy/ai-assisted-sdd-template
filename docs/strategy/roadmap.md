@@ -3,7 +3,7 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.40"
+version: "3.41"
 created: 2024-07-04
 updated: 2026-12-10
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
+- v3.41: drift fixes from the documentation reviews (issue #109).
 - v3.40: the Definition of Done asks for the secret scan on every pull request and dependency review at the promotion pull request, and says what runs outside `licorsy` (issues #116 and #108).
 - v3.39: evidence reaches the human as a decision (issue #110): the phase transition records a gate log line in `status.md`; the seeded Definition of Done reports measured results with a comparison, n and confidence; the Phase 1 success metric and the Definition of Ready require a metric definition card; Phase 8 reads production signals against their cards' bands.
-- v3.38: every Acceptance criteria / Done bullet names something a reviewer or a script can check (issue #73): one project-level Definition of Done in `governance.md`, a Definition of Ready for tasks entering Phase 5, the Phase 0 five-question cold read of `README.md`, measurable success metric and ISO/IEC 25010 non-functional targets in the PRD, sign-offs recorded with who, date and version, C4 diagrams and zero `[NEEDS CLARIFICATION]` markers in Phase 3, `FR-###` coverage in Phase 4, dependency review and secret scan in Phase 5, per-scenario results in Phase 6.
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -712,7 +712,7 @@ Do not move forward without:
 2. confirming required artifacts were generated,
 3. recording remaining decisions and open questions,
 4. updating project status,
-5. running independent review where this section calls for it,
+5. running independent review where the phase's Validation notes call for it,
 6. explicitly asking: "Can we move to the next phase?", with the criteria shown as the gate summary of `agents/orchestrator.md` Step 2,
 7. recording the exit, and the next phase's entry, in the `## Gate log` of `/docs/status.md` (grammar in `agents/orchestrator.md` Step 2).
 
@@ -750,7 +750,7 @@ When a phase is completed:
 1. summarize what was done,
 2. list generated or updated artifacts,
 3. explain how they will be used in the next phase,
-4. validate acceptance criteria,
+4. validate acceptance criteria, shown as the gate summary and recorded in the `## Gate log` of `/docs/status.md` (both in `agents/orchestrator.md` Step 2),
 5. state whether independent review ran, was waived, or is still needed,
 6. explicitly ask whether you may move forward.
 
@@ -807,7 +807,7 @@ If ambiguity exists:
 └── README.md
 ```
 
-Illustrative, not exhaustive: each phase's own "Generated artifacts" list is canonical for what actually gets created; `docs/business/market.md` (commercial products only) and `docs/references/incidents/` are omitted here for brevity.
+Illustrative, not exhaustive: each phase's own "Generated artifacts" list is canonical for what actually gets created; `docs/references/incidents/` is omitted here for brevity; `docs/business/market.md` applies to commercial products only.
 
 `existing-system-inventory.md` only applies to brownfield projects (section 3).
 
