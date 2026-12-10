@@ -3,14 +3,14 @@ title: "ADR-0001: Documentation and Governance Model"
 doc_type: adr
 description: "Adopts Diataxis categories, ADRs, a README entry point, and a status snapshot as the documentation model, versioned in Git for RAG-friendly search. Ships as this template's own worked example ADR; a generated project should supersede or re-affirm it with its own decision."
 status: active
-version: "1.2"
+version: "1.3"
 created: 2026-07-04
-updated: 2026-11-28
+updated: 2026-12-10
 language: en
 id: example-adr-0001-documentation-and-governance-model
 tags: [adr, documentation-model, diataxis, governance, rag, example-content]
 owner: Alexandre Clemente
-related: [governance, documentation-metadata-standard]
+related: [example-governance, documentation-metadata-standard]
 ---
 
 # ADR-0001: Documentation and Governance Model
