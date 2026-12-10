@@ -3,7 +3,7 @@ title: "Template Init Prompt"
 doc_type: instruction
 description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, changelog reset) with valid frontmatter, verify Spec Kit presence without installing anything, brief the Git-governance setup (develop branch, hooks, merge settings, branch protection or behavioral-only) without applying it, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
 status: active
-version: "1.21"
+version: "1.22"
 created: 2026-07-13
 updated: 2026-12-10
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, documentation-metadata-standard, role-
 
 Changelog of this document:
 
+- v1.22: item 4a asks about the optional `Role` board field instead of prescribing it (issue #58).
 - v1.21: the `/docs/governance.md` Definition of Done seed asks for the secret scan on every pull request and dependency review at the promotion pull request (roadmap v3.40, issues #116 and #108).
 - v1.20: the `/docs/governance.md` Definition of Done seed gains the measured-result item, and the `/docs/status.md` stub carries an empty `## Gate log` section (roadmap v3.39, issue #110).
-- v1.19: the `/docs/governance.md` stub carries the versioning conventions and the seeded project-level Definition of Done (roadmap v3.38, issue #73).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -67,7 +67,7 @@ If `.specify/` is absent, report the exact commands from `docs/manuals/operation
 
 If `/docs/status.md` already records this choice, skip the question entirely and report it under **skipped** ("already recorded"), per the idempotency contract's second-run-is-a-no-op rule.
 
-Otherwise: setting this up requires the GitHub API, which this procedure never touches directly - per the idempotency contract's "no installs, no git operations, no network," it is always a briefed human task, the same pattern item 4 above ("Verify Spec Kit - report, don't install") already uses. Ask a Step 18-style choice: "A) I'll walk you through setting up the GitHub tracking issue + Project board now - recommended" / "B) Skip - use `/docs/status.md` only." On (A), brief the numbered steps from `docs/manuals/role-operating-guide.md` Sections 14-15 (create the tracking Issue, paste the Section 17 checklist, create the Project, add the `Phase`/`Role` custom fields) and what to report back - report back explicitly includes the tracking-issue and Project-board URLs, so they can be recorded in `/docs/status.md` as clickable links (this is what makes `agents/orchestrator.md` Step 2's tracking-link rule satisfiable). Record the choice - and, on (B), the stated reason - in `/docs/status.md`.
+Otherwise: setting this up requires the GitHub API, which this procedure never touches directly - per the idempotency contract's "no installs, no git operations, no network," it is always a briefed human task, the same pattern item 4 above ("Verify Spec Kit - report, don't install") already uses. Ask a Step 18-style choice: "A) I'll walk you through setting up the GitHub tracking issue + Project board now - recommended" / "B) Skip - use `/docs/status.md` only." On (A), brief the numbered steps from `docs/manuals/role-operating-guide.md` Sections 14-15 (create the tracking Issue, paste the Section 17 checklist, create the Project, add the `Phase` custom field, and ask whether they want the optional `Role` field instead of assuming it) and what to report back - report back explicitly includes the tracking-issue and Project-board URLs, so they can be recorded in `/docs/status.md` as clickable links (this is what makes `agents/orchestrator.md` Step 2's tracking-link rule satisfiable). Record the choice - and, on (B), the stated reason - in `/docs/status.md`.
 
 ### 4b. Brief the Git-governance setup - report, don't apply
 
