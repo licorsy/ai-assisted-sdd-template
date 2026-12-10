@@ -3,24 +3,24 @@ title: "Claude Tool Library Catalog"
 doc_type: tool-catalog
 description: "Single-file catalog of vetted, third-party Claude Code tools (Agents, Skills, Hooks, MCP servers, Commands) available for reuse across projects, so any roadmap activity needing a Claude-ecosystem capability can favor a proven, already-vetted tool over rebuilding it. Mode B's product frameworks/libraries (Phase 1, Activity 11a) go to the project's own build-vs-buy record instead, not here."
 status: active
-version: "2.11"
+version: "2.12"
 created: 2026-07-07
-updated: 2026-11-29
+updated: 2026-12-10
 language: en
 id: tool-library-catalog
 tags: [tool-library, catalog, agents, skills, hooks, mcp, discovery, build-vs-buy]
 owner: Alexandre Clemente
 related: [tool-discovery, operation-manual, documentation-metadata-standard, roadmap]
-lastreviewed: "2026-11-29"
+lastreviewed: "2026-12-10"
 ---
 
 # Claude Tool Library Catalog
 
 Changelog of this document:
 
+- v2.12: `to-questionnaire` cataloged and `grilling` mapped to Phase 1 (issue #63); `lastreviewed` moves to 2026-12-10.
 - v2.11: graphify re-vetted (issue #76): the repository moved to the `Graphify-Labs` organization and is now Apache-2.0; two high-severity advisories are listed with their patched versions; `lastreviewed` moves to 2026-11-29.
 - v2.10: the docflow entry's coverage note says "README entry point", since the roadmap no longer has a handbook (roadmap v3.37, issue #72).
-- v2.9: Graphify is installed on the maintainer's machine, not for adopters; graphify and grilling entries scoped the same way; `lastreviewed` moves to 2026-11-28 for this edit (prompt 026).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
 
 ---
@@ -82,9 +82,20 @@ Each cataloged tool is a level-3 heading with this fixed set of fields:
 - How to use: Installed on this repository's maintainer machine as `mattpocock-skills:grilling` (plugin `mattpocock-skills@mattpocock-skills-marketplace`, v1.0.0). Invoke `/grill-me` for a user-initiated session, or use any "grill" trigger phrase to fire `grilling` model-invoked. Fresh install elsewhere: `/plugin install mattpocock-skills` (Anthropic official marketplace) or `npx skills@latest add mattpocock/skills`. Purely conversational - it asks questions and writes no files.
 - Vetting evidence: tested: yes (installed and present in this environment's skill listing; `SKILL.md` read directly from the local plugin cache; no full interview run observed end-to-end) · validated: yes (listed in Anthropic's official plugin marketplace `anthropics/claude-plugins-official` as `mattpocock-skills`, SHA-pinned `ed37663c` = 2026-07-21; independent third-party usage write-ups found on devtalk.com and andrew.ooo) · rating: 192,291 stars / 16,526 forks, MIT (GitHub API, checked 2026-07-28); a third-party aggregator (Skillselion) reports ~287k all-time installs for `grilling` and "LOW risk" from its scanners - aggregator claim, not independently reproduced · last updated: skill file last changed 2026-07-13, repo last push 2026-07-28 (GitHub API) · checked on 2026-07-28
 - Security level: trusted - MIT-licensed (LICENSE verified verbatim), listed and SHA-pinned in Anthropic's own official plugin marketplace, very large adoption (192k stars), actively maintained (pushed the same day as the check), and the skill body is a five-line prompt with no scripts, hooks, network calls, or file writes, so its blast radius is the conversation only. Caveat (freshness, not security): the locally installed copy is pinned to a 2026-06-25 commit via a local-directory marketplace, not the official one, so it predates an upstream 2026-07-03 confirmation-gate addition and a 2026-07-13 reword.
-- Roadmap coverage: Phase 3 - Designing, Validation - optional interview-side complement to `agents/adversarial.md`'s pre-lock-in merit review; also usable alongside `agents/phase-reviewer.md` for independent review in any phase. Strictly optional and never a dependency: both agents must stay tool-neutral because they also run via `AGENTS.md` for non-Claude-Code tools.
+- Roadmap coverage: Phase 1 - Discovery, Activities 5-6 (the operator interview pass). Also Phase 3 - Designing, Validation - optional interview-side complement to `agents/adversarial.md`'s pre-lock-in merit review; also usable alongside `agents/phase-reviewer.md` for independent review in any phase. Strictly optional and never a dependency: both agents must stay tool-neutral because they also run via `AGENTS.md` for non-Claude-Code tools.
 - Status: candidate
 - Notes: Complements rather than replaces `agents/adversarial.md` - it supplies elicitation (an interactive interview pulling assumptions out of the human) where `agents/adversarial.md` supplies analysis and a fixed output contract (no verdict line, no severity-ranked findings, no before/after proposed edits from `grilling` itself). To honor `agents/adversarial.md`'s independence rule, run the grilling session in a fresh context from the one that wrote the spec. Found via `tool-hunter`, triaged from a YouTube walkthrough of the `mattpocock/skills` package in prompt `085` (archived private-repo sequence, not a citable path in this repository) - the package as a whole is not adopted as a template dependency; only this one skill is cataloged as an optional aid.
+
+### to-questionnaire (mattpocock-skills)
+
+- Kind: Skill (user-invoked, inside the `mattpocock-skills` Claude Code plugin)
+- Source: https://github.com/mattpocock/skills (skill path `skills/productivity/to-questionnaire/SKILL.md`)
+- What it does: Asks who the questionnaire goes to and what is needed back, then writes a Markdown questionnaire that person fills in asynchronously or in a meeting, most important questions first.
+- How to use: Run `/to-questionnaire` (the skill sets `disable-model-invocation: true`, so the model does not fire it on its own). It writes `to-questionnaire-<slug>.md` in the current directory. Fresh install: `/plugin install mattpocock-skills` (Anthropic official marketplace).
+- Vetting evidence: tested: unverified (`SKILL.md` read from the local plugin cache, v1.3.2; no run observed) · validated: yes (included in the `mattpocock-skills` version that Anthropic's official marketplace pins, commit `49dd158`, plugin v1.3.1) · rating: 344,388 stars / 29,262 forks, MIT, repository-wide, not per skill (GitHub API) · last updated: skill file 2026-08-19 (commit `32165827`), repository pushed 2026-12-10 (GitHub API) · checked on: 2026-12-10
+- Security level: trusted - the skill body is a prompt with no scripts, hooks or network calls; its one side effect is writing the questionnaire file. Read the file before sending it, so nothing private leaves the repository.
+- Roadmap coverage: Phase 1 - Discovery, Activities 5-6 (the stakeholder questionnaire pass). Optional; the activities depend on no tool.
+- Status: candidate
 
 ### docflow
 

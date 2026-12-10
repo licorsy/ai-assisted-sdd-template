@@ -3,9 +3,9 @@ title: "AGENTS.md"
 doc_type: instruction
 description: "Tool-neutral agent entry point for this repository, equivalent to CLAUDE.md, for coding tools that read AGENTS.md by convention: the always-on confirmation rule, the documentation metadata rule, and pointers to the documents that own the full text of each."
 status: active
-version: "1.0.6"
+version: "1.0.7"
 created: 2026-07-30
-updated: 2026-11-28
+updated: 2026-12-10
 language: en
 id: agents-adapter
 owner: Alexandre Clemente
@@ -20,7 +20,7 @@ This repository is a living instance of the AI-assisted SDD template operating m
 ## Always-on rule
 
 <!-- sync:always-on-rule source=docs/manuals/operation-manual.md anchor="## Step 10" -->
-Before executing any non-trivial instruction (creating or materially changing an artifact, entering a roadmap phase, or running a Spec Kit command), state what will be done and which artifacts will change, and wait for confirmation. After executing it, summarize what changed and ask before continuing. This is the full rule defined in `docs/manuals/operation-manual.md`, Step 10; it applies regardless of task size.
+Before executing any non-trivial instruction (creating or materially changing an artifact, entering a roadmap phase, or running a Spec Kit command), state what will be done and which artifacts will change, and wait for confirmation. After executing it, summarize what changed and ask before continuing. This is the full rule defined in `docs/manuals/operation-manual.md`, Step 10; it applies regardless of task size, subject only to that step's trivial-action carve-out and the session's interaction level.
 <!-- /sync:always-on-rule -->
 
 ## Documentation metadata rule

@@ -3,14 +3,14 @@ title: "Risk Register — Project"
 doc_type: governance
 description: "Tracks project risks with probability, impact, mitigation, and status; consulted during discovery and planning per the roadmap. Ships as this template's own worked example register (R1-R7); replace with the consuming project's actual risks."
 status: active
-version: "1.2"
+version: "1.3"
 created: 2026-07-04
-updated: 2026-07-28
+updated: 2026-12-10
 language: en
-id: risks
+id: example-risks
 tags: [risk-register, governance, mitigation, example-content]
 owner: Alexandre Clemente
-related: [governance, roadmap]
+related: [example-governance, roadmap]
 ---
 
 # Risk Register — Project
