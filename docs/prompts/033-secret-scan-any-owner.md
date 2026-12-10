@@ -10,7 +10,7 @@ language: en
 id: 033-secret-scan-any-owner
 tags: [prompt, ci, security, definition-of-done]
 owner: Alexandre Clemente
-related: [031-dod-dor-checkable-criteria, roadmap, init, governance]
+related: [031-dod-dor-checkable-criteria, roadmap, init, example-governance]
 ---
 
 # Prompt 033: secret scan for any owner, and a Definition of Done an increment can meet
