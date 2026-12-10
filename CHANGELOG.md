@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A context budget for the files loaded in every session: a pull request fails when `AGENTS.md` or `CLAUDE.md` passes 200 lines or 25 KB, and warns above 100 lines (`docs/prompts/034-context-budget.md`, issue #112).
+
 ## [1.6.1] - 2026-12-10
 
 ### Fixed

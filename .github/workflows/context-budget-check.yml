@@ -1,0 +1,14 @@
+# Fails a pull request when AGENTS.md or CLAUDE.md outgrows its context budget
+# (docs/prompts/034-context-budget.md). No `paths:` filter, so it can be made a
+# required check (see docs/prompts/012-always-report-governance-checks.md).
+
+on:
+  pull_request:
+
+jobs:
+  context-budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the context budget of AGENTS.md and CLAUDE.md
+        run: node .github/scripts/check-context-budget.js
