@@ -3,9 +3,9 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.43"
+version: "1.44"
 created: 2026-07-31
-updated: 2026-11-30
+updated: 2026-12-10
 language: en
 id: prompt-index
 tags: [status-artifact, docs-prompts, index]
