@@ -6,6 +6,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Secret scanning runs in generated projects whatever their owner: `pr-checks.yml` gains a local `secret-scan` job (gitleaks CLI, pinned by version and checksum, no `GITLEAKS_LICENSE`) for every owner that `ci-security` skips (`docs/prompts/033-secret-scan-any-owner.md`, issue #116).
+- The seeded Definition of Done is satisfiable on increment pull requests: secret scan on every pull request, dependency review on the promotion pull request into `staging` or `main` (issue #108).
+
 ## [1.6.0] - 2026-12-03
 
 ### Added

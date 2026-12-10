@@ -3,9 +3,9 @@ title: "Governance — Project"
 doc_type: governance
 description: "Defines decision rights, review cadence, and phase-transition checkpoints for the project. Ships as this template's own worked example; replace with the consuming project's actual governance decisions."
 status: active
-version: "1.3"
+version: "1.4"
 created: 2026-07-04
-updated: 2026-11-28
+updated: 2026-12-10
 language: en
 id: governance
 tags: [governance, decision-rights, review-cadence, example-content]
@@ -37,7 +37,7 @@ related: [risks, operation-manual]
 
 One quality bar every increment meets before it counts as done (roadmap, Phase 0 - Artifacts instructions); per-story acceptance criteria live in each feature's `spec.md`.
 
-- CI green on the pull request, including dependency review and secret scan.
+- CI green on the pull request, including a secret scan that ran and passed (a skipped job does not count); dependency review green on the promotion pull request into `staging` or `main`.
 - Review approved.
 - A test for every acceptance scenario in the slice.
 - `CHANGELOG.md` and `status.md` updated.

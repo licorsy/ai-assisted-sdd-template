@@ -2,7 +2,7 @@
 title: "Prompt 032: data to decision at gates, metric definition in the DoR, measured result in the DoD"
 doc_type: prompt
 description: "Closes issue #110. Prompt 031 made every Done bullet checkable, but nothing governed how that evidence reaches the human who decides: the phase-exit report validates criteria in prose, a measured result needs no comparison, sample size or confidence, and the Phase 1 success metric has no definition. The live pilot (business-tech-agency) shows the cost: a confident zero over deleted evidence, a decision panel showing closed history, and phase boundaries mined from prose that broke nine times. This prompt adds the finding card (Step 18 rule 8), the gate summary and gate log at every phase exit, the metric definition card in the Definition of Ready, and the measured-result item in the seeded Definition of Done."
-status: active
+status: archived
 version: "1.0"
 created: 2026-11-30
 updated: 2026-11-30
