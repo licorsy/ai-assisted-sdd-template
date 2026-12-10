@@ -3,7 +3,7 @@ title: "Repository State"
 doc_type: status-artifact
 description: "Generated single-read snapshot of every living document's title, type, status, version, and freshness. Answers 'where are we?' without a directory sweep; excludes docs/prompts/ regardless of status (kept lean), plus README.md, CLAUDE.md, and AGENTS.md (root entry points, but not part of doc-scope.js's narrower ROOT_FILES this generator sources from)."
 status: active
-version: "47"
+version: "48"
 created: 2026-07-13
 updated: 2026-12-10
 language: en
@@ -45,7 +45,7 @@ Documents without frontmatter show "—". Freshest source update: 2026-12-10.
 | [docs/manuals/examples/risks.md](manuals/examples/risks.md) | Risk Register — Project | governance | active | 1.2 | 2026-07-28 |
 | [docs/manuals/examples/spec-prfaq-template.md](manuals/examples/spec-prfaq-template.md) | PRFAQ Template | template | active | 1.1 | 2026-07-31 |
 | [docs/manuals/glossary.md](manuals/glossary.md) | Glossary | manual | active | 1.7 | 2026-11-30 |
-| [docs/manuals/operation-manual.md](manuals/operation-manual.md) | Operation Manual - Integrating Instructions Documents | instruction | active | 3.67 | 2026-11-30 |
+| [docs/manuals/operation-manual.md](manuals/operation-manual.md) | Operation Manual - Integrating Instructions Documents | instruction | active | 3.68 | 2026-12-10 |
 | [docs/manuals/prompt-engineering-guide.md](manuals/prompt-engineering-guide.md) | Prompt Engineering Guide | manual | active | 1.13 | 2026-11-28 |
 | [docs/manuals/role-operating-guide.md](manuals/role-operating-guide.md) | Role Operating Guide — Product, Delivery, and All Lifecycle Roles | manual | active | 2.17 | 2026-11-30 |
 | [docs/manuals/tool-library-catalog.md](manuals/tool-library-catalog.md) | Claude Tool Library Catalog | tool-catalog | active | 2.11 | 2026-11-29 |
