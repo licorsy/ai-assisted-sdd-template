@@ -1,11 +1,11 @@
 ---
 title: "Template Init Prompt"
 doc_type: instruction
-description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, changelog reset) with valid frontmatter, verify Spec Kit presence without installing anything, brief the Git-governance setup (develop branch, hooks, merge settings, branch protection or behavioral-only) without applying it, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
+description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, changelog reset) with valid frontmatter, verify Spec Kit presence without installing anything, offer the GitHub tracking issue and Project board, brief the Git-governance setup (develop branch, hooks, merge settings, branch protection or behavioral-only) without applying it, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
 status: active
-version: "1.22"
+version: "1.23"
 created: 2026-07-13
-updated: 2026-12-10
+updated: 2026-12-14
 language: en
 id: init
 tags: [bootstrap, scaffold, idempotency, phase-0, template-init]
@@ -20,7 +20,7 @@ Changelog of this document:
 - v1.22: item 4a asks about the optional `Role` board field instead of prescribing it (issue #58).
 - v1.21: the `/docs/governance.md` Definition of Done seed asks for the secret scan on every pull request and dependency review at the promotion pull request (roadmap v3.40, issues #116 and #108).
 - v1.20: the `/docs/governance.md` Definition of Done seed gains the measured-result item, and the `/docs/status.md` stub carries an empty `## Gate log` section (roadmap v3.39, issue #110).
-- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
+- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
 

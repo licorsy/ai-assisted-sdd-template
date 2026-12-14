@@ -3,9 +3,9 @@ title: "Glossary"
 doc_type: manual
 description: "This operating model's vocabulary, stated in market-standard terms wherever one exists: the release cycle versus the Scrum Increment, the phase model named as Stage-Gate with each stage's agile equivalent, and the four delivery surfaces (Roadmap, Board, Backlog, Reports) mapped onto this repository's real artifacts. Exists so a reader who already knows Scrum, Kanban, or Stage-Gate does not have to learn a bespoke dialect first."
 status: active
-version: "1.7"
+version: "1.8"
 created: 2026-08-03
-updated: 2026-11-30
+updated: 2026-12-14
 language: en
 id: glossary
 tags: [glossary, vocabulary, stage-gate, scrum, delivery-surfaces, onboarding]
@@ -20,7 +20,7 @@ Changelog of this document:
 - v1.7: new section "Evidence at a gate": finding card, gate summary, gate log, metric definition card, input and output metric (roadmap v3.39, issue #110).
 - v1.6: the Definition of Done is one project-level bar in `governance.md`, acceptance criteria stay per story in `spec.md`, and the Definition of Ready is named (roadmap v3.38, issue #73).
 - v1.5: the Release cycle, Roadmap, Board and Backlog rows follow the trimmed roadmap: `delivery-plan.md`, Spec Kit's `tasks.md` only, the backlog in GitHub Issues (roadmap v3.37, issue #72).
-- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
+- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
 
