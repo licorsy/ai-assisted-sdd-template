@@ -2,8 +2,8 @@
 title: "Prompt 037: documentation drift after v1.7.0"
 doc_type: prompt
 description: "Named batch closing the items of issue #132 (documentation audit of 2026-12-13) that need no decision: archived prompt numbers that collide with public ones, shipped prompts still active, a missing CI table row and small stale statements."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-12-14
 updated: 2026-12-14
 language: en
