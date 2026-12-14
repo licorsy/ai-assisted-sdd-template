@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Documentation drift found by the 2026-12-13 audit: archived prompt numbers that collided with public ones, shipped prompts still `active`, the missing context-budget row in the CI table and small stale statements (`docs/prompts/037-fix-doc-drift-after-1-7.md`, issue #132).
+
 ## [1.7.0] - 2026-12-10
 
 ### Fixed

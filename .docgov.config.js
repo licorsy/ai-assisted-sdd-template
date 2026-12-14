@@ -185,6 +185,7 @@ module.exports = {
           'security-baseline.opt-in.md', 'property-based-testing.opt-in.md',
           'GLOSSARY.md', 'CONTEXT.md', 'GRAPH_REPORT.md', 'CONVENTIONS.md', 'INDEX.md', 'SKILL.md',
           'adr/0000-template.md', 'skills/productivity/grilling/SKILL.md',
+          'skills/productivity/to-questionnaire/SKILL.md', 'MEMORY.md',
           // Nome proposto e nunca lançado (PROPOSAL-TRACKING.md R008-5.2);
           // `feature_request.md` foi o que de fato foi lançado em seu lugar.
           '.github/ISSUE_TEMPLATE/improvement.md',

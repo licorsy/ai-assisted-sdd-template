@@ -3,9 +3,9 @@ title: "Documentation Metadata Standard"
 doc_type: instruction
 description: "Defines the mandatory YAML frontmatter schema for every Markdown documentation file and roadmap-generated artifact in this repository, and the rule for applying it whenever such a file is created or materially updated."
 status: active
-version: "1.35"
+version: "1.36"
 created: 2026-07-07
-updated: 2026-12-10
+updated: 2026-12-14
 language: en
 id: documentation-metadata-standard
 tags: [frontmatter, metadata, documentation-standard, retrieval, rag, diataxis]
@@ -174,7 +174,7 @@ related: [orchestrator, roadmap, phase-reviewer, documentation-metadata-standard
 
 ## 9. Verification checklist
 
-Enforcement is prompt-based for the checks below; a GitHub Action (`.github/workflows/pr-checks.yml`'s `ci-docs` job, delegating to `licorsy/platform-workflows`'s reusable `ci-docs.yml`, which runs `licorsy/docs-governance`; originally `docs-frontmatter-lint.yml`, prompt-013, then the standalone `docs-governance.yml`) automates checks 1, 2, and 3 for every directory in `.github/scripts/doc-scope.js`'s `CATEGORY_DIRS`, plus the root files Section 1 lists (`SCOPE_FILES` in `.github/scripts/doc-scope.js`), on every push and pull request; the same workflow's `internal-links` rule (originally `.github/scripts/check-internal-links.js`, prompt-017) automates check 4 for link-formatted references. **In a project created from this template outside the `licorsy` organization, none of that automation runs**: the `ci-docs` job is guarded by `if: github.repository_owner == 'licorsy'`, so an adopter who has not repointed the `uses:` line at their own copy is running every check below manually, not just the ones listed as manual. What stays manual: check 2's `adr`-status-mirrors-body rule, check 4 for paths mentioned as inline code rather than as Markdown links, and check 5's `tool-catalog` freshness bump. Whoever creates or updates an in-scope file confirms:
+Enforcement is prompt-based for the checks below; a GitHub Action (`.github/workflows/pr-checks.yml`'s `ci-docs` job, delegating to `licorsy/platform-workflows`'s reusable `ci-docs.yml`, which runs `licorsy/docs-governance`; originally `docs-frontmatter-lint.yml`, prompt-013 (archived private-repo sequence), then the standalone `docs-governance.yml`) automates checks 1, 2, and 3 for every directory in `.github/scripts/doc-scope.js`'s `CATEGORY_DIRS`, plus the root files Section 1 lists (`SCOPE_FILES` in `.github/scripts/doc-scope.js`), on every push and pull request; the same workflow's `internal-links` rule (originally `.github/scripts/check-internal-links.js`, prompt-017, archived private-repo sequence) automates check 4 for link-formatted references. **In a project created from this template outside the `licorsy` organization, none of that automation runs**: the `ci-docs` job is guarded by `if: github.repository_owner == 'licorsy'`, so an adopter who has not repointed the `uses:` line at their own copy is running every check below manually, not just the ones listed as manual. What stays manual: check 2's `adr`-status-mirrors-body rule, check 4 for paths mentioned as inline code rather than as Markdown links, and check 5's `tool-catalog` freshness bump. Whoever creates or updates an in-scope file confirms:
 
 1. **Structural** — the file starts with `---`, has a closing `---` before the H1, and all 8 required fields (Section 2) are present and non-empty.
 2. **Enum** — `doc_type` matches the file's actual location (Section 4); `status` is one of the four allowed values; for `adr`-typed files, frontmatter `status` matches the body's own `## Status` section.

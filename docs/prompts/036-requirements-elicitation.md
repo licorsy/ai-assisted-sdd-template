@@ -2,10 +2,10 @@
 title: "Prompt 036: Phase 1 requirements elicitation"
 doc_type: prompt
 description: "Closes issue #63: Phase 1 Activities 5 and 6 gain a two-pass elicitation method and a requirement format."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-14
 language: en
 id: 036-requirements-elicitation
 tags: [prompt, requirements]

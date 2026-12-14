@@ -3,9 +3,9 @@ title: "Tool Hunter Prompt"
 doc_type: instruction
 description: "Two-mode prior-art search before building from scratch: Mode A finds Claude Code tools (Agents, Skills, Hooks, MCP servers, Commands) for the catalog, Mode B finds product frameworks/libraries/services for roadmap Phase 1 Activity 11a's build-vs-buy record. Records any tool meeting a concrete need with a signed security level, rather than filtering candidates on a freshness/rating gate."
 status: active
-version: "1.10"
+version: "1.11"
 created: 2024-07-06
-updated: 2026-11-19
+updated: 2026-12-14
 language: en
 id: tool-discovery
 tags: [tool-hunter, subagent, tools, discovery, agent, catalog, build-vs-buy]
@@ -20,7 +20,7 @@ Changelog of this document:
 - v1.10: Spec Kit commands written as `/speckit-<command>`, the Claude Code skill syntax (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - v1.8: doc-consistency-reviewer batch fix: `## Tasks` step 1 now carries the "ask before proceeding if the mode is unclear" rule, previously only in the `.claude/agents/tool-hunter.md` adapter (a third recurrence of the same adapter-vs-canonical class `prompt-095`/`prompt-096` (archived private-repo sequence, not a citable path in this repository) already fixed twice); Mode B's first bullet no longer paraphrases the "7-day freshness bar" contrast the Mode B heading was already rewritten to retire at v1.7 (prompt-096 verified only the exact retired phrase, missing this paraphrase); Context section no longer instructs a reader to invoke the Claude-Code-only adapter (prompt-097).
 - v1.7: doc-consistency-reviewer batch fix: retires the "7-day freshness bar" contrast from the Mode B heading (Mode A's own recency check was already redefined as supporting evidence, not a gate); the Mode A re-research caching rule, previously only in the `.claude/agents/tool-hunter.md` adapter, now also lives in this canonical file's Rules, Constraints, and Considerations section; `## Tasks` step 2's "passes vetting" wording corrected to match this file's own "not pass/fail gates" Mode A model (prompt-096).
-- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
+- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
 

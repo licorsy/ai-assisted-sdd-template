@@ -3,9 +3,9 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.42"
+version: "3.43"
 created: 2024-07-04
-updated: 2026-12-10
+updated: 2026-12-14
 language: en
 id: roadmap
 tags: [roadmap, lifecycle, greenfield, brownfield, phase-gates]
@@ -20,7 +20,7 @@ Changelog of this document:
 - v3.42: Phase 1 Activities 5 and 6 gain an elicitation method (operator interview, then stakeholder questionnaire) and a requirement format, with a matching Done item (issue #63).
 - v3.41: drift fixes from the documentation reviews (issue #109).
 - v3.40: the Definition of Done asks for the secret scan on every pull request and dependency review at the promotion pull request, and says what runs outside `licorsy` (issues #116 and #108).
-- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
+- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
 
