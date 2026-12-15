@@ -3,9 +3,9 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.49"
+version: "1.50"
 created: 2026-07-31
-updated: 2026-12-14
+updated: 2026-12-15
 language: en
 id: prompt-index
 tags: [status-artifact, docs-prompts, index]
@@ -57,5 +57,7 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `035-project-board-setup` | archived | Closes issue #58: optional `Role` board field and the current GitHub Projects click path. |
 | `036-requirements-elicitation` | archived | Closes issue #63: Phase 1 elicitation in two passes, requirement format, and the two interview skills cataloged. |
 | `037-fix-doc-drift-after-1-7` | archived | Named batch closing the issue #132 items that need no decision: archived prompt citations, shipped prompt statuses, the CI table row and small stale statements. |
+
+Two prompts share the number `034` (`034-fix-doc-drift-after-1-5` and `034-context-budget`): both shipped together in 1.7.0 and released history cites them, so neither is renumbered. Cite them by the full slug, never by `034` alone. A number is never reused: the next prompt is `038`.
 
 Historical note: the pre-2026-07-31 prompt archive (numbered up to `109` at the time the private source repository was archived) is not migrated here and is not indexed by this table — see `docs/adr/0005-public-release.md` and `docs/prompts/001-restart-prompt-archive-and-source-of-truth.md` for why.
