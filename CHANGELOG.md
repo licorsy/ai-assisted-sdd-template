@@ -9,6 +9,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Documentation drift found by the 2026-12-13 audit: archived prompt numbers that collided with public ones, shipped prompts still `active`, the missing context-budget row in the CI table and small stale statements (`docs/prompts/037-fix-doc-drift-after-1-7.md`, issue #132).
+- The seeded Definition of Done no longer asks for a dependency review that does not run outside `licorsy`: it says where the review runs and asks `governance.md` to record which case applies (`docs/prompts/038-resolve-132-open-items.md`, issue #132).
+- The two prompts numbered 034 stay as shipped, and the index records that they are cited by their full slug (`docs/prompts/038-resolve-132-open-items.md`, issue #132).
 
 ## [1.7.0] - 2026-12-10
 

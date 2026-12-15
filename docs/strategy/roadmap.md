@@ -3,9 +3,9 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.43"
+version: "3.44"
 created: 2024-07-04
-updated: 2026-12-14
+updated: 2026-12-15
 language: en
 id: roadmap
 tags: [roadmap, lifecycle, greenfield, brownfield, phase-gates]
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
+- v3.43: the seeded Definition of Done carries the Phase 5 caveat on dependency review outside `licorsy` (issue #132).
 - v3.42: Phase 1 Activities 5 and 6 gain an elicitation method (operator interview, then stakeholder questionnaire) and a requirement format, with a matching Done item (issue #63).
 - v3.41: drift fixes from the documentation reviews (issue #109).
-- v3.40: the Definition of Done asks for the secret scan on every pull request and dependency review at the promotion pull request, and says what runs outside `licorsy` (issues #116 and #108).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -180,7 +180,7 @@ Each artifact is marked `required`, `conditional (trigger)` or `optional`; the s
 - `status.md` shows the current phase, blockers, the Step 0 startup choices, and next step - including which release cycle is in progress (the outer loop, Phase 8 re-entering Phases 1-7) alongside the current phase/step (the inner loop), since a single "current phase" field can't show both (`docs/manuals/operation-manual.md`, Step 14).
 - `/docs/risks.md` is consulted during discovery and planning.
 - ADRs record architectural, operational, and tooling decisions.
-- `governance.md` holds the project's single **Definition of Done**: the one quality bar every increment meets before it counts as done (Scrum Guide 2020). What varies per story is its acceptance criteria, written as Given/When/Then scenarios in Spec Kit's `spec.md`, not a definition of done per task. `agents/init.md` seeds it with: CI green on the pull request, including a secret scan that ran and passed (a skipped job does not count); dependency review green on the promotion pull request into `staging` or `main`; review approved; a test for every acceptance scenario in the slice; `CHANGELOG.md` and `status.md` updated; zero CRITICAL findings from `/speckit-analyze`; `/speckit-converge` reports `Converged`; every measured result the increment reports (a metric, a benchmark, a pass rate) states its comparison, its n and its confidence, per `docs/manuals/operation-manual.md` Step 18 rule 8. The project may add to it, and records the change like any other governance decision.
+- `governance.md` holds the project's single **Definition of Done**: the one quality bar every increment meets before it counts as done (Scrum Guide 2020). What varies per story is its acceptance criteria, written as Given/When/Then scenarios in Spec Kit's `spec.md`, not a definition of done per task. `agents/init.md` seeds it with: CI green on the pull request, including a secret scan that ran and passed (a skipped job does not count); dependency review green on the promotion pull request into `staging` or `main` where it runs (`ci-security` gives it to `licorsy`-owned projects; any other owner has none until it re-points `ci-security`, and a private repository without GitHub Advanced Security cannot run it), with this file recording which case applies; review approved; a test for every acceptance scenario in the slice; `CHANGELOG.md` and `status.md` updated; zero CRITICAL findings from `/speckit-analyze`; `/speckit-converge` reports `Converged`; every measured result the increment reports (a metric, a benchmark, a pass rate) states its comparison, its n and its confidence, per `docs/manuals/operation-manual.md` Step 18 rule 8. The project may add to it, and records the change like any other governance decision.
 - The constitution (`.specify/memory/constitution.md`, produced in Phase 3) will define permanent guardrails for future work; Phase 0 only establishes the documentation and governance structure it lands in.
 
 #### Phase 0 - Acceptance criteria / Done
