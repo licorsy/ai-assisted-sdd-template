@@ -57,7 +57,8 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `035-project-board-setup` | archived | Closes issue #58: optional `Role` board field and the current GitHub Projects click path. |
 | `036-requirements-elicitation` | archived | Closes issue #63: Phase 1 elicitation in two passes, requirement format, and the two interview skills cataloged. |
 | `037-fix-doc-drift-after-1-7` | archived | Named batch closing the issue #132 items that need no decision: archived prompt citations, shipped prompt statuses, the CI table row and small stale statements. |
+| `038-resolve-132-open-items` | active | Closes the two issue #132 items that needed a decision: the seeded Definition of Done states where dependency review runs, and the two prompts numbered 034 stay as shipped and are cited by full slug. |
 
-Two prompts share the number `034` (`034-fix-doc-drift-after-1-5` and `034-context-budget`): both shipped together in 1.7.0 and released history cites them, so neither is renumbered. Cite them by the full slug, never by `034` alone. A number is never reused: the next prompt is `038`.
+Two prompts share the number `034` (`034-fix-doc-drift-after-1-5` and `034-context-budget`): both shipped together in 1.7.0 and released history cites them, so neither is renumbered. Cite them by the full slug, never by `034` alone. A number is never reused.
 
 Historical note: the pre-2026-07-31 prompt archive (numbered up to `109` at the time the private source repository was archived) is not migrated here and is not indexed by this table — see `docs/adr/0005-public-release.md` and `docs/prompts/001-restart-prompt-archive-and-source-of-truth.md` for why.
