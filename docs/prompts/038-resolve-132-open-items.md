@@ -2,8 +2,8 @@
 title: "Prompt 038: the open decisions of issue #132"
 doc_type: prompt
 description: "Closes the two items of issue #132 (documentation audit of 2026-12-13) that waited for a decision: the seeded Definition of Done asked for a dependency review that does not run outside licorsy, and two prompts carry the number 034."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-12-15
 updated: 2026-12-15
 language: en
