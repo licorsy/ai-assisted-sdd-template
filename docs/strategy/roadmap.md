@@ -3,9 +3,9 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.44"
+version: "3.45"
 created: 2024-07-04
-updated: 2026-12-15
+updated: 2026-12-17
 language: en
 id: roadmap
 tags: [roadmap, lifecycle, greenfield, brownfield, phase-gates]
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
+- v3.45: Phase 1 has non-software verdicts D to F, an intervention ladder, an exit after discovery (section 4.2 rule 4), an engagement frame for client work (Activity 1a) and a non-software approach in every brainstorm; Phase 0 can create `docs/context/` and the untracked data folders (prompt 039, issue #138).
 - v3.43: the seeded Definition of Done carries the Phase 5 caveat on dependency review outside `licorsy` (issue #132).
 - v3.42: Phase 1 Activities 5 and 6 gain an elicitation method (operator interview, then stakeholder questionnaire) and a requirement format, with a matching Done item (issue #63).
-- v3.41: drift fixes from the documentation reviews (issue #109).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -28,7 +28,7 @@ Changelog of this document:
 
 This roadmap exists to receive an initial problem, idea, existing codebase, or desired solution and transform it, step by step, into documentation, planning, specifications, code, tests, deployment artifacts, and operational knowledge using AI with mandatory human oversight.
 
-The system must remain generic, reusable, and process-oriented so it can be applied to any software product, internal initiative, or existing system, regardless of business domain.
+The system must remain generic, reusable, and process-oriented so it can be applied to any software product, internal initiative, or existing system, regardless of business domain. It is also solution-agnostic: software is one possible answer of Phase 1, not the assumed one (Activity 10, verdicts D to F).
 
 ---
 
@@ -96,7 +96,7 @@ Rules for the short path:
 1. A phase may only be skipped if the human explicitly names it and states why its goal is already met.
 2. The decision to skip a phase, and the justification, is recorded as an ADR.
 3. A skipped phase's artifacts are marked as "inherited" in `/docs/status.md`, with a pointer to where the equivalent information actually lives.
-4. Phase 3 (Designing) and Phase 5 (Development) cannot be skipped; they can only be shortened. Architecture and implementation always need at least a minimal pass through this system's guardrails.
+4. When software is built, Phase 3 (Designing) and Phase 5 (Development) cannot be skipped; they can only be shortened. Architecture and implementation always need at least a minimal pass through this system's guardrails. When the Phase 1 verdict is D, E or F (nothing is built), the cycle closes after Phase 1 as Activity 10 describes, and that closure needs no ADR to skip Phases 2 to 7.
 5. If a skipped phase's absence later causes a blocker, the orchestrator reopens it rather than improvising around the gap.
 
 ### 4.3 Fast-track path (solution-first, prototype, then back-fill)
@@ -173,6 +173,8 @@ Each artifact is marked `required`, `conditional (trigger)` or `optional`; the s
 - `docs/telemetry/sessions.jsonl` - optional (scaffolded by `agents/init.md` only when the human opts in)
 - `CHANGELOG.md` - required
 - `/docs/references/existing-system-inventory.md` - conditional (brownfield)
+- `/docs/context/` - conditional (the sponsor or client supplied raw inputs before the project started: transcripts, forms, notes, earlier analyses). Versioned, kept as received, free of personal data, read as input by Phase 1, never rewritten. Created by `agents/init.md` on request.
+- `/data/raw/`, `/data/interim/`, `/data/processed/`, `/secrets/` - conditional (the engagement handles real client data). Untracked: `agents/init.md` creates them with `.gitignore` entries so real data never reaches git. Method: `docs/references/discovery-kit/`.
 
 #### Phase 0 - Artifacts instructions
 
@@ -213,11 +215,13 @@ Transform a raw problem, or an existing system's actual behavior, into a validat
 - User and stakeholder context
 - Known constraints
 - Initial hypotheses
+- Raw inputs in `/docs/context/`, if Phase 0 created it
 
 #### Phase 1 - Activities
 
 1. Reformulate the problem to remove ambiguity.
-2. Brainstorm 3 to 5 approaches. When the problem resembles a well-served commodity category (calendars, CRM, payments, scheduling, and similar), one of the brainstormed approaches must be "adopt an existing product or service, build nothing custom" - not mandatory when the problem is genuinely novel or the product itself is the differentiator; record a one-line note either way (included, or explicitly excluded and why).
+1a. Conditional: if the work is an engagement for someone else (a client or an internal sponsor), write the **engagement frame** in the PRD before gathering anything: the question the discovery answers; who decides and who operates the result; the time-box and the stop criteria (two consecutive interviews or observations add no new cause; more precision would not change which option wins; the intervention is cheap and reversible enough to test live instead of researching; 80% of the time-box is spent); the data access that exists; what is out of scope; and the outcomes that are allowed, including the non-software ones of Activity 10. The method kit for client engagements is `docs/references/discovery-kit/`. For a project with no one else to answer to, record the skip in one line.
+2. Brainstorm 3 to 5 approaches. When the problem resembles a well-served commodity category (calendars, CRM, payments, scheduling, and similar), one of the brainstormed approaches must be "adopt an existing product or service, build nothing custom" - not mandatory when the problem is genuinely novel or the product itself is the differentiator; record a one-line note either way (included, or explicitly excluded and why). For every problem, not only commodity categories, one brainstormed approach is a non-software intervention (process, roles, training, an incentive, or only a report); record a one-line note when it is excluded and why.
 3. Perform a Tree of Thought analysis to compare alternatives and expose gaps, risks, and opportunities (see `docs/manuals/operation-manual.md`, Step 17).
 4. Refine the strongest approach or combine compatible ideas. If the outcome is a surface - a page, a report, a view, a CLI output shape - whose "taste" or whose information design must be resolved, spike disposable variants first (P9, `docs/manuals/prompt-engineering-guide.md`, Section 12) and have the human react to one before continuing.
 5. Gather functional requirements in two passes: (a) interview the human operator one question at a time, walking the decision tree, with a recommended answer for each question, and look facts up in the repository instead of asking for them; (b) turn the gaps only an external stakeholder can fill into a questionnaire they answer asynchronously, or record in one line that there are none. Write each requirement as one statement with a measurable acceptance criterion; the EARS pattern ("When <trigger>, the system shall <response>") is a suggested form. The method depends on no tool; optional aids are cataloged in `docs/manuals/tool-library-catalog.md`.
@@ -225,7 +229,7 @@ Transform a raw problem, or an existing system's actual behavior, into a validat
 7. If brownfield: separate "how it works today" from "how it should work" explicitly (section 3).
 8. Define MVP scope versus future scope.
 9. Research market and competitors. If the problem/market/prior-art isn't yet validated, or needs deeper research capability than the agent itself has, use the guided external deep-research handoff pattern (P8, `docs/manuals/prompt-engineering-guide.md`, Section 12).
-10. Compare existing solutions and identify gaps, then close with an explicit verdict - adopt an existing product/service, or build custom - before Phase 1 can end, surfaced via the human-interaction protocol (`docs/manuals/operation-manual.md`, Step 18): "A) Adopt an existing product/service as-is - recommended when gaps are minor or non-differentiating" / "B) Adopt an existing product plus a thin custom integration - recommended when one gap is real but small" / "C) Build custom software - recommended when gaps are substantial or the product itself is the differentiator." This is a human decision, not one the orchestrator makes unilaterally; record the comparison in `market.md` (or, for a non-commercial product, the PRD's alternatives section) and the verdict plus one-line reasoning in `build-vs-buy.md`.
+10. Compare existing solutions and identify gaps, then close with an explicit verdict - adopt an existing product/service, or build custom - before Phase 1 can end, surfaced via the human-interaction protocol (`docs/manuals/operation-manual.md`, Step 18): "A) Adopt an existing product/service as-is - recommended when gaps are minor or non-differentiating" / "B) Adopt an existing product plus a thin custom integration - recommended when one gap is real but small" / "C) Build custom software - recommended when gaps are substantial or the product itself is the differentiator" / "D) Change process, roles, training or incentives, and build nothing - recommended when the evidence points to routine, ownership or skills rather than a missing tool" / "E) Deliver a lightweight artifact only (a report, a piece of research, a static dashboard, a landing page) - recommended when the need is to know or to show, not to operate" / "F) Do nothing - recommended when the cost of acting exceeds the expected gain." Treat the six options as an **intervention ladder**: test the cheapest rung first (F, then D, then E, then A to C) and move down only when the evidence of Activities 5 to 9 disqualifies the rung above. Each verdict states the expected gain, the cost to build and run it, and the adoption effort (who has to change their routine). A project whose verdict is D, E or F closes after Phase 1: the closure is recorded in `build-vs-buy.md` and `docs/status.md` with the recommendation report (the PRD's alternatives section is its body), plus Phase 8 when the client is followed up; Phases 2 to 7 do not run This is a human decision, not one the orchestrator makes unilaterally; record the comparison in `market.md` (or, for a non-commercial product, the PRD's alternatives section) and the verdict plus one-line reasoning in `build-vs-buy.md`.
 10a. Conditional: if any candidate scope depends on a data source, verify the source before the scope is committed to, not after. Confirm that it (a) exists, (b) holds real data rather than fixtures or seed rows, and (c) will still hold real data by the time the feature ships. A feature scoped against a source that turns out to be empty or fabricated renders either blank or invented, and the cost of finding that out in Phase 5 is a rebuild. State the verification and its result in `market.md` or `build-vs-buy.md` alongside the verdict above; if no candidate scope is data-dependent, record the skip in one line. This is a scoping check about *inputs*, and is not the same discipline as this repository's existing rules against fabricated claims, dates, and citations - those govern what a document asserts.
 11. Perform tooling and prior-art research:
     a. Identify validated frameworks and libraries that may cover the software's needed capabilities (run `agents/tool-discovery.md` in Mode B — in Claude Code, the `tool-hunter` subagent; findings feed 11c's `build-vs-buy.md`). This is distinct from discovering Claude-ecosystem tools (Agents/Skills/Hooks) that help produce roadmap artifacts more generally — for that, see `docs/manuals/tool-library-catalog.md` and `docs/manuals/operation-manual.md`, Step 15.
@@ -244,13 +248,13 @@ Transform a raw problem, or an existing system's actual behavior, into a validat
 - `/docs/prd.md` - required (the single product document, sections listed below)
 - `/docs/references/build-vs-buy.md` - required
 - `/docs/business/market.md` - conditional (a commercial product)
-- ADRs for structural and tooling decisions - required (the SDD tooling decision, Activity 11d, at least)
+- ADRs for structural and tooling decisions - required when software is built (the SDD tooling decision, Activity 11d, at least)
 - `CHANGELOG.md` updated - required
 - `/docs/status.md` updated - required
 
 #### Phase 1 - Artifacts instructions
 
-- `prd.md` is what and why, in one place. Its sections: problem statement, alternatives considered (Activities 2-4: the options and why one won), functional and non-functional requirements, MVP versus future scope, value proposition, open questions, and the feature list. A fact obtained from a person enters the PRD with its source and date. These were separate documents that "fed the PRD", which meant copying their content into it; now they are its sections.
+- `prd.md` is what and why, in one place. Its sections: engagement frame (Activity 1a, client engagements only), problem statement, alternatives considered (Activities 2-4: the options and why one won), functional and non-functional requirements, MVP versus future scope, value proposition, open questions, and the feature list. A fact obtained from a person enters the PRD with its source and date. These were separate documents that "fed the PRD", which meant copying their content into it; now they are its sections.
 - The brainstorm and the Tree of Thought are process, not artifacts. Their durable part, the alternatives and why one won, goes in the PRD's alternatives section or in the ADR of that decision.
 - The PRD lists features only. User stories, with priority and Given/When/Then acceptance scenarios, live once, in Spec Kit's `specs/[NNN-feature-name]/spec.md` (Phase 3).
 - `market.md` supports business justification and differentiation. When the product is not commercial (an internal tool, research), skip it and say so in one line of the PRD; Activity 10's comparison then goes in the PRD's alternatives section.
@@ -268,7 +272,7 @@ Transform a raw problem, or an existing system's actual behavior, into a validat
 - If commercial: `market.md` compares at least 3 existing solutions, with dated sources.
 - Existing skills, agents, and libraries researched and recorded in `/docs/references/build-vs-buy.md`.
 - Build-vs-adopt verdict recorded in `/docs/references/build-vs-buy.md` (Activity 10).
-- SDD tooling decision recorded as an ADR.
+- SDD tooling decision recorded as an ADR, when a verdict of A, B or C commits to software; with D, E or F, the closure is recorded instead (Activity 10).
 - PRD sign-off recorded in `status.md`: who, date, and PRD version.
 
 #### Phase 1 - Expected result
@@ -795,6 +799,7 @@ If ambiguity exists:
 │   │   └── 0001-documentation-and-governance-model.md
 │   ├── business/
 │   │   └── market.md
+│   ├── context/            (optional: raw inputs supplied by the client, versioned)
 │   ├── telemetry/          (optional)
 │   │   └── sessions.jsonl
 │   └── references/
@@ -802,6 +807,8 @@ If ambiguity exists:
 │       ├── existing-system-inventory.md
 │       ├── retrospective.md
 │       └── test-report.md
+├── data/                   (optional, untracked: raw/, interim/, processed/)
+├── secrets/                (optional, untracked)
 ├── src/
 │   └── [Your application layers]
 ├── CHANGELOG.md

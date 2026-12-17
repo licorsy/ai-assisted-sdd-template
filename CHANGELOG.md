@@ -6,6 +6,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Phase 1 can end without software: verdicts D (process, roles, training, incentives), E (a lightweight artifact) and F (do nothing), an intervention ladder, an exit after discovery that needs no ADR, a non-software approach in every brainstorm and solution-agnostic wording in the purpose and the README (`docs/prompts/039-non-software-exit-and-discovery-kit.md`, issue #138).
+- Client engagements: an engagement frame (Activity 1a) and `docs/references/discovery-kit/` with the interview, visit, consent, data-pipeline, analysis and records shapes; `/template-init` can create `docs/context/` and the untracked `data/` and `secrets/` folders, which `.gitignore` already covers (same prompt).
+
 ### Fixed
 
 - Documentation drift found by the 2026-12-13 audit: archived prompt numbers that collided with public ones, shipped prompts still `active`, the missing context-budget row in the CI table and small stale statements (`docs/prompts/037-fix-doc-drift-after-1-7.md`, issue #132).

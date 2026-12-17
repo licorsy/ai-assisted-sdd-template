@@ -11,3 +11,9 @@ local-notes/
 .vscode/
 .idea/
 node_modules/
+
+# Real client data never reaches git: raw exports, derived tables, pseudonymization
+# keys and field material live here, on the owner's disk only.
+# See docs/references/discovery-kit/consent-and-data-handling.md.
+/data/
+/secrets/

@@ -5,7 +5,7 @@
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-yellow.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/licorsy/ai-assisted-sdd-template/badge)](https://securityscorecards.dev/viewer/?uri=github.com/licorsy/ai-assisted-sdd-template)
 
-This repository is a reusable template for starting a documentation-first, AI-assisted software project. It provides the governance, operating instructions, roadmap artifacts, and repository structure needed to bootstrap a new product or platform without beginning from a blank slate.
+This repository is a reusable template for starting a documentation-first, AI-assisted project. Software is one possible outcome: the discovery phase can also end in a process change, a report or a decision to do nothing. It provides the governance, operating instructions, roadmap artifacts, and repository structure needed to bootstrap a new product or platform without beginning from a blank slate.
 
 The template is designed to support human-led and agent-assisted development with clear phase gates, living documentation, and versioned decisions. It is intentionally focused on process, continuity, and traceability before implementation code is added.
 

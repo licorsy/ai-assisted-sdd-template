@@ -45,7 +45,7 @@ module.exports = {
 
     // -----------------------------------------------------------------------
     'internal-links': {
-      exclude_dir_names: ['.git', 'node_modules', '.specify', 'local-notes'],
+      exclude_dir_names: ['.git', 'node_modules', '.specify', 'local-notes', 'context'],
       skip_link_patterns: [],
 
       why: 'documentation-metadata-standard.md Seção 4, check 4. ADR-0004 apoiou-se '

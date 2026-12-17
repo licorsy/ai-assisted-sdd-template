@@ -1,5 +1,5 @@
 ---
-description: Idempotent project bootstrap - detects greenfield/brownfield, scaffolds only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, changelog reset), verifies Spec Kit without installing, offers the tracking issue and board, briefs the Git-governance setup, and reports created/skipped/human-actions. Safe to re-run; second run is a pure no-op report.
+description: Idempotent project bootstrap - detects greenfield/brownfield, scaffolds only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, optional raw-input and data folders, changelog reset), verifies Spec Kit without installing, offers the tracking issue and board, briefs the Git-governance setup, and reports created/skipped/human-actions. Safe to re-run; second run is a pure no-op report.
 ---
 
 Follow `agents/init.md` exactly, in full, as your operating instructions. Read that file first.
