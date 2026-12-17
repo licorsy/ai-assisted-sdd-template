@@ -24,7 +24,7 @@ related: [discovery-kit, missing-data-vocabulary]
 Data engineering and safety; cleaning and quality; descriptive; diagnostic; predictive; prescriptive; executive report with the action plan. Each panel answers one question and carries the statistics, the charts and **conclusions in plain language for someone who does not know statistics**.
 
 - **A help ("?") on every metric:** in short; how it was obtained; a rule of thumb; what to do. Also the value read in the period, the confidence in the number (measured, estimated or range), a concrete action in money or units, and a colour band only when there is a citable rule.
-- **Two audiences, one standard.** Panels for peers and examiners carry an achievement card: what it is, what happened against a comparison, the probable reason with confidence and n, what to do. The **owner's page** has no statistical term, one sentence per view ("you lost about X in {month} because {item} ran out"), round numbers, actions in units and money, and the confidence in plain words.
+- **Two audiences, one standard.** Panels for technical reviewers carry an achievement card: what it is, what happened against a comparison, the probable reason with confidence and n, what to do. The **owner's page** has no statistical term, one sentence per view ("you lost about X in {month} because {item} ran out"), round numbers, actions in units and money, and the confidence in plain words.
 
 ## 3. Descriptive analysis
 
@@ -49,6 +49,6 @@ A one-page decision summary for the owner, printed, not a monitor.
 - **Three to six charts**, each titled as a conclusion, not as a variable name.
 - Little ink that does not inform: no 3D, no heavy grid.
 - A **footer** with the source, what was left out, and what is estimate versus measure.
-- **No person's name:** employees appear as codes, signed accounts only as a value.
+- **No person's name:** people appear as codes, and open accounts only as a value.
 
 Format: HTML that prints to PDF; A4 landscape with 10 to 15 mm margins set in `@page`; vector or high-resolution charts; do not rely on colour alone, since the paper copy may be black and white; interactive in the HTML, static in the PDF, and every chart readable without interaction; text contrast of at least 4.5:1.

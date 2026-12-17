@@ -19,21 +19,21 @@ related: [discovery-kit, operation-manual]
 
 Ask the client in one message, with format and period, so the same list serves the next client:
 
-1. sales by day, hour and item, for the longest period the system gives;
-2. cancellations, discounts and courtesies, if the system separates them;
-3. sales by employee and commission (the employee becomes a code before any analysis);
-4. purchase invoices for the main cost categories (XML if possible, photo if not);
-5. the calendar of special events with date, attendance and what was sold;
-6. the price list and the recipes or bills of materials of the main items.
+1. the core transaction log, by day, hour and item or case, for the longest period the system gives;
+2. exceptions and reversals (cancellations, discounts, write-offs), if the system separates them;
+3. activity by person or role (the person becomes a code before any analysis);
+4. cost totals by main category for the period, from summary reports or accounting exports (raw invoices only if the consent form or an addendum covers them);
+5. the calendar of special events or peak periods, with date, volume and what was sold;
+6. the price list and the unit cost or bill of materials of the main items.
 
-Check live in the client's system: whether reports come per item and not only as a day total; whether tables or orders have open and close times; whether inventory, recipe or payables modules exist even if unused; the export formats and whether there is an API; who the vendor is.
+Check live in the client's system: whether reports come per item and not only as a day total; whether tables or orders have open and close times; whether inventory, cost or payables modules exist even if unused; the export formats and whether there is an API; who the vendor is.
 
 ## 2. Interview protocol
 
 About 40 minutes. Ask by episode ("the last time that..."), never by opinion ("do you think..."). Ask only what has not been answered yet: read the earlier answers first.
 
-- **A. Business and revenue.** What each line of business contributes to revenue and profit; which days and hours carry the cash register and which only pay the bills; what changes on a special day and what goes out of control; the single problem to solve in 60 days.
-- **B. Costs, purchases and margin** (everything ESTIMATED from the owner's memory). Spend per week or month on inputs; the most expensive or critical inputs and how quantity and timing are decided; which items give most profit and which sell well with little margin; where money is lost (waste, quantities, cancellations, courtesies, emergency purchases, leftovers).
+- **A. Business and revenue.** What each line of business contributes to revenue and profit; which days and hours carry the revenue and which only pay the bills; what changes on a special day and what goes out of control; the single problem to solve in 60 days.
+- **B. Costs, purchases and margin** (everything ESTIMATED from the owner's memory). Spend per week or month on inputs; the most expensive or critical inputs and how quantity and timing are decided; which items give most profit and which sell well with little margin; where money is lost (waste, rework, reversals, discounts, emergency purchases, surplus).
 - **C. Routine, culture and adoption.** Which tasks only work with the owner present; what was tried and abandoned and why; what would make the owner or the team **not** adopt a simple weekly count or a standard; how much time and money per week can go to improvements.
 - **D. Cost of the pain and the test.** Time per week spent on the recurring task; what the owner estimates is lost; whether they would try a suggested routine for 2 to 4 weeks and record what actually happened.
 - **E. Authorization.** Whether data may be used without the business or the people being named, with the consent form (see [consent-and-data-handling.md](consent-and-data-handling.md)).
@@ -89,8 +89,8 @@ Decompose the business into flows and, in each, observe what happens, not what i
 | --- | --- |
 | Flow | the flow's name (the list depends on the sector; the columns do not) |
 | What to observe | who starts it, how it is checked, who departs from the rule, peak versus ordinary day, **hand-offs between people and waiting times** |
-| Evidence | documents of the week, a sample count, a sample weighing, timestamps of delays |
-| Loss signals | duplicate purchase, emergency purchase at retail price, variable quantity per unit sold, cancellation after delivery, cash difference without investigation |
+| Evidence | documents of the week, a sample count or measurement, timestamps of delays |
+| Loss signals | duplicate purchase, emergency purchase at a premium price, variation between people doing the same task, reversal after delivery, a difference between counted and recorded values that nobody investigates |
 
 A measurement is a **sample** with an estimated or example value, labelled as such. A one-page SIPOC (suppliers, inputs, process, outputs, customers) with the owner, about 30 minutes, defines a flow's boundary before anything deeper; draw a service blueprint only for the flow that breaks.
 
@@ -98,4 +98,4 @@ A measurement is a **sample** with an estimated or example value, labelled as su
 
 When the owner's figures come from memory, a third party (accountant, bookkeeper) can give real monthly totals. Conditions: the owner authorizes the contact, preferably in the owner's own message; an addendum to the consent form covers the data category.
 
-Ask for **monthly totals by category, never the document and never an individual's pay**: the tax rate actually paid and the regime it falls in; card fees and settlement terms; fixed expenses by category (rent, utilities, staff total, services, loans); the total purchased per category; whether an income statement or trial balance exists. For each question, state beforehand which estimate its answer replaces.
+Ask for **monthly totals by category, never the document and never an individual's pay**: the tax rate actually paid and the regime it falls in; payment-processing fees and settlement terms; fixed expenses by category (for example rent, utilities, staff total, services, loans); the total purchased per category; whether an income statement or trial balance exists. For each question, state beforehand which estimate its answer replaces.

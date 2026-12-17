@@ -16,9 +16,9 @@ related: [discovery-kit, missing-data-vocabulary]
 # Data pipeline pattern
 
 1. **Raw is the source of truth and read-only.** One folder of raw exports (`data/raw/`), never written by the scripts. Everything the scripts write is derived and regenerable: delete the derived folder, rerun, get the same result.
-2. **Reproducible by construction.** The result depends only on (a) the raw files, whose SHA-256 is recorded in a manifest, (b) the source configuration, (c) the code and (d) the pseudonymization key, which lives outside the repository (`secrets/`). Each run appends one line to an execution log.
+2. **Reproducible by construction.** The result depends only on (a) the raw files, whose SHA-256 is recorded in a manifest, (b) the source configuration, (c) the code and (d) the pseudonymization key, kept out of version control (`secrets/`, ignored by git; ideally also backed up outside the workspace). Each run appends one line to an execution log.
 3. **One configuration entry per source:** file name, read mode, columns that hold person names, free-text columns, numeric columns in local format, date columns and format. A new spreadsheet adds an entry; no code line changes.
-4. **Pseudonymize on read.** Person names become codes in the same function that reads the file; the real names exist only in memory. A final leak check scans the outputs for the known names.
+4. **Pseudonymize on read.** Person names become codes in the same function that reads the file and are never written to derived tables, logs or outputs. A final leak check scans every output against the list of known names, read from `secrets/`.
 5. **Notebook skeleton, one per source:**
    1. Requirements; provenance; safety rules.
    2. **Extract.**
@@ -30,7 +30,7 @@ related: [discovery-kit, missing-data-vocabulary]
    8. **Pipeline as functions** plus an idempotency test (running twice gives the same output).
    9. First look, conclusion and limitations; references.
 6. **Duplicates are consolidated or marked, not erased.**
-7. **A cross-validation notebook** joins the tables: sales against payments by day; cancellations against sales (referential integrity); "was the item sold the same day?" for stock-out claims; price list against sales for coverage.
+7. **A cross-validation notebook** joins the tables: the main log against the settlement or payment data by day; exceptions against the main log (referential integrity); a claim about a shortage against whether the item moved the same day; the price list against the log for coverage.
 8. **A codebook** defines each term the client uses, written with the owner, plus the domain rules the owner gave.
 
 Notebooks are committed **without outputs** (an output-stripping pre-commit hook such as `nbstripout`), because outputs carry data.

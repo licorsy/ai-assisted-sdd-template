@@ -30,7 +30,7 @@ Issue #138: every Phase 1 exit ends in software, and the short path forbids skip
 3. Roadmap Activity 2: one non-software approach in every brainstorm. Activity 1a: the engagement frame (question, decider, time-box and stop criteria, data access, out of scope, allowed outcomes) for client work.
 4. Purpose (section 1) and `README.md`: solution-agnostic wording.
 5. Phase 0 and the folder tree: `docs/context/` (versioned raw inputs) and `data/`, `secrets/` (untracked), created by `/template-init` on request; `.gitignore` ignores the untracked ones; the link check skips `docs/context/`.
-6. `docs/references/discovery-kit/`: interview and visit, consent and data handling (with a commercial variant), data pipeline pattern, analysis and panels, records.
+6. `docs/references/discovery-kit/`: interview and visit, consent and data handling, data pipeline pattern, analysis and panels, records.
 
 ## REQUIREMENTS, CONSTRAINTS AND RULES
 
