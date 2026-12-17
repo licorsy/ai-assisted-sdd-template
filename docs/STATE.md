@@ -3,7 +3,7 @@ title: "Repository State"
 doc_type: status-artifact
 description: "Generated single-read snapshot of every living document's title, type, status, version, and freshness. Answers 'where are we?' without a directory sweep; excludes docs/prompts/ regardless of status (kept lean), plus README.md, CLAUDE.md, and AGENTS.md (root entry points, but not part of doc-scope.js's narrower ROOT_FILES this generator sources from)."
 status: active
-version: "53"
+version: "54"
 created: 2026-07-13
 updated: 2026-12-17
 language: en
@@ -30,7 +30,7 @@ Documents without frontmatter show "—". Freshest source update: 2026-12-17.
 | [SECURITY.md](../SECURITY.md) | SECURITY.md | instruction | active | 1.0 | 2026-08-06 |
 | [agents/adversarial.md](../agents/adversarial.md) | Adversarial Review Prompt | instruction | active | 1.3 | 2026-12-14 |
 | [agents/doc-consistency.md](../agents/doc-consistency.md) | Doc Consistency Reviewer Prompt | instruction | active | 1.11 | 2026-08-07 |
-| [agents/init.md](../agents/init.md) | Template Init Prompt | instruction | active | 1.24 | 2026-12-15 |
+| [agents/init.md](../agents/init.md) | Template Init Prompt | instruction | active | 1.25 | 2026-12-17 |
 | [agents/orchestrator.md](../agents/orchestrator.md) | Orchestrator Prompt | instruction | active | 3.31 | 2026-12-14 |
 | [agents/phase-reviewer.md](../agents/phase-reviewer.md) | Orchestrator Reviewer Prompt | instruction | active | 1.3 | 2026-11-28 |
 | [agents/tool-discovery.md](../agents/tool-discovery.md) | Tool Hunter Prompt | instruction | active | 1.11 | 2026-12-14 |

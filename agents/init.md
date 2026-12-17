@@ -3,9 +3,9 @@ title: "Template Init Prompt"
 doc_type: instruction
 description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, optional raw-input and data folders, changelog reset) with valid frontmatter, verify Spec Kit presence without installing anything, offer the GitHub tracking issue and Project board, brief the Git-governance setup (develop branch, hooks, merge settings, branch protection or behavioral-only) without applying it, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
 status: active
-version: "1.24"
+version: "1.25"
 created: 2026-07-13
-updated: 2026-12-15
+updated: 2026-12-17
 language: en
 id: init
 tags: [bootstrap, scaffold, idempotency, phase-0, template-init]
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, documentation-metadata-standard, role-
 
 Changelog of this document:
 
+- v1.25: two opt-in choices create `docs/context/` and the untracked `data/` and `secrets/` folders, the second after checking that `.gitignore` ignores them (prompt 039, issue #138).
 - v1.23: the Definition of Done seed says dependency review runs only where `ci-security` does, and asks `governance.md` to record which case applies (issue #132).
 - v1.22: item 4a asks about the optional `Role` board field instead of prescribing it (issue #58).
-- v1.21: the `/docs/governance.md` Definition of Done seed asks for the secret scan on every pull request and dependency review at the promotion pull request (roadmap v3.40, issues #116 and #108).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
