@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `docs/references/memory-map.md`: where each kind and horizon of project memory lives, who curates it and which harness group it belongs to, linked from `AGENTS.md` and `CLAUDE.md` (`docs/prompts/052-memory-map.md`).
+
 ## [1.9.0] - 2026-12-18
 
 ### Fixed

@@ -3,7 +3,7 @@ title: "CLAUDE.md"
 doc_type: instruction
 description: "Claude Code's entry point for this repository: the always-on confirmation rule, the documentation metadata rule, and the pointers to the operation manual and governance plugins that own the full text of each."
 status: active
-version: "1.0.9"
+version: "1.0.10"
 created: 2026-07-30
 updated: 2026-12-18
 language: en
@@ -43,7 +43,7 @@ To independently verify a completed phase against its own Acceptance Criteria / 
 
 ## Project memory
 
-A fact lives where its kind says, and each place has one curator; do not copy between them. Semantic facts about the project (what it is, who it serves, its limits) live in `docs/prd.md`; raw client inputs in `docs/context/` are read, never rewritten. Episodic records (what happened and why) live in the ADRs in `docs/adr/`, the gate log in `docs/status.md`, `docs/handoff.md` for the last session, and git history. Procedural rules (how to work) live in `agents/`, the skills in `.claude/skills/` and the governance document. The `session-close` skill overwrites `docs/handoff.md` and proposes memory updates for the human to accept. Git and Markdown are the only memory store.
+A fact lives where its kind says, and each place has one curator; do not copy between them. Semantic facts about the project (what it is, who it serves, its limits) live in `docs/prd.md`; raw client inputs in `docs/context/` are read, never rewritten. Episodic records (what happened and why) live in the ADRs in `docs/adr/`, the gate log in `docs/status.md`, `docs/handoff.md` for the last session, and git history. Procedural rules (how to work) live in `agents/`, the skills in `.claude/skills/` and the governance document. The `session-close` skill overwrites `docs/handoff.md` and proposes memory updates for the human to accept. Git and Markdown are the only memory store. The full map, with each curator, is in [docs/references/memory-map.md](docs/references/memory-map.md).
 
 ## Git operations
 
