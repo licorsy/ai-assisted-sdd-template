@@ -3,7 +3,7 @@ title: "Repository State"
 doc_type: status-artifact
 description: "Generated single-read snapshot of every living document's title, type, status, version, and freshness. Answers 'where are we?' without a directory sweep; excludes docs/prompts/ regardless of status (kept lean), plus README.md, CLAUDE.md, and AGENTS.md (root entry points, but not part of doc-scope.js's narrower ROOT_FILES this generator sources from)."
 status: active
-version: "57"
+version: "58"
 created: 2026-07-13
 updated: 2026-12-18
 language: en
@@ -44,8 +44,8 @@ Documents without frontmatter show "—". Freshest source update: 2026-12-18.
 | [docs/manuals/examples/governance.md](manuals/examples/governance.md) | Governance — Project | governance | active | 1.6 | 2026-12-15 |
 | [docs/manuals/examples/risks.md](manuals/examples/risks.md) | Risk Register — Project | governance | active | 1.3 | 2026-12-10 |
 | [docs/manuals/examples/spec-prfaq-template.md](manuals/examples/spec-prfaq-template.md) | PRFAQ Template | template | active | 1.2 | 2026-12-10 |
-| [docs/manuals/glossary.md](manuals/glossary.md) | Glossary | manual | active | 1.8 | 2026-12-14 |
-| [docs/manuals/operation-manual.md](manuals/operation-manual.md) | Operation Manual - Integrating Instructions Documents | instruction | active | 3.71 | 2026-12-18 |
+| [docs/manuals/glossary.md](manuals/glossary.md) | Glossary | manual | active | 1.9 | 2026-12-14 |
+| [docs/manuals/operation-manual.md](manuals/operation-manual.md) | Operation Manual - Integrating Instructions Documents | instruction | active | 3.72 | 2026-12-18 |
 | [docs/manuals/prompt-engineering-guide.md](manuals/prompt-engineering-guide.md) | Prompt Engineering Guide | manual | active | 1.15 | 2026-12-18 |
 | [docs/manuals/role-operating-guide.md](manuals/role-operating-guide.md) | Role Operating Guide — Product, Delivery, and All Lifecycle Roles | manual | active | 2.19 | 2026-12-14 |
 | [docs/manuals/tool-library-catalog.md](manuals/tool-library-catalog.md) | Claude Tool Library Catalog | tool-catalog | active | 2.13 | 2026-12-14 |
@@ -68,5 +68,5 @@ Documents without frontmatter show "—". Freshest source update: 2026-12-18.
 | [docs/reports/ARTIFACT-NECESSITY-AUDIT.md](reports/ARTIFACT-NECESSITY-AUDIT.md) | Artifact Necessity Audit: docs/manuals/, docs/references/, docs/reports/ | product-doc | active | 1.4 | 2026-08-06 |
 | [docs/reports/PROPOSAL-TRACKING.md](reports/PROPOSAL-TRACKING.md) | Report Proposal Tracking | status-artifact | active | 1.15 | 2026-08-07 |
 | [docs/strategy/go-to-market.md](strategy/go-to-market.md) | Go-to-Market Roadmap | instruction | active | 1.3 | 2026-12-18 |
-| [docs/strategy/roadmap.md](strategy/roadmap.md) | Business Software Development Roadmap | instruction | active | 3.47 | 2026-12-18 |
+| [docs/strategy/roadmap.md](strategy/roadmap.md) | Business Software Development Roadmap | instruction | active | 3.49 | 2026-12-18 |
 | [docs/visuals/template-visual-overview.md](visuals/template-visual-overview.md) | Template Visual Overview | manual | active | 1.21 | 2026-12-14 |
