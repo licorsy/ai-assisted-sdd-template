@@ -3,7 +3,7 @@ title: "Prompt Engineering Guide"
 doc_type: manual
 description: "Authoring-quality guide for the individual prompts written during roadmap work - specification anatomy, example-driven specs, labeled context blocks, priority tags, staged multi-step prompting, chain-of-thought scaffolds, targeted refinement, comment-driven development - plus a versioned starter library of reusable prompt patterns including a security-audit checklist, each with a runtime trigger mapping it to its roadmap phase."
 status: active
-version: "1.15"
+version: "1.16"
 created: 2026-07-14
 updated: 2026-12-18
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap]
 
 Changelog of this document:
 
+- v1.16: P4 (now v1.2) gets a checklist for AI-generated code, eight items each with its OWASP category and how it is verified (issue #117, prompt 049); compliance rules join the P4 audit from the PRD's compliance section, not as "item 12" (issue #64, prompt 048); P11 (now v1.1) also fires when a project calls an LLM, to choose the gateway and per-call observability (issue #137, prompt 051).
 - v1.15: P11, the spike card and the spike-or-build trigger; P9 (now v1.2) and P10 (now v1.1) point to it (issue #131).
 - v1.13: P8's findings feed the PRD's alternatives section, not `brainstorm.md`; P4's confirmed findings become `bug` Issues, not a defect log (roadmap v3.37, issue #72).
-- v1.12: Spec Kit commands written as `/speckit-<command>`, the Claude Code skill syntax (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -190,19 +190,43 @@ behavior diverges, explain the root cause, fix the code, verify against the fail
 and edge cases.
 ```
 
-### P4 - Security-audit checklist (v1.1)
+### P4 - Security-audit checklist (v1.2)
 
 - **Use when:** reviewing code before it ships (Phase 6 - Testing, or any pre-merge review of security-relevant code). **Not when:** auditing a spec's design merit - that is the adversarial review gate (Step 14 layer 2).
 - **Pitfalls:** accepting findings without exploit examples - demand the concrete attack, or the finding is unverifiable.
 
+**Checklist for AI-generated code.** Eight failures recur in applications written with AI. Each item names its OWASP category and how a reviewer or a script verifies it. The web list is cited by its Top 10:2025 id; the Top 10 for LLM Applications (its 2025 and 2026 editions number the same risks differently) and the ASVS are cited by name, so a new edition does not break the mapping.
+
+| # | Item | OWASP | How it is verified |
+| --- | --- | --- | --- |
+| 1 | Cross-site scripting (XSS) | A05:2025 Injection; ASVS output encoding and sanitization | A test sends a script payload through each user-controlled field and asserts it renders escaped; a search for raw-HTML sinks (`innerHTML`, `dangerouslySetInnerHTML`, `v-html`, a template's "safe" filter) finds none without a written reason |
+| 2 | Broken object-level authorization (IDOR) | A01:2025 Broken Access Control; ASVS authorization | A test where user A requests user B's object by its id gets a denial; every handler that reads an id from the request checks ownership |
+| 3 | Hardcoded or committed API keys | A07:2025 Authentication Failures (CWE-798); ASVS secret management | The secret scan of the Definition of Done ran and passed; keys come from the environment or a secret store, and `.env` files are ignored by git |
+| 4 | Database access rules off (for example, row-level security) | A01:2025 Broken Access Control; ASVS authorization | A test with an anonymous or other-tenant client reads a protected table and gets nothing; every table the client can reach has an access rule, listed by a script or the platform's own advisor |
+| 5 | SQL injection | A05:2025 Injection; ASVS injection prevention | A search finds no query built by string concatenation or interpolation; a test sends a quote-based payload and the query stays parameterized |
+| 6 | No rate limiting on authentication or on routes that call paid APIs | A07:2025 Authentication Failures; LLM Top 10 "Unbounded Consumption"; ASVS anti-automation | A test sends one request more than the limit inside the window and gets HTTP 429 |
+| 7 | Prompt injection, when the product reads untrusted content with an LLM | LLM Top 10 "Prompt Injection" and "Improper Output Handling" | An evaluation set of inputs carrying injected instructions shows the model's actions and output stay in the allowed set; the output is treated as untrusted input downstream |
+| 8 | Invented packages (slopsquatting) | A03:2025 Software Supply Chain Failures; LLM Top 10 "Supply Chain" | Every dependency the diff adds exists in the official registry under that exact name, with a publisher and a source repository that match (the check of roadmap Phase 5 Activity 3a, repeated on the diff); the lockfile is committed and dependency review runs where it can |
+
 ```text
 Perform a comprehensive security audit on [SCOPE]. Check for:
-1. SQL injection                    7. Command injection
-2. XSS vulnerabilities              8. Insecure deserialization
-3. Authentication/authorization    9. Missing input validation
-4. Hardcoded secrets               10. Information disclosure
-5. Insecure cryptography           11. Security headers & CORS misconfiguration
-6. Path traversal
+1. Cross-site scripting (XSS)
+2. Broken object-level authorization (IDOR)
+3. Hardcoded or committed secrets
+4. Database access rules off (for example, row-level security)
+5. SQL injection
+6. No rate limiting on authentication or on routes that call paid APIs
+7. Prompt injection, when an LLM reads untrusted content
+8. Invented or unverified packages
+9. Authentication and function-level authorization (a user reaching an admin route)
+10. Insecure cryptography
+11. Path traversal
+12. Command injection
+13. Insecure deserialization
+14. Missing input validation
+15. Information disclosure
+16. Security headers & CORS misconfiguration
+[DOMAIN RULES from the PRD's compliance section, when it lists any]
 
 For each finding provide: file and line, severity (Critical/High/Medium/Low),
 a concrete exploit example, and the secure fix.
@@ -305,9 +329,9 @@ treat it as a durable reference; discard it once that slice closes, distinct fro
 docs/references/build-vs-buy.md's durable decision record.
 ```
 
-### P11 - Spike card and trigger (v1.0)
+### P11 - Spike card and trigger (v1.1)
 
-- **Use when:** before any spike (P9, P10, a throwaway prototype, a tool trial) and the answer is not known: two or more options with no evidence to choose between, a tool, language or API never used before, a build-versus-buy question, or a high cost of being wrong. **Not when:** the answer is known and the mistake is cheap to undo - build now.
+- **Use when:** before any spike (P9, P10, a throwaway prototype, a tool trial) and the answer is not known: two or more options with no evidence to choose between, a tool, language or API never used before, a build-versus-buy question, or a high cost of being wrong. Also when a project calls an LLM: the gateway and what each call records are chosen on a spike card (roadmap Phase 3 Activity 3a). **Not when:** the answer is known and the mistake is cheap to undo - build now.
 - **Pitfalls:** letting the agent write the hypothesis and the quit criterion (the judgment is delegated, so it can only confirm itself); a timebox with no number of hours and tokens; keeping the exploration notes as if they were the decision.
 
 ```text
@@ -323,6 +347,8 @@ Conclusion goes to: [docs/references/build-vs-buy.md | an ADR | the PRD's altern
 ```
 
 The exploration notes are disposable (P10's rule); the conclusion is durable and lands in one of the three places above, which answers "why not tool X?" later. No new document type.
+
+For the LLM gateway spike, what the gateway must cover and what each call records are listed once, in roadmap Phase 3 Activity 3a. Candidates the template has not evaluated: a library such as LiteLLM, a hosted gateway such as Portkey, OpenRouter or Cloudflare AI Gateway, or a thin in-house wrapper; for the call record, the OpenTelemetry semantic conventions for generative AI or Langfuse. The conclusion is an ADR.
 
 ## 10. Pattern extraction and versioning
 
@@ -341,13 +367,13 @@ The library stays fast because **skip is the default**: a pattern runs only when
 | P1 code-generation spec | Phase 5, inside one `/speckit-implement` task | The task creates a new function/class/module of non-trivial behavior | The ask is trivial (one-liner, rename) |
 | P2 staged build | Phase 5 (sub-task granularity) or non-Spec-Kit work | The build exceeds one prompt but fits one implementation task | One function would do (P1), or the ask is feature-level (Spec Kit owns it) |
 | P3 debugging CoT | Any phase | Behavior diverges from intent and the cause is not obvious | The fix is already known - just state it |
-| P4 security audit | Phase 6 - Testing, or any pre-merge review | The increment touches authentication/authorization, input handling, secrets, payments, file or OS access, externally sourced data, or cryptography | None of those surfaces changed - record the skip in one line of the test evidence |
+| P4 security audit | Phase 6 - Testing, or any pre-merge review | The increment touches authentication/authorization, input handling, secrets, payments, file or OS access, externally sourced data, or cryptography, or a rule in the PRD's compliance section | None of those surfaces or rules changed - record the skip in one line of the test evidence |
 | P5 targeted refinement | Any phase | Iterating on output that mostly works | The foundation is wrong - regenerate from a better spec |
 | P6 observability baseline | Phase 7 - Deployment | First production deploy of a service, or a new deployable service | The baseline already exists - record the skip in one line, and add missing pieces via P5 |
 | P7 incident RCA | Phase 8 - Maintenance / operations | A production incident occurred - users or data were affected | The bug was caught before production - use P3 |
 | P8 guided external deep-research handoff | Phase 1 - Discovery | The idea's problem/market/prior-art isn't yet validated, or needs live-web/deep-research capability the agent lacks | The agent's own knowledge is sufficient, or the idea has no market/prior-art dimension |
 | P9 throwaway surface prototype | Phase 1 - Discovery (also Phase 3 design exploration; fast-track exploratory build, roadmap.md §4.3) | The outcome is a surface (page, report, view, CLI output shape) whose taste **or** information design must be resolved | The work is purely backend/architectural with no user-facing surface |
 | P10 external-dependency research spike | Phase 5 - Development | The task integrates an unfamiliar or complex external API/dependency | The dependency is already well-understood or thoroughly documented |
-| P11 spike card and trigger | Any phase, before a spike (P9, P10 or a tool trial) | Two or more options with no evidence, a tool or language never used, a build-versus-buy question, or a high cost of being wrong | The answer is known and the mistake is cheap to undo - build now |
+| P11 spike card and trigger | Any phase, before a spike (P9, P10 or a tool trial); Phase 3 Activity 3a | Two or more options with no evidence, a tool or language never used, a build-versus-buy question, a high cost of being wrong, or a project that calls an LLM and has not chosen its gateway and per-call record | The answer is known and the mistake is cheap to undo - build now |
 
-**P4 is the trigger with teeth.** The roadmap makes it a conditional Phase 6 activity ([roadmap.md](../strategy/roadmap.md), Phase 6): when the trigger fires, run the audit and open each confirmed finding - concrete exploit example required - as a `bug` Issue; when it does not, one skip line in the test evidence and move on. Rule of thumb: **if unsure whether the increment is security-relevant, it is.** Compliance-sensitive domains (personal data, financial records, regulated industries) should treat their domain rules as an additional item 12 on the P4 checklist rather than a separate pattern.
+**P4 is the trigger with teeth.** The roadmap makes it a conditional Phase 6 activity ([roadmap.md](../strategy/roadmap.md), Phase 6): when the trigger fires, run the audit and open each confirmed finding - concrete exploit example required - as a `bug` Issue; when it does not, one skip line in the test evidence and move on. Rule of thumb: **if unsure whether the increment is security-relevant, it is.** Compliance-sensitive domains (personal data, financial records, regulated industries) add their domain rules to the P4 audit as extra items, taken from the PRD's compliance section (roadmap Phase 1 Activity 10c), rather than as a separate pattern. An increment that touches one of those rules fires P4 even when none of the security surfaces changed, and a compliance finding cites the breached rule and its source instead of an exploit example.

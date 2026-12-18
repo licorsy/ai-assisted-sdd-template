@@ -3,7 +3,7 @@ title: "Operation Manual - Integrating Instructions Documents"
 doc_type: instruction
 description: "Operational guide for an AI-assisted software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.72"
+version: "3.73"
 created: 2024-07-04
 updated: 2026-12-18
 language: en
@@ -17,9 +17,9 @@ related: [orchestrator, roadmap, phase-reviewer, adversarial, doc-consistency, i
 
 Changelog of this document:
 
+- v3.73: Step 14 cites the order of the review gates on one pull request, which the roadmap's Phase 6 owns; Step 16a adds a third pattern, reviewers comment and one fixer applies (issue #129, prompt 050).
 - v3.72: Spec Kit pinned at v1.5.1 (verified 2026-12-18); `/speckit-plan` runs once per feature, in Phase 3, and again in Phase 4 only when the spec changed; `/speckit-checklist` is described as optional; Step 15 lists `check-phase-io.js` (issue #148, prompt 047).
 - v3.71: `/speckit-clarify` runs in Phase 3, before the first plan, as Spec Kit expects; Phase 4 re-runs it only for a new ambiguity (issue #109).
-- v3.70: throwaway spikes start from the spike card of P11 (`docs/manuals/prompt-engineering-guide.md`, issue #131).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -332,6 +332,8 @@ Layered validation model:
    Project-defined reviewers - any subagent a specific project adds beyond `adversarial-reviewer` and `orchestrator-reviewer` - follow this same discipline: an explicit trigger and a stated cadence, recorded where the project defines the reviewer, never "run it when it comes up."
 7. **Document-set consistency review** - not gated to a phase transition like layers 1-6 above; runs on demand, or once per cycle close (`docs/strategy/roadmap.md`, Phase 8 - Maintenance), not once per phase. Most phases touch only a narrow slice of the document set, and running a full-corpus pass every phase would be costly and largely redundant with what layer 3 already checks per phase. Run `agents/doc-consistency.md`; in Claude Code, this is the `doc-consistency-reviewer` subagent (`.claude/agents/doc-consistency-reviewer.md`). It searches directedly - cross-references, frontmatter `related:` fields - rather than reading every document in full, and reports only; it never applies fixes itself.
 
+When several review gates run on the same pull request, they follow the fixed order that `docs/strategy/roadmap.md`, Phase 6, owns; the order is not restated here.
+
 Rule of thumb: the harder a decision is to reverse, the more of these layers should run before moving on. A wording fix in a reference document only needs the self-check. A production deployment needs all seven; layer 7 runs on its own cycle-close cadence rather than at each transition.
 
 **Reading this model as a loop.** "Loop engineering" - a term for designing the system that runs an AI agent through a repeated cycle (act, verify, decide, repeat) rather than a manual prompt at each step (Gergely Orosz's newsletter, June 2026) - describes what the seven layers above already are, at a coarser grain: a business process of phases and release cycles, not a single coding task. This is a reformulation of the existing model, not a new rule. The mechanical gates plus `adversarial-reviewer` plus `orchestrator-reviewer` are the layered verifiers; "human approval required before every phase transition" (operating rule 7, `agents/orchestrator.md`) is the stop rule. A sharp illustration of loop engineering's "the human still owns the goal and the judgment": separating the *decision* to merge a pull request (stays with a human, always) from the *mechanical act* of merging (may be delegated to an agent, but only after explicit, PR-specific approval - a general "proceed" does not count) is exactly the shape operating rule 7 already takes here; a project generated from this template can record the same separation as its own ADR if it wants a dedicated decision record for it.
@@ -408,10 +410,11 @@ These are starting defaults, not hard rules. Re-evaluate them as model families 
 
 ### Step 16a - Delegation and parallel dispatch
 
-Two patterns cut cost and wall-clock time without weakening the gates:
+Three patterns cut cost and wall-clock time without weakening the gates:
 
 1. **Orchestrator/writer delegation.** The session's reasoning-tier model plans, decides, and reviews. Long-form drafting - documents, boilerplate code, repetitive transformations - may be delegated to a mid-tier subagent, whose output the reasoning-tier model reviews before it lands in the repository. Never delegate decisions, phase-gate judgments, or hard-to-reverse content. Be precise about why this works: the mid-tier model is *cheaper per output token*, not smarter; circulating cost/quality figures for this pattern are unverified marketing-shaped numbers - adopt the pattern, measure your own costs.
 2. **Parallel dispatch of independent tasks.** Tasks inside one phase may run as parallel subagents only when they share no files or state and have no ordering dependency between them - for example, Phase 1 research streams over different questions, or independent Phase 5 tasks touching disjoint modules. The orchestrating session consolidates the results before the phase gate. Phase gates themselves always run sequentially; parallelism never spans a gate (operating rule: one phase at a time).
+3. **Reviewers comment, one fixer applies.** When several reviewers run in parallel on the same change, each one only comments; a single fixer reads every comment and applies the changes in one pass. Reviewers that each push their own fix touch the same files and produce merge conflicts, which breaks the "no shared files" rule of pattern 2. Use it whenever two or more reviewers can comment on the same files. A reviewer running alone may apply its own findings only when its role allows edits; the template's reviewers are read-only.
 
 **Why small tasks, restated with a concrete mechanism.** A YouTube walkthrough of `mattpocock/skills` (triaged in prompt `085`, archived private-repo sequence, not a citable path in this repository) names a "smart zone" - roughly the first ~140k tokens of a context window, before attention degrades and output quality drops - as the reason to size a unit of work to fit inside one agent session. This reinforces, rather than replaces, the walking-skeleton rule already in place (`docs/strategy/roadmap.md`, Phase 4): a task sized to fit one context window is also a task small enough to review, roll back, and reason about cleanly.
 

@@ -3,7 +3,7 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform, or the non-software answer a discovery recommends, as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.49"
+version: "3.50"
 created: 2024-07-04
 updated: 2026-12-18
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
+- v3.50: Phase 1 Activity 10c, a conditional compliance check recorded in the PRD, with a not-applicable verdict that names its reopening condition, carried through Phases 2, 3, 6 and 7 (issue #64, prompt 048); Phase 5 Activity 3a checks that a suggested package exists before installing it, and Phase 6 Activity 5 runs the P4 checklist (issue #117, prompt 049); Phase 2 Activity 10 fills an AI does, human does, human decides table, and Phase 6 fixes the order of the review gates, security last (issue #129, prompt 050); Activity 10's ladder asks "AI or deterministic code?" on the B and C rungs, and Phase 3 Activity 3a chooses an LLM gateway and per-call observability through a spike card (issue #137, prompt 051).
 - v3.49: every phase Input names an artifact an earlier phase produces (two declared exceptions: the template's `infra-templates/` and the previous cycle's `retrospective.md`), checked by `.github/scripts/check-phase-io.js`; same-level duplications removed (Phase 4 Activities 5-7, Phase 5 Activity 5 and Done, Phase 7 changelog, Phase 8 Done, per-phase sign-offs); Phase 6 Activity 4 is increment-level; Phase 7 separates one-time setup from per-release steps; sections 3, 4.3, 5 and 10 corrected, sections 8, 9 and 11 point to their owners; Phase 8 owns the follow-up of verdicts D, E and F (Activity 6a); the approval of an exit is one record, section 7 item 7; `/speckit-checklist` decided (issue #148, prompt 047).
 - v3.48: a project level and a feature level in one table; Phase 3 separates what runs once per project from what runs per feature, adds the human review of `spec.md` before the plan (11b) and an optional `/speckit-checklist` (12a); Phase 2 breaks scope into epics or features; Phase 4 re-runs `/speckit-plan` only when the spec changed; Phase 1 orders the value proposition and the verdict before the detailed requirements; Phase 8 says a new cycle re-enters Phase 3 at Activity 11 (issue #148, prompt 047).
-- v3.47: `/speckit-clarify` moves to Phase 3, before the first `/speckit-plan`, as Spec Kit expects (its command template says the clarification is completed before the plan); Phase 4 re-runs it only for a new ambiguity (issue #109).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -256,11 +256,13 @@ The activities are listed in the order they run. The numbers are stable referenc
 
 9\. Research market and competitors. If the problem/market/prior-art isn't yet validated, or needs deeper research capability than the agent itself has, use the guided external deep-research handoff pattern (P8, `docs/manuals/prompt-engineering-guide.md`, Section 12).
 
-10\. Compare existing solutions and identify gaps, then close with an explicit verdict - one of A to F below - before Phase 1 can end, surfaced via the human-interaction protocol (`docs/manuals/operation-manual.md`, Step 18): "A) Adopt an existing product/service as-is - recommended when gaps are minor or non-differentiating" / "B) Adopt an existing product plus a thin custom integration - recommended when one gap is real but small" / "C) Build custom software - recommended when gaps are substantial or the product itself is the differentiator" / "D) Change process, roles, training or incentives, and build nothing - recommended when the evidence points to routine, ownership or skills rather than a missing tool" / "E) Deliver a lightweight artifact only (a report, a piece of research, a static dashboard, a landing page) - recommended when the need is to know or to show, not to operate" / "F) Do nothing - recommended when the cost of acting exceeds the expected gain." Treat the six options as an **intervention ladder**: screen the non-software options (F, D, E) and adoption as-is (A) early, during Activities 2 to 4, comparing total cost, adoption effort and reversibility rather than assuming a fixed order among them, and escalate to B or C only when the simpler rungs fail to address the bottleneck the evidence shows. If building software is the engagement's explicit premise, record that in one line. Each verdict states the expected gain, the cost to build and run it, and the adoption effort (who has to change their routine). A project whose verdict is D, E or F closes after Phase 1 without Phases 2 to 7, and the closure is recorded in `build-vs-buy.md` and `docs/status.md`. F closes with the decision and its reasoning. D closes once the recommendation report carries an actionable handoff: the owner, the change, its duration and the check of success. E closes after the artifact is delivered and the human has verified it (a secret scan and a reproducibility check when code or data are involved). The follow-up after a client is served belongs to Phase 8 (Activity 6a). This is a human decision, not one the orchestrator makes unilaterally; record the comparison in `market.md` (or, for a non-commercial product, the PRD's alternatives section) and the verdict plus one-line reasoning in `build-vs-buy.md`.
+10\. Compare existing solutions and identify gaps, then close with an explicit verdict - one of A to F below - before Phase 1 can end, surfaced via the human-interaction protocol (`docs/manuals/operation-manual.md`, Step 18): "A) Adopt an existing product/service as-is - recommended when gaps are minor or non-differentiating" / "B) Adopt an existing product plus a thin custom integration - recommended when one gap is real but small" / "C) Build custom software - recommended when gaps are substantial or the product itself is the differentiator" / "D) Change process, roles, training or incentives, and build nothing - recommended when the evidence points to routine, ownership or skills rather than a missing tool" / "E) Deliver a lightweight artifact only (a report, a piece of research, a static dashboard, a landing page) - recommended when the need is to know or to show, not to operate" / "F) Do nothing - recommended when the cost of acting exceeds the expected gain." Treat the six options as an **intervention ladder**: screen the non-software options (F, D, E) and adoption as-is (A) early, during Activities 2 to 4, comparing total cost, adoption effort and reversibility rather than assuming a fixed order among them, and escalate to B or C only when the simpler rungs fail to address the bottleneck the evidence shows. If building software is the engagement's explicit premise, record that in one line. On the B and C rungs, ask the same question one level down for each part that would call an LLM: AI or deterministic code? An LLM fits where the input is free text or ambiguous; numbers and business rules stay in code (`docs/references/data-and-ml-track.md`, section 6), and the answer becomes the "AI or deterministic code?" section of that component's ADR (Phase 3). Each verdict states the expected gain, the cost to build and run it, and the adoption effort (who has to change their routine). A project whose verdict is D, E or F closes after Phase 1 without Phases 2 to 7, and the closure is recorded in `build-vs-buy.md` and `docs/status.md`. F closes with the decision and its reasoning. D closes once the recommendation report carries an actionable handoff: the owner, the change, its duration and the check of success. E closes after the artifact is delivered and the human has verified it (a secret scan and a reproducibility check when code or data are involved). The follow-up after a client is served belongs to Phase 8 (Activity 6a). This is a human decision, not one the orchestrator makes unilaterally; record the comparison in `market.md` (or, for a non-commercial product, the PRD's alternatives section) and the verdict plus one-line reasoning in `build-vs-buy.md`.
 
 10a\. Conditional: if any candidate scope depends on a data source, verify the source before the scope is committed to, not after. Confirm that it (a) exists, (b) holds real data rather than fixtures or seed rows, and (c) will still hold real data by the time the feature ships. A feature scoped against a source that turns out to be empty or fabricated renders either blank or invented, and the cost of finding that out in Phase 5 is a rebuild. State the verification and its result in `market.md` or `build-vs-buy.md` alongside the verdict above; if no candidate scope is data-dependent, record the skip in one line. This is a scoping check about *inputs*, and is not the same discipline as this repository's existing rules against fabricated claims, dates, and citations - those govern what a document asserts.
 
 10b\. Conditional, with 10a: when a candidate scope depends on a data source, record its inventory, coverage, granularity, quality and personal data next to the 10a result (`docs/references/data-and-ml-track.md`, section 1); with no data dependency, record the skip in one line.
+
+10c\. Conditional compliance check, for every verdict except F: it fires when the outcome collects or processes personal data (forms, cookies, analytics, trackers, logs), works in a regulated domain (health, finance, advertising by regulated professions and similar), has minors as users, or transfers data across borders. When it fires, list the applicable rules as constraints in the PRD's compliance section, each with its source; when 10b ran, its record is the data inventory; otherwise the compliance section lists the personal data the outcome collects. Personal data that reaches a model goes through the privacy step of `docs/references/data-and-ml-track.md`, section 4. When it does not fire, the same section records "not applicable", the reason and the reopening condition (for example, "reopen if analytics or any form is added"), so the verdict can be audited instead of forgotten. With verdict B or C, Phases 2, 3, 6 and 7 carry what this activity found. With verdict D or E, which close after Phase 1, the closure record says how what is delivered meets each applicable rule; with verdict A, the verdict line in `build-vs-buy.md` says how the adopted product meets them.
 
 Activities 9, 10 and 12 are **product discovery, not commerce, and belong to this roadmap.** Knowing what you are competing against, whether to build or adopt, and what value the thing delivers is work required to build the product at all — independent of whether anyone ever sells it. A commercial-lifecycle roadmap (positioning, pricing, launch, marketing, sales, retention) is a separate concern with different actors and a different cadence; it *builds on* this phase's output and does not re-derive it, and `market.md` plus `build-vs-buy.md` remain owned here. Stated at this altitude on purpose: the boundary has to hold whether or not any particular commercial-roadmap document exists alongside it.
 
@@ -299,7 +301,7 @@ d. Record the tooling decision as an ADR only for a deviation from the template'
 
 #### Phase 1 - Artifacts instructions
 
-- `prd.md` is what and why, in one place. Its sections follow the order of the activities: engagement frame (Activity 1a, client engagements only), problem statement, alternatives considered (Activities 2-4: the options and why one won), value proposition (Activity 12), the verdict (Activity 10), then functional and non-functional requirements, MVP versus future scope and the feature list, and open questions (requirements, MVP scope and the feature list are omitted with a one-line note when Phase 1 closes on verdict A, D, E or F). A fact obtained from a person enters the PRD with its source and date. These were separate documents that "fed the PRD", which meant copying their content into it; now they are its sections.
+- `prd.md` is what and why, in one place. Its sections follow the order of the activities: engagement frame (Activity 1a, client engagements only), problem statement, alternatives considered (Activities 2-4: the options and why one won), value proposition (Activity 12), the verdict (Activity 10), compliance (Activity 10c), then functional and non-functional requirements, MVP versus future scope and the feature list, and open questions (requirements, MVP scope and the feature list are omitted with a one-line note when Phase 1 closes on verdict A, D, E or F). A fact obtained from a person enters the PRD with its source and date. These were separate documents that "fed the PRD", which meant copying their content into it; now they are its sections.
 - The brainstorm and the Tree of Thought are process, not artifacts. Their durable part, the alternatives and why one won, goes in the PRD's alternatives section or in the ADR of that decision.
 - The PRD lists features only. User stories, with priority and Given/When/Then acceptance scenarios, live once, in Spec Kit's `specs/[NNN-feature-name]/spec.md` (Phase 3; see the table of two levels in section 6).
 - `market.md` supports business justification and differentiation. When the product is not commercial (an internal tool, research), skip it and say so in one line of the PRD; Activity 10's comparison then goes in the PRD's alternatives section.
@@ -319,6 +321,7 @@ d. Record the tooling decision as an ADR only for a deviation from the template'
 - Verdict (A to F) recorded in `/docs/references/build-vs-buy.md` (Activity 10).
 - Every U that the PRD's value-proposition section claims cites evidence (an interview, a measurement or a dated source), not opinion; a U without evidence is marked open (Activity 12).
 - When 10b applies: each data source has its five-point record (`docs/references/data-and-ml-track.md`).
+- Unless the verdict is F, the PRD's compliance section lists the applicable rules with their sources, or records "not applicable" with the reason and the reopening condition (Activity 10c).
 - When the verdict is B or C: Spec Kit confirmed in one line of `build-vs-buy.md`, or the deviation recorded as an ADR. With D, E or F, the closure is recorded instead (Activity 10).
 - The human approved the PRD, and the approval record of section 7 (item 7) names its version.
 
@@ -350,14 +353,14 @@ Transform the PRD into an executable plan with risks, dependencies, milestones, 
 
 1. Analyze technical and operational feasibility.
 2. Update the risk register.
-3. Break scope into epics or features, each one a future `specs/[NNN-feature-name]/` directory.
+3. Break scope into epics or features, each one a future `specs/[NNN-feature-name]/` directory. When the compliance check of Phase 1 (Activity 10c) found applicable rules, each epic or feature they touch names them in its backlog Issue, so its `spec.md` turns them into acceptance scenarios (Phase 3, Activity 11).
 4. Estimate effort.
 5. Map dependencies.
 6. Define delivery sequence.
 7. Define milestones.
 8. Define work cadence, such as Kanban or sprints (see `docs/manuals/role-operating-guide.md`).
 9. Update project status.
-10. Confirm who approves what and when.
+10. Confirm who approves what and when, in a table of `/docs/governance.md`: for each outcome (an activity's artifact, a merge, a release), what the agent does, what the human does (context, judgment), what the human decides (approve, reject, escalate), and the person who decides it. Keeping "does" apart from "decides" keeps the accountability with a person.
 
 #### Phase 2 - Generated artifacts
 
@@ -373,7 +376,7 @@ Transform the PRD into an executable plan with risks, dependencies, milestones, 
 - `delivery-plan.md` is when and in what order the product ships: milestones, sequence, dependencies and cadence, project-wide. `specs/[NNN-feature-name]/plan.md` is how one feature is built: stack, structure and Constitution Check, technical and per feature. The two never restate each other. The delivery plan becomes the basis for architecture.
 - The backlog is GitHub Issues grouped by Milestone, one Issue per epic or feature; it holds no stories, which are born in `spec.md` (section 6, two levels), and it guides future task decomposition. `/docs/status.md` keeps a small release-cycle index - release cycle | status (`candidate / decided / in-progress / delivered`) | link to the retrospective entry that recorded the decision - so next-cycle decisions stay scannable instead of existing only in retrospective prose. An index, not a duplicate: update it when a decision happens (Phase 8, activity 6), not a new table per release cycle.
 - `/docs/risks.md` influences architectural decisions.
-- `/docs/governance.md` defines decision rights and review checkpoints.
+- `/docs/governance.md` defines decision rights and review checkpoints; its "does / decides" table (Activity 10) is where an agent's limits are read.
 
 #### Phase 2 - Acceptance criteria / Done
 
@@ -381,6 +384,7 @@ Transform the PRD into an executable plan with risks, dependencies, milestones, 
 - Every risk rated high in likelihood or impact in `risks.md` has a mitigation and an owner.
 - `delivery-plan.md` lists each critical dependency with what it blocks.
 - The initial backlog exists as GitHub Issues, with the first milestone's Issues assigned to it.
+- `governance.md` has the "does / decides" table, with a person named for every decision (Activity 10).
 - The human approved the first milestone, and the approval record of section 7 (item 7) names the `delivery-plan.md` version.
 
 #### Phase 2 - Expected result
@@ -403,7 +407,7 @@ Define how the system will be built before implementation starts.
 
 - `/docs/delivery-plan.md` (Phase 2), and the backlog Issue for the next feature of the current milestone
 - Prioritized risks in `/docs/risks.md`
-- The functional and non-functional requirements of `/docs/prd.md`
+- The functional and non-functional requirements of `/docs/prd.md`, and its compliance section (Phase 1, Activity 10c)
 - `/docs/references/build-vs-buy.md`: the components to reuse (Phase 1)
 - `/docs/governance.md`: decision rights and the Definition of Done (Phases 0 and 2)
 - Technological and operational constraints
@@ -416,15 +420,16 @@ Activities 1 to 10 run once per project and are revisited by ADR when a decision
 1. Choose the stack.
 2. Define the architectural pattern, and map the design patterns and module boundaries the implementation should follow.
 3. Design main components and data flow.
+3a. Conditional: if the project calls an LLM, choose the single place that calls LLMs (a gateway: a library, a hosted gateway or a thin in-house wrapper) and what each call records, through a spike card (P11, `docs/manuals/prompt-engineering-guide.md`, Section 12). The gateway covers timeout, retry, fallback model, a daily cost ceiling, a call log, and the removal of personal data before the request leaves (`docs/references/data-and-ml-track.md`, section 4); each call records model, tokens, cost, latency, prompt version and evaluation result, on top of the P6 baseline. The conclusion is an ADR. Otherwise record the skip in one line.
 4. Define the context and memory strategy, recorded in the `Project memory` section of `AGENTS.md`: which kind of fact lives where, and who curates it.
 5. Define the living documentation strategy, recorded in `/docs/governance.md` (ownership and update conventions); no separate document.
 6. Define human-in-the-loop rules, recorded in `/docs/governance.md` (decision rights and review checkpoints).
 7. Define code, test, and review conventions.
-7a. Conditional: if the design is security-relevant - it touches authentication/authorization, input handling, secrets, payments, file or OS access, externally sourced data, or cryptography (same runtime trigger as P4, `docs/manuals/prompt-engineering-guide.md` Section 12) - write the threat model as a `## Threat model` section of the feature's `specs/[NNN-feature-name]/plan.md` (once Activity 12 has produced it), by STRIDE category (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege) for each of those surfaces, with the mitigation each design decision provides, so the adversarial merit review can attack it. Otherwise record the skip in one line.
-8. Record decisions in ADRs.
+7a. Conditional: if the design is security-relevant - it touches authentication/authorization, input handling, secrets, payments, file or OS access, externally sourced data, or cryptography (the security surfaces of P4's trigger, `docs/manuals/prompt-engineering-guide.md` Section 12) - write the threat model as a `## Threat model` section of the feature's `specs/[NNN-feature-name]/plan.md` (once Activity 12 has produced it), by STRIDE category (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege) for each of those surfaces, with the mitigation each design decision provides, so the adversarial merit review can attack it. Otherwise record the skip in one line.
+8. Record decisions in ADRs. When the compliance check of Phase 1 (Activity 10c) fired, one ADR records how the design meets the applicable rules and, when personal data is involved, the privacy-by-design choices: what is collected and why, minimization, retention, and the privacy step applied.
 9. Verify Spec Kit was already initialized during bootstrap (`docs/manuals/operation-manual.md` Steps 1-2). If it was skipped, or this is a brownfield adoption where it never ran, install the Specify CLI pinned to a release tag and run `specify init --here --integration <agent> --script sh` here as a recovery step (Steps 1-2 hold the pinned command) — this is not the primary/expected first appearance of that command.
 10. Run `/speckit-constitution` to generate `.specify/memory/constitution.md`.
-11. Per feature: run `/speckit-specify` to generate `specs/[NNN-feature-name]/spec.md` (Spec Kit numbers each feature directory, e.g. `specs/001-checkout/`).
+11. Per feature: run `/speckit-specify` to generate `specs/[NNN-feature-name]/spec.md` (Spec Kit numbers each feature directory, e.g. `specs/001-checkout/`). When the feature's backlog Issue names compliance rules (Phase 2, Activity 3), the spec has an acceptance scenario for each.
 11a. Run `/speckit-clarify` on the spec, before any plan: it scans for ambiguity and asks the human at most five questions, writing the answers into the spec's `## Clarifications` section (Spec Kit expects this to be completed before `/speckit-plan`). `/speckit-specify` has already resolved its own `[NEEDS CLARIFICATION]` markers with the human, at most three; the clarify scan is a separate, wider pass. When the scan has nothing to ask, record that in one line.
 11b. Human review of `spec.md`, with its clarifications, before any plan (`docs/manuals/operation-manual.md`, Step 5a rule 1): the human approves it or sends it back. `/speckit-plan` does not run before the approval; the approval is recorded as section 7, item 7 says (who, date, `spec.md` version), outside the `## Gate log` lines.
 12. Run `/speckit-plan` to generate the feature's technical plan (`specs/[NNN-feature-name]/plan.md`), without breaking it into tasks yet.
@@ -464,6 +469,7 @@ Activities 1 to 10 run once per project and are revisited by ADR when a decision
 - Phase 3 does not generate the tasks: `/speckit-tasks` runs in Phase 4.
 - The Constitution Check in `plan.md` passes, and any violation is justified in its Complexity Tracking table.
 - If Activity 7a's trigger fired: `plan.md` has its `## Threat model` section.
+- If Activity 3a's trigger fired: an ADR records the LLM gateway and the per-call fields. If Phase 1 Activity 10c fired: an ADR records how the design meets the applicable rules (Activity 8).
 
 #### Phase 3 - Expected result
 
@@ -556,6 +562,7 @@ During sprint execution, actual system assets are generated.
 1. Select one task at a time.
 2. Prepare context.
 3. Run `/speckit-implement` to generate source code and tests step by step. For a task that produces executable code, the default is a test-first cycle within this step: write a failing test, confirm it fails for the expected reason, then implement until it passes (red-green-refactor). This default does not apply verbatim to a task whose output is not executable code (documentation, configuration-only, research spikes) — those still need meaningful validation, just not a literal failing-test-first step. When the task integrates an unfamiliar or complex external API/dependency, use the external-dependency research-spike pattern (P10, `docs/manuals/prompt-engineering-guide.md`, Section 12) to cache exploration findings in a short-lived scratch doc, after filling the spike card (P11).
+3a. Before installing a dependency an agent suggested, confirm that the package exists in the ecosystem's official registry under that exact name, and check its provenance: publisher, age, download count and source repository. An LLM can invent a package name that an attacker later registers (slopsquatting, item 8 of the P4 checklist, `docs/manuals/prompt-engineering-guide.md`). A name that fails the check is not installed.
 4. Validate against `spec.md`.
 5. Check that every acceptance scenario of the task's story has a test, written in step 3 by `/speckit-implement`; add one by hand only for a gap.
 6. Run local validations.
@@ -611,15 +618,17 @@ Ensure the increment behaves as expected before moving on.
 
 - Implemented code (`src/`, Phase 5) and its tests
 - The acceptance scenarios of `specs/[NNN-feature-name]/spec.md`
-- The non-functional targets of `/docs/prd.md`
+- The non-functional targets of `/docs/prd.md`, and its compliance section (Phase 1, Activity 10c)
 
 #### Phase 6 - Activities
+
+When several review gates run on one pull request, they run in this order: tests, accessibility (when the project checks it), performance (when it has targets), code review, then security last, so the security pass sees every change the other gates caused. A fix made after the security pass sends the pull request back to it. `docs/manuals/operation-manual.md` Step 14 cites this order; it is not restated elsewhere.
 
 1. Validate the happy path.
 2. Validate main edge cases.
 3. Review errors and logs.
 4. Confirm the integrated features together meet the PRD's non-functional targets and the increment's intent. Per-feature adherence to `spec.md` is Phase 5 (step 4 and `/speckit-converge`).
-5. Conditional: if the increment is security-relevant - it touches authentication/authorization, input handling, secrets, payments, file or OS access, externally sourced data, or cryptography (runtime trigger defined in `docs/manuals/prompt-engineering-guide.md`, Section 12) - run the P4 security-audit pattern and open each confirmed finding (concrete exploit example required) as a GitHub Issue with the `bug` label. Otherwise record the skip in one line of the test evidence. If unsure whether it is security-relevant, it is.
+5. Conditional: if the increment is security-relevant - it touches authentication/authorization, input handling, secrets, payments, file or OS access, externally sourced data, or cryptography (runtime trigger defined in `docs/manuals/prompt-engineering-guide.md`, Section 12) - run the P4 security-audit pattern, with its checklist for AI-generated code, and open each confirmed finding (concrete exploit example required) as a GitHub Issue with the `bug` label. Otherwise record the skip in one line of the test evidence. If unsure whether it is security-relevant, it is. When the increment touches a rule from Phase 1 Activity 10c, P4 runs even if no security surface changed: each acceptance scenario tied to the rule has a test, the rule is an extra item of the audit, and a finding cites the breached rule and its source instead of an exploit example.
 6. Fix defects.
 7. Revalidate.
 8. Record results.
@@ -665,6 +674,7 @@ Integrate the increment into the main project flow safely.
 - `/docs/references/test-report.md` (Phases 5 and 6)
 - `specs/[NNN-feature-name]/tasks.md`, to reconcile (Phase 4)
 - `/docs/references/infra-templates/`, the template's deploy and release templates (not produced by a phase)
+- The compliance section of `/docs/prd.md` (Phase 1, Activity 10c)
 - Human approval
 
 #### Phase 7 - Activities
@@ -692,6 +702,8 @@ The numbers are stable references, so the activities are listed in the order the
 5\. Perform post-integration verification.
 
 10\. Exercise the rollback path - restoring the previously deployed version must be tested, not assumed.
+
+10a\. Pre-launch compliance check, before production: re-read the PRD's compliance section. When rules apply, confirm what each one asks of the release (for example a privacy notice, and a consent banner when trackers exist). When it says "not applicable", check its reopening condition against this release; if the condition now holds (a form, analytics or trackers were added), reopen Phase 1 Activity 10c before promoting.
 
 9a\. Production promotion requires explicit human approval (for example a GitHub Environment with required reviewers).
 
@@ -721,6 +733,7 @@ The numbers are stable references, so the activities are listed in the order the
 - `status.md` lists the next steps, and every unchecked task in `tasks.md` is disclosed there with its reason (Activity 6).
 - The deploy ran from the pipeline, not by hand; environment definitions live as versioned IaC (tool recorded in an ADR).
 - Production promotion was human-approved; a tested rollback path to the previous version exists.
+- The pre-launch compliance check ran (Activity 10a): each applicable rule is met in the release, or the "not applicable" record still holds against its reopening condition.
 - If the P6 observability trigger fired, the deployed service exposes the health endpoint its pipeline smoke test checks; if it did not, the skip is recorded in one line.
 
 #### Phase 7 - Expected result
