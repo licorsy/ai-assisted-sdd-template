@@ -3,7 +3,7 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.59"
+version: "1.60"
 created: 2026-07-31
 updated: 2026-12-18
 language: en
@@ -72,6 +72,7 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `050-agent-card-and-review-order` | active | Part of issue #129: the agent card and the subagent, skill or plugin choice; the "does / decides" table in Phase 2 Activity 10; the order of the review gates in Phase 6; one fixer for parallel reviewers. |
 | `051-ai-or-deterministic` | active | Part of issue #137: the "AI or deterministic code?" ADR section and ladder question, and a spike card (P11) for the LLM gateway and per-call observability. |
 | `052-memory-map` | active | The map of project memory: `docs/references/memory-map.md` gives each kind and horizon its file, curator and harness group, and `AGENTS.md` and `CLAUDE.md` link to it. |
+| `053-template-sync-gaps` | active | Part of issue #139: a project is told when its template is behind (orchestrator and `/template-init`), a check that the README boundary and `.template-ownership.json` agree, the sync in the operation manual, and a harvest gate that works. |
 
 Two prompts share the number `034` (`034-fix-doc-drift-after-1-5` and `034-context-budget`): both shipped together in 1.7.0 and released history cites them, so neither is renumbered. Cite them by the full slug, never by `034` alone. A number is never reused.
 
