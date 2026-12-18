@@ -262,7 +262,7 @@ The activities are listed in the order they run. The numbers are stable referenc
 
 10b\. Conditional, with 10a: when a candidate scope depends on a data source, record its inventory, coverage, granularity, quality and personal data next to the 10a result (`docs/references/data-and-ml-track.md`, section 1); with no data dependency, record the skip in one line.
 
-10c\. Conditional compliance check, for every verdict except F: it fires when the outcome collects or processes personal data (forms, cookies, analytics, trackers, logs), works in a regulated domain (health, finance, advertising by regulated professions and similar), has minors as users, or transfers data across borders. When it fires, list the applicable rules as constraints in the PRD's compliance section, each with its source; when 10b ran, its record is the data inventory; otherwise the compliance section lists the personal data the outcome collects. Personal data that reaches a model goes through the privacy step of `docs/references/data-and-ml-track.md`, section 4. When it does not fire, the same section records "not applicable", the reason and the reopening condition (for example, "reopen if analytics or any form is added"), so the verdict can be audited instead of forgotten. With verdict B or C, Phases 2, 3, 6 and 7 carry what this activity found. With verdict A, D or E, which close after Phase 1, the closure record says how what is adopted or delivered meets each applicable rule.
+10c\. Conditional compliance check, for every verdict except F: it fires when the outcome collects or processes personal data (forms, cookies, analytics, trackers, logs), works in a regulated domain (health, finance, advertising by regulated professions and similar), has minors as users, or transfers data across borders. When it fires, list the applicable rules as constraints in the PRD's compliance section, each with its source; when 10b ran, its record is the data inventory; otherwise the compliance section lists the personal data the outcome collects. Personal data that reaches a model goes through the privacy step of `docs/references/data-and-ml-track.md`, section 4. When it does not fire, the same section records "not applicable", the reason and the reopening condition (for example, "reopen if analytics or any form is added"), so the verdict can be audited instead of forgotten. With verdict B or C, Phases 2, 3, 6 and 7 carry what this activity found. With verdict D or E, which close after Phase 1, the closure record says how what is delivered meets each applicable rule; with verdict A, the verdict line in `build-vs-buy.md` says how the adopted product meets them.
 
 Activities 9, 10 and 12 are **product discovery, not commerce, and belong to this roadmap.** Knowing what you are competing against, whether to build or adopt, and what value the thing delivers is work required to build the product at all — independent of whether anyone ever sells it. A commercial-lifecycle roadmap (positioning, pricing, launch, marketing, sales, retention) is a separate concern with different actors and a different cadence; it *builds on* this phase's output and does not re-derive it, and `market.md` plus `build-vs-buy.md` remain owned here. Stated at this altitude on purpose: the boundary has to hold whether or not any particular commercial-roadmap document exists alongside it.
 
@@ -407,7 +407,7 @@ Define how the system will be built before implementation starts.
 
 - `/docs/delivery-plan.md` (Phase 2), and the backlog Issue for the next feature of the current milestone
 - Prioritized risks in `/docs/risks.md`
-- The functional and non-functional requirements of `/docs/prd.md`
+- The functional and non-functional requirements of `/docs/prd.md`, and its compliance section (Phase 1, Activity 10c)
 - `/docs/references/build-vs-buy.md`: the components to reuse (Phase 1)
 - `/docs/governance.md`: decision rights and the Definition of Done (Phases 0 and 2)
 - Technological and operational constraints
@@ -425,7 +425,7 @@ Activities 1 to 10 run once per project and are revisited by ADR when a decision
 5. Define the living documentation strategy, recorded in `/docs/governance.md` (ownership and update conventions); no separate document.
 6. Define human-in-the-loop rules, recorded in `/docs/governance.md` (decision rights and review checkpoints).
 7. Define code, test, and review conventions.
-7a. Conditional: if the design is security-relevant - it touches authentication/authorization, input handling, secrets, payments, file or OS access, externally sourced data, or cryptography (same runtime trigger as P4, `docs/manuals/prompt-engineering-guide.md` Section 12) - write the threat model as a `## Threat model` section of the feature's `specs/[NNN-feature-name]/plan.md` (once Activity 12 has produced it), by STRIDE category (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege) for each of those surfaces, with the mitigation each design decision provides, so the adversarial merit review can attack it. Otherwise record the skip in one line.
+7a. Conditional: if the design is security-relevant - it touches authentication/authorization, input handling, secrets, payments, file or OS access, externally sourced data, or cryptography (the security surfaces of P4's trigger, `docs/manuals/prompt-engineering-guide.md` Section 12) - write the threat model as a `## Threat model` section of the feature's `specs/[NNN-feature-name]/plan.md` (once Activity 12 has produced it), by STRIDE category (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege) for each of those surfaces, with the mitigation each design decision provides, so the adversarial merit review can attack it. Otherwise record the skip in one line.
 8. Record decisions in ADRs. When the compliance check of Phase 1 (Activity 10c) fired, one ADR records how the design meets the applicable rules and, when personal data is involved, the privacy-by-design choices: what is collected and why, minimization, retention, and the privacy step applied.
 9. Verify Spec Kit was already initialized during bootstrap (`docs/manuals/operation-manual.md` Steps 1-2). If it was skipped, or this is a brownfield adoption where it never ran, install the Specify CLI pinned to a release tag and run `specify init --here --integration <agent> --script sh` here as a recovery step (Steps 1-2 hold the pinned command) — this is not the primary/expected first appearance of that command.
 10. Run `/speckit-constitution` to generate `.specify/memory/constitution.md`.
@@ -618,7 +618,7 @@ Ensure the increment behaves as expected before moving on.
 
 - Implemented code (`src/`, Phase 5) and its tests
 - The acceptance scenarios of `specs/[NNN-feature-name]/spec.md`
-- The non-functional targets of `/docs/prd.md`
+- The non-functional targets of `/docs/prd.md`, and its compliance section (Phase 1, Activity 10c)
 
 #### Phase 6 - Activities
 
