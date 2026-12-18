@@ -17,7 +17,7 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
-- v3.49: every phase Input names an artifact an earlier phase produces, checked by `.github/scripts/check-phase-io.js`; same-level duplications removed (Phase 4 Activities 5-7, Phase 5 Activity 5 and Done, Phase 7 changelog, Phase 8 Done, per-phase sign-offs); Phase 6 Activity 4 is increment-level; Phase 7 separates one-time setup from per-release steps; sections 3, 4.3, 5 and 10 corrected, sections 8, 9 and 11 point to their owners; Phase 8 owns the follow-up of verdicts D, E and F (Activity 6a); the approval of an exit is one record, section 7 item 7; `/speckit-checklist` decided (issue #148, prompt 047).
+- v3.49: every phase Input names an artifact an earlier phase produces (two declared exceptions: the template's `infra-templates/` and the previous cycle's `retrospective.md`), checked by `.github/scripts/check-phase-io.js`; same-level duplications removed (Phase 4 Activities 5-7, Phase 5 Activity 5 and Done, Phase 7 changelog, Phase 8 Done, per-phase sign-offs); Phase 6 Activity 4 is increment-level; Phase 7 separates one-time setup from per-release steps; sections 3, 4.3, 5 and 10 corrected, sections 8, 9 and 11 point to their owners; Phase 8 owns the follow-up of verdicts D, E and F (Activity 6a); the approval of an exit is one record, section 7 item 7; `/speckit-checklist` decided (issue #148, prompt 047).
 - v3.48: a project level and a feature level in one table; Phase 3 separates what runs once per project from what runs per feature, adds the human review of `spec.md` before the plan (11b) and an optional `/speckit-checklist` (12a); Phase 2 breaks scope into epics or features; Phase 4 re-runs `/speckit-plan` only when the spec changed; Phase 1 orders the value proposition and the verdict before the detailed requirements; Phase 8 says a new cycle re-enters Phase 3 at Activity 11 (issue #148, prompt 047).
 - v3.47: `/speckit-clarify` moves to Phase 3, before the first `/speckit-plan`, as Spec Kit expects (its command template says the clarification is completed before the plan); Phase 4 re-runs it only for a new ambiguity (issue #109).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
@@ -109,7 +109,7 @@ Sequence:
 2. Run a lightweight version of Phase 3 (Designing) and Phase 5 (Development) to produce a working prototype, using the constitution's minimum guardrails only.
 3. Once the prototype demonstrates the idea, pause and run Phase 1 (Discovery) and Phase 2 (Planning) retroactively, validating or correcting the assumptions the prototype was built on.
 4. Reconcile the prototype's architecture against the now-validated requirements; expect and budget for rework.
-5. Re-run Phase 3 Activities 11 to 12a on the real feature now that Phases 1 and 2 are back-filled, so its `spec.md` and `plan.md` rest on validated requirements and not on the prototype; then continue with Phase 4 onward as normal.
+5. Re-run Phase 3 Activities 11 to 12a (and 7a, when its security trigger fires) on the real feature now that Phases 1 and 2 are back-filled, so its `spec.md` and `plan.md` rest on validated requirements and not on the prototype; then continue with Phase 4 onward as normal.
 
 Use the fast-track path only for exploration, spikes, or when the cost of being wrong is low and reversible. Do not use it for the first production-bound implementation of a system with real users, real data, or compliance exposure; use the full roadmap or, at minimum, the short path for those.
 
@@ -149,7 +149,7 @@ Spec Kit creates a constitution once per project and repeats the remaining steps
 - A finding is a duplication only when the same information sits twice at the same level. A counterpart on the other level stays.
 - The names stay apart: `delivery-plan.md` is the project's plan, `plan.md` is Spec Kit's per-feature technical plan, and "plan" alone is never used for either. The feature's specification is always `spec.md`.
 - Stories are born in `spec.md`. The PRD and the backlog hold features and epics, one `specs/[NNN-feature-name]/` directory each.
-- Once per project: Phase 3 Activities 1-10 (stack, architecture, ADRs, Spec Kit setup, constitution), revisited by ADR when a decision changes. Per feature: Phase 3 Activities 11 to 12a, then Phases 4 and 5, starting from the next feature of the current milestone. Per increment or release: Phases 6 and 7, which test and deploy the features of the round together.
+- Once per project: Phase 3 Activities 1-10 (stack, architecture, ADRs, Spec Kit setup, constitution), revisited by ADR when a decision changes. Per feature: Phase 3 Activities 11 to 12a and 7a (the threat model of that feature's `plan.md`), then Phases 4 and 5, starting from the next feature of the current milestone. Per increment or release: Phases 6 and 7, which test and deploy the features of the round together.
 
 ### Phase 0 - Foundation
 
@@ -293,7 +293,7 @@ d. Record the tooling decision as an ADR only for a deviation from the template'
 - `/docs/prd.md` - required (the single product document, sections listed below)
 - `/docs/references/build-vs-buy.md` - required
 - `/docs/business/market.md` - conditional (a commercial product)
-- ADRs for structural and tooling decisions - required when software is built (Activity 11d: a deviation from Spec Kit, if there is one)
+- ADRs for structural and tooling decisions - conditional (software is built and there is a structural decision, an added tool or a deviation from Spec Kit; Activity 11d)
 - `CHANGELOG.md` updated - required
 - `/docs/status.md` updated - required
 
@@ -401,7 +401,7 @@ Define how the system will be built before implementation starts.
 
 #### Phase 3 - Inputs
 
-- `/docs/delivery-plan.md` (Phase 2), and the backlog's Issues for the next feature of the current milestone
+- `/docs/delivery-plan.md` (Phase 2), and the backlog Issue for the next feature of the current milestone
 - Prioritized risks in `/docs/risks.md`
 - The functional and non-functional requirements of `/docs/prd.md`
 - `/docs/references/build-vs-buy.md`: the components to reuse (Phase 1)
@@ -490,13 +490,13 @@ Turn the feature's `spec.md` and `plan.md` into small, clear, traceable tasks.
 
 #### Phase 4 - Activities
 
-1. Re-run `/speckit-clarify` only when the human review or a re-run plan exposed a new ambiguity in the spec; otherwise record the skip in one line. The first run belongs to Phase 3 (Activity 11a).
-2. Re-run `/speckit-plan` only when the spec changed since Phase 3 (a new clarification or the human review); otherwise record in one line that the Phase 3 plan stands.
+1. Re-run `/speckit-clarify` only when decomposing the feature (or the Phase 3 review) exposed a new ambiguity in `spec.md`; otherwise record the skip in one line. The first run belongs to Phase 3 (Activity 11a).
+2. Re-run `/speckit-plan` only when `spec.md` changed since Phase 3 (for example after Activity 1); otherwise record in one line that the Phase 3 plan stands.
 3. Run `/speckit-tasks` to generate atomic tasks, and tell it to include a test task for every acceptance scenario: Spec Kit's tasks template marks tests optional ("only if tests requested"), while Phase 5 is test-first by default.
 4. Run `/speckit-analyze` to check the spec, plan, and tasks against each other for gaps, conflicts, and constitution violations before any code is written (mandatory; see `docs/manuals/operation-manual.md`, Step 5a rule 2).
 5. Check the priority order `/speckit-tasks` took from the spec's story priorities (P1 first). To change a priority, change it in `spec.md` and regenerate; never in `tasks.md` by hand.
 6. Check the dependencies and the `[P]` parallel markers it wrote inside the feature.
-7. Place the feature in the milestone sequence of `delivery-plan.md`, the only ordering that spans features.
+7. Confirm the feature's position in `delivery-plan.md`: the only ordering that spans features lives there, never in `tasks.md`.
 8. Separate human and AI tasks.
 9. Prepare the minimum implementation context.
 10. Scope the first execution round as a walking skeleton: a minimal end-to-end vertical slice of the system, never the whole system. Everything else stays in the backlog as recorded, unimplemented scope.
@@ -760,7 +760,7 @@ Keep the project understandable, auditable, and evolvable over time.
 4c. Recommended: run this after activity 4b's consistency audit, so the audit sees the full narrative before it is pruned. Once the retrospective (activity 4) is written, prune that cycle's step-by-step narrative out of `status.md`, leaving a short pointer to `CHANGELOG.md` and the relevant `docs/references/retrospective.md` section. `status.md` is a current-state record, not an archive (`docs/manuals/role-operating-guide.md`, Section 16) - a single overgrown living document has been observed to hit a platform's own read ceiling on its own. A project whose living-document body keeps growing past what a pruned `status.md` can hold may eventually need to split `status.md` by release cycle; this is a note for that point, not a rule to apply pre-emptively.
 4d. Recommended: keep the "Unreleased" section of `CHANGELOG.md` bounded to a modest number of recent entries, rolling older ones into their own dated version block once released - the same retention spirit as `docs/manuals/documentation-metadata-standard.md` Section 2.1's 3-entry cap for this template's own documents, though not identical and not CI-enforced for a generated project's own `CHANGELOG.md`.
 5. Review the process itself and record a decision to keep, change, or retire a practice, even if the decision is "no change." This stays human-gated like every other phase transition (see the summarize-and-confirm rule and the validation strategy's human-approval layer in `docs/manuals/operation-manual.md`) — there is no autonomous, approval-free self-modification of the process.
-6. Replan the next cycle by explicitly naming which phase it re-enters: Phase 1 if the next release cycle needs fresh discovery, or Phase 2 if the problem is already understood and only planning is needed. Prioritize using the production signals named in this phase's inputs (usage, error trends, support feedback), not intuition alone. A cycle that starts at Phase 1 or Phase 2 re-enters Phase 3 at Activity 11, for the next feature of the milestone; Activities 1 to 10 are revisited only by ADR when a decision changes. This is the same roadmap looping again for the next release cycle, not a separate mechanism. Record the decision in `status.md`'s release-cycle index (Phase 2 - Artifacts instructions) so which release cycles are candidate/decided/in-progress/delivered stays scannable without reading every retrospective's prose.
+6. Replan the next cycle by explicitly naming which phase it re-enters: Phase 1 if the next release cycle needs fresh discovery, or Phase 2 if the problem is already understood and only planning is needed. Prioritize using the production signals named in this phase's inputs (usage, error trends, support feedback), not intuition alone. A cycle that starts at Phase 1 or Phase 2 re-enters Phase 3 at Activity 11 (and 7a, when its security trigger fires), for the next feature of the milestone; Activities 1 to 10 are revisited only by ADR when a decision changes. This is the same roadmap looping again for the next release cycle, not a separate mechanism. Record the decision in `status.md`'s release-cycle index (Phase 2 - Artifacts instructions) so which release cycles are candidate/decided/in-progress/delivered stays scannable without reading every retrospective's prose.
 6a. Conditional: when Phase 1 closed on verdict D, E or F and the client is followed up, compare the observed outcome and adoption with the verdict's expected gain (Phase 1 Activity 10), record the comparison in `docs/status.md`, and decide whether to keep, adjust or reopen Phase 1.
 
 #### Phase 8 - Generated artifacts
