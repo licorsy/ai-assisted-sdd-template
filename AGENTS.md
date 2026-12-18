@@ -3,9 +3,9 @@ title: "AGENTS.md"
 doc_type: instruction
 description: "Tool-neutral agent entry point for this repository, equivalent to CLAUDE.md, for coding tools that read AGENTS.md by convention: the always-on confirmation rule, the documentation metadata rule, and pointers to the documents that own the full text of each."
 status: active
-version: "1.0.7"
+version: "1.0.9"
 created: 2026-07-30
-updated: 2026-12-10
+updated: 2026-12-18
 language: en
 id: agents-adapter
 owner: Alexandre Clemente
@@ -41,9 +41,13 @@ At the start of a session, load `agents/orchestrator.md` directly as the control
 
 Before closing a significant phase, load `agents/phase-reviewer.md` directly for an independent check against the phase's own Acceptance Criteria / Done, Expected Result, and Generated Artifacts, instead of asking the same conversation that did the work to grade itself.
 
+## Project memory
+
+A fact lives where its kind says, and each place has one curator; do not copy between them. Semantic facts about the project (what it is, who it serves, its limits) live in `docs/prd.md`; raw client inputs in `docs/context/` are read, never rewritten. Episodic records (what happened and why) live in the ADRs in `docs/adr/`, the gate log in `docs/status.md`, `docs/handoff.md` for the last session, and git history. Procedural rules (how to work) live in `agents/`, the skills in `.claude/skills/` and the governance document. At session close, follow `.claude/skills/session-close/SKILL.md` (in Claude Code, the `session-close` skill): it overwrites `docs/handoff.md` and proposes memory updates for the human to accept. Git and Markdown are the only memory store.
+
 ## Git operations
 
-Before creating a branch, naming it, or proposing a merge — and always before any operation that touches `staging` or `main` — apply the branch-naming taxonomy and permission matrix published at [licorsy/git-governance](https://github.com/licorsy/git-governance) (autonomous up to and including opening a PR into `staging`/`main`; explicit human permission required to merge one) instead of restating it here; in Claude Code, this is the `git-governance-advisor` subagent installed via the `git-governance` plugin. This repository's actual GitHub-side enforcement — no direct push, force-push, or deletion on `develop`, `staging`, or `main` — is configured via the same plugin's `setup-branch-protection.sh` script where the owner's GitHub plan supports it. A private repository on a Free plan gets HTTP 403 from the rulesets API; there, protection is behavioral only (every change through a pull request, with the local pre-commit hooks as the only mechanical check), and `/template-init` records which of the two applies in `/docs/status.md` (`agents/init.md`, item 4b). The adoption was recorded as `101-prompt-git-governance-adoption.md`, archived private-repo sequence, not a citable path in this repository, per `docs/manuals/operation-manual.md` Step 12 rule 3).
+Before creating a branch, naming it, or proposing a merge — and always before any operation that touches `staging` or `main` — apply the branch-naming taxonomy and permission matrix published at [licorsy/git-governance](https://github.com/licorsy/git-governance) (autonomous up to and including opening a PR into `staging`/`main`; explicit human permission required to merge one) instead of restating it here; in Claude Code, this is the `git-governance-advisor` subagent installed via the `git-governance` plugin. This repository's actual GitHub-side enforcement — no direct push, force-push, or deletion on `develop`, `staging`, or `main` — is configured via the same plugin's `setup-branch-protection.sh` script where the owner's GitHub plan supports it. A private repository on a Free plan gets HTTP 403 from the rulesets API; there, protection is behavioral only (every change through a pull request, with the local pre-commit hooks as the only mechanical check), and `/template-init` records which of the two applies in `/docs/status.md` (`agents/init.md`, item 4b). The adoption was recorded as `101-prompt-git-governance-adoption.md`, archived private-repo sequence, not a citable path in this repository, per `docs/manuals/operation-manual.md` Step 12 rule 3.
 
 ## Canonical documents
 

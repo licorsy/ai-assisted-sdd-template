@@ -3,9 +3,9 @@ title: "ADR-0003: Document architecture principles"
 doc_type: adr
 description: "Records the deliberate design patterns behind this repository's document system as accepted, reviewable decisions: one responsibility per document, thin sync-enforced Adapters as tool entry points, a generated Facade (docs/STATE.md) as the single state read, pointer-over-copy with one owner per cumulative fact, mechanical drift checks over manual discipline wherever a rule is checkable, and the boundary on all of it - the class of fact that only exists if it is recorded as it happens, which no later derivation can recover."
 status: active
-version: "1.6"
+version: "1.7"
 created: 2026-07-13
-updated: 2026-08-07
+updated: 2026-12-14
 language: en
 id: 0003-document-architecture
 tags: [adr, document-architecture, solid, adapter, facade, drift-detection]
@@ -21,7 +21,7 @@ Accepted (2026-07-13). Amended 2026-07-28 (v1.1 → v1.2): principle 4 extended 
 
 ## Context
 
-The repository's document system had grown real architecture — thin tool adapters, a generated state snapshot, CI-enforced conventions — but the design existed only implicitly, spread across the changes that introduced each piece (prompts 023, 034, 035, 044, 045). Nothing stopped a future change from violating a pattern unreviewed, because no document named the patterns as decisions. Two documented defect classes motivated making this explicit: hand-synced duplicate text drifting (the README component table, adapter rule restatements) and numeric step references breaking after resequencing (prompt-009's fallout, fixed by prompt-027).
+The repository's document system had grown real architecture — thin tool adapters, a generated state snapshot, CI-enforced conventions — but the design existed only implicitly, spread across the changes that introduced each piece (prompts 023, 034, 035, 044, 045). Nothing stopped a future change from violating a pattern unreviewed, because no document named the patterns as decisions. Two documented defect classes motivated making this explicit: hand-synced duplicate text drifting (the README component table, adapter rule restatements) and numeric step references breaking after resequencing (prompt-009's fallout, fixed by prompt-027, both archived private-repo sequence).
 
 ## Decision
 

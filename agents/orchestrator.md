@@ -3,9 +3,9 @@ title: "Orchestrator Prompt"
 doc_type: instruction
 description: "Orchestrate the creation and evolution of a software product or platform as a generic AI-assisted development system, with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.30"
+version: "3.32"
 created: 2024-07-04
-updated: 2026-11-30
+updated: 2026-12-18
 language: en
 id: orchestrator
 tags: [orchestrator, phase-sequencing, roadmap-path-selection, spec-kit]
@@ -17,10 +17,10 @@ related: [operation-manual, roadmap, role-operating-guide]
 
 Changelog of this document:
 
+- v3.32: the source-of-truth list includes `/docs/handoff.md`, read first at the start of a session (issue #112).
 - v3.30: both phase-exit formats validate the criteria as a gate summary (one line per criterion with its Step 3 determination and evidence, then at most three finding cards per `docs/manuals/operation-manual.md` Step 18 rule 8), and every phase entry and exit appends a fixed-grammar line to the `## Gate log` of `/docs/status.md` (issue #110, prompt 032).
 - v3.29: the source-of-truth list drops `/docs/handbook.md` for `README.md`, adds `/docs/prd.md`, `/docs/delivery-plan.md` and `/docs/architecture.md`; telemetry is opt-in at bootstrap (roadmap v3.37, issue #72).
-- v3.28: "never skippable" covers the Step 14 layers the current phase's Validation note requires; the end-of-phase checklist asks for independent review where the phase\'s Validation note requires it (prompt 026).
-- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
+- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
 
@@ -39,6 +39,7 @@ Use these files as source of truth and living memory:
 - `README.md` (the project entry point)
 - `/docs/prd.md`, `/docs/delivery-plan.md` and `/docs/architecture.md`
 - `/docs/status.md`
+- `/docs/handoff.md` (what the last session left: read it before `docs/STATE.md` when it exists; the `session-close` skill writes it)
 - `docs/STATE.md` (the generated consolidated snapshot; read this first for "where are we?" - `docs/manuals/operation-manual.md`, Step 13)
 - `/docs/governance.md`
 - `CHANGELOG.md`

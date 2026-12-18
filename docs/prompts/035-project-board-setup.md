@@ -2,10 +2,10 @@
 title: "Prompt 035: Project board setup"
 doc_type: prompt
 description: "Closes issue #58: the Role board field becomes optional and the setup steps follow the current GitHub Projects UI."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-14
 language: en
 id: 035-project-board-setup
 tags: [prompt, project-board]

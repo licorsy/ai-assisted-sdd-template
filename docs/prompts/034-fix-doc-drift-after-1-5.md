@@ -2,10 +2,10 @@
 title: "Prompt 034: documentation drift after v1.4.0-v1.5.1"
 doc_type: prompt
 description: "Named batch closing issue #109 (Step 12 rule 9): small, individually minor fixes from the 2026-11-29 and 2026-12-05 documentation reviews, plus the record of the 1.5.0 batch that shipped without a prompt."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-14
 language: en
 id: 034-fix-doc-drift-after-1-5
 tags: [prompt, documentation, consistency]
@@ -25,7 +25,7 @@ Issue #109. The 1.5.0 batch (`.github/dependabot.yml`, SHA-pinned actions, `extr
 
 ## TASK
 
-1. Prefix the ids of the worked examples `governance.md`, `risks.md` and `spec-prfaq-template.md` with `example-`, and update the `related:` lists.
+1. Prefix the ids of the worked examples `docs/manuals/examples/governance.md`, `docs/manuals/examples/risks.md` and `docs/manuals/examples/spec-prfaq-template.md` with `example-`, and update the `related:` lists.
 2. Add the measured-result item to the example Definition of Done.
 3. `README.md`: name all released `CHANGELOG.md` sections instead of a version.
 4. `CLAUDE.md` and `AGENTS.md`: state the always-on rule's carve-out.

@@ -3,9 +3,9 @@ title: "Go-to-Market Roadmap"
 doc_type: instruction
 description: "Optional, parallel roadmap for a product's commercial lifecycle - positioning, pricing, launch readiness, marketing, sales, retention, business retrospective - alongside, not merged into, roadmap.md's engineering lifecycle. Different actors, different cadence, and not every increment needs it."
 status: active
-version: "1.2"
+version: "1.3"
 created: 2026-07-19
-updated: 2026-11-28
+updated: 2026-12-18
 language: en
 id: go-to-market
 tags: [go-to-market, positioning, pricing, launch, marketing, sales, retention, business-roadmap]
@@ -17,6 +17,7 @@ related: [roadmap, operation-manual, role-operating-guide]
 
 Changelog of this document:
 
+- v1.3: Phase 1 input cites the value-proposition method (`docs/references/value-proposition-method.md`, issue #130).
 - v1.2: cadence and gate rows say `release cycle` instead of the pre-split `increment`, and the Phase 7 retrospective mirrors a per-release-cycle one (prompt 026).
 - v1.0: Initial version - seven-phase parallel commercial roadmap (Positioning, Pricing & Packaging, Launch Readiness, Marketing, Sales, Customer Success & Retention, Business Retrospective), explicitly optional and not merged into the engineering roadmap - finding from a project generated from this template (prompt-061).
 
@@ -43,7 +44,7 @@ Invoke it when a product or a significant increment is heading toward real users
 ### Phase 1 - Positioning
 
 - **Goal**: Define who the product is for, what problem it solves, and why it wins against alternatives - building on, not duplicating, `docs/strategy/roadmap.md` Phase 1 Activities 9-14.
-- **Inputs**: Phase 1 Activity 12's initial value proposition; market/competitor research and gap comparison from Activities 9-10.
+- **Inputs**: Phase 1 Activity 12's initial value proposition, built with `docs/references/value-proposition-method.md` (segment, four Us with evidence, gain divided by adoption effort); market/competitor research and gap comparison from Activities 9-10.
 - **Activities**: Sharpen the value proposition into a positioning statement (for whom, what category, what alternative, what differentiator); identify the target customer segment(s); record open positioning questions.
 - **Generated artifacts**: `docs/business/positioning.md` (or the project's equivalent business-docs location).
 - **Acceptance criteria / Done**: A positioning statement exists that a stranger could repeat back accurately; the target segment is named, not implied.

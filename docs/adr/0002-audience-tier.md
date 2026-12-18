@@ -3,9 +3,9 @@ title: "ADR-0002: Intended Adopter Tier"
 doc_type: adr
 description: "Records the resolved adopter-tier decision - consultancy/agency, executed solo (2026-07-12) - the four candidate tiers considered, and the re-assessed status of each backlog item that had been blocked on it."
 status: active
-version: "2.7"
+version: "2.8"
 created: 2026-07-09
-updated: 2026-12-10
+updated: 2026-12-14
 language: en
 id: 0002-audience-tier
 tags: [adr, governance, audience-tier, decision-record, accepted]
@@ -21,7 +21,7 @@ Accepted (2026-07-12). Amended 2026-07-28 (v2.0 → v2.2): frontmatter `status` 
 
 ## Context
 
-Several prior decisions in this repository trace back to the same unresolved question without ever recording it as its own decision: who is this template primarily for? `prompt-006`'s panel-recommendation review rejected consultancy/agency artifacts (`/proposals`, `/contracts`) as premature because "nothing defined yet such as problem, goals or ideas." `prompt-012` added a conditional "reserved for later" note in `README.md` for the same reason. Each time, the question was deferred informally, in prose, in a different document, rather than captured once as a proper decision record the way `adr-0001` already models for this repository's own documentation-and-governance choices.
+Several prior decisions in this repository trace back to the same unresolved question without ever recording it as its own decision: who is this template primarily for? `prompt-006`'s panel-recommendation review (archived private-repo sequence) rejected consultancy/agency artifacts (`/proposals`, `/contracts`) as premature because "nothing defined yet such as problem, goals or ideas." `prompt-012` (archived private-repo sequence) added a conditional "reserved for later" note in `README.md` for the same reason. Each time, the question was deferred informally, in prose, in a different document, rather than captured once as a proper decision record the way `adr-0001` already models for this repository's own documentation-and-governance choices.
 
 ## Decision
 
