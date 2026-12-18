@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A document layout standard for the living documents of a generated project: one owner per fact, tables with typed columns and an enum legend, current state only, generated views, a source pointer for unavoidable copies and prose with a skeleton (`docs/references/document-layout-standard.md`, `docs/prompts/045-document-layout-standard.md`).
+
 ## [1.8.0] - 2026-12-18
 
 ### Added
