@@ -3,7 +3,7 @@ title: "Data and ML track"
 doc_type: product-doc
 description: "What the roadmap adds when a project depends on data or a model: a data-understanding activity in Phase 1, instructions for data-model.md in Phase 3, a privacy step before any LLM, a model acceptance bar against the baseline the business already uses, an evaluation set for each LLM component, and a note on leakage. Reading, cleaning and loading are in the discovery kit's pipeline pattern."
 status: active
-version: "1.0"
+version: "1.1"
 created: 2026-12-18
 updated: 2026-12-18
 language: en
@@ -49,7 +49,7 @@ Before personal data reaches a model, a deterministic step removes or replaces t
 - **Anonymization** removes the link to the person for good. Under many privacy laws (the GDPR and the Brazilian LGPD, for example), data that cannot reasonably be traced back to a person falls outside personal data, with local exceptions such as profiling; check the law that applies.
 - **Pseudonymization** replaces the identifier with a code and keeps the key apart. The data is still personal data; the key lives outside version control (`secrets/`).
 
-Choose which one applies per source and record it in the data dictionary. A conditional compliance check for regulated domains is a separate topic.
+Choose which one applies per source and record it in the data dictionary. Whether a privacy law or a sector rule applies at all, and what reopens the question when it does not, is the compliance check of roadmap Phase 1 Activity 10c, recorded in the PRD; this step is how personal data is handled once it does.
 
 ## 5. Model acceptance
 

@@ -16,6 +16,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- A conditional compliance check for privacy and regulated domains: Phase 1 Activity 10c records the applicable rules in the PRD, or "not applicable" with its reason and reopening condition, and Phases 2, 3, 6 and 7 carry it through to a pre-launch check (`docs/prompts/048-conditional-compliance-check.md`, issue #64).
+- A security checklist for AI-generated code in P4, eight items with their OWASP category and how each is verified, and a check in Phase 5 that a suggested package exists before it is installed (`docs/prompts/049-security-checklist-and-package-check.md`, issue #117).
+- An agent card and the choice between subagent, skill and plugin in the agent-design guide; an AI does, human does, human decides table in `governance.md` (Phase 2 Activity 10); a fixed order of review gates, security last (Phase 6); and one fixer for parallel reviewers (operation manual Step 16a) (`docs/prompts/050-agent-card-and-review-order.md`, part of issue #129).
+- An "AI or deterministic code?" section in the ADR scaffold and question in the intervention ladder, and a spike card for the LLM gateway and per-call observability (Phase 3 Activity 3a) (`docs/prompts/051-ai-or-deterministic.md`, part of issue #137).
 - `.github/scripts/check-phase-io.js` and its tests: builds the matrix of artifacts by phase from the roadmap's Inputs and Generated artifacts, and fails when an Input names a path no earlier phase produces (`--matrix` prints it).
 - A document layout standard for the living documents of a generated project: one owner per fact, tables with typed columns and an enum legend, current state only, generated views, a source pointer for unavoidable copies and prose with a skeleton (`docs/references/document-layout-standard.md`, `docs/prompts/045-document-layout-standard.md`).
 

@@ -3,7 +3,7 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.57"
+version: "1.58"
 created: 2026-07-31
 updated: 2026-12-18
 language: en
@@ -67,6 +67,10 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `047-roadmap-coherence` | active | Applies issue #148: a project level and a feature level in one table, once-per-project against per-feature in Phase 3, every phase Input produced by an earlier phase, the same-level duplications removed, Spec Kit pinned at v1.5.1, and `check-phase-io.js` to keep the inputs and outputs honest. |
 | `046-clarify-before-plan` | active | Closes the decision left in issue #109: `/speckit-clarify` runs in Phase 3 before the first plan, as Spec Kit expects. |
 | `045-document-layout-standard` | active | A layout standard for the living documents of a generated project: one owner per fact, typed tables, current state only, prose with a skeleton. |
+| `048-conditional-compliance-check` | active | Closes issue #64: Phase 1 Activity 10c, a compliance check for privacy and regulated domains recorded in the PRD, with a not-applicable verdict and its reopening condition, carried through Phases 2, 3, 6 and 7. |
+| `049-security-checklist-and-package-check` | active | Closes issue #117: eight failures of AI-generated code become the P4 checklist with their OWASP category and how each is verified; Phase 5 Activity 3a checks that a suggested package exists before install. |
+| `050-agent-card-and-review-order` | active | Part of issue #129: the agent card and the subagent, skill or plugin choice; the "does / decides" table in Phase 2 Activity 10; the order of the review gates in Phase 6; one fixer for parallel reviewers. |
+| `051-ai-or-deterministic` | active | Part of issue #137: the "AI or deterministic code?" ADR section and ladder question, and a spike card (P11) for the LLM gateway and per-call observability. |
 
 Two prompts share the number `034` (`034-fix-doc-drift-after-1-5` and `034-context-budget`): both shipped together in 1.7.0 and released history cites them, so neither is renumbered. Cite them by the full slug, never by `034` alone. A number is never reused.
 
