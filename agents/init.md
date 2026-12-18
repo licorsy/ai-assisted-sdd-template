@@ -1,11 +1,11 @@
 ---
 title: "Template Init Prompt"
 doc_type: instruction
-description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, changelog reset) with valid frontmatter, verify Spec Kit presence without installing anything, offer the GitHub tracking issue and Project board, brief the Git-governance setup (develop branch, hooks, merge settings, branch protection or behavioral-only) without applying it, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
+description: "Idempotent project bootstrap for a repository created from this template: detect greenfield vs. brownfield and confirm with the human, scaffold only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, optional raw-input and data folders, changelog reset) with valid frontmatter, verify Spec Kit presence without installing anything, offer the GitHub tracking issue and Project board, brief the Git-governance setup (develop branch, hooks, merge settings, branch protection or behavioral-only) without applying it, and end with a created/skipped/human-actions report. Running it twice must make the second run a pure no-op report."
 status: active
-version: "1.24"
+version: "1.25"
 created: 2026-07-13
-updated: 2026-12-15
+updated: 2026-12-17
 language: en
 id: init
 tags: [bootstrap, scaffold, idempotency, phase-0, template-init]
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, documentation-metadata-standard, role-
 
 Changelog of this document:
 
+- v1.25: two opt-in choices create `docs/context/` and the untracked `data/` and `secrets/` folders, the second after checking that `.gitignore` ignores them (prompt 039, issue #138).
 - v1.23: the Definition of Done seed says dependency review runs only where `ci-security` does, and asks `governance.md` to record which case applies (issue #132).
 - v1.22: item 4a asks about the optional `Role` board field instead of prescribing it (issue #58).
-- v1.21: the `/docs/governance.md` Definition of Done seed asks for the secret scan on every pull request and dependency review at the promotion pull request (roadmap v3.40, issues #116 and #108).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -55,6 +55,8 @@ Each artifact carries valid frontmatter per `docs/manuals/documentation-metadata
 | `/docs/risks.md` | `doc_type: governance`, `status: draft`. An empty risk-register scaffold (risk / likelihood / impact / mitigation / owner table) - roadmap Phase 0 requires an initial risk register and the flattened `/docs/risks.md` is its canonical location. |
 | `/docs/governance.md` | `doc_type: governance`, `status: draft`. A document-ownership/decision-rights stub - roadmap Phase 0 Activity 8 and Phase 0's Generated-artifacts list both name it - plus the versioning conventions (Semantic Versioning, Keep a Changelog, Conventional Commits) and a `## Definition of Done` section seeded with the roadmap's default list: CI green on the pull request, including a secret scan that ran and passed (a skipped job does not count); dependency review green on the promotion pull request into `staging` or `main` where it runs (`ci-security` gives it to `licorsy`-owned projects; any other owner has none until it re-points `ci-security`, and a private repository without GitHub Advanced Security cannot run it), with this file recording which case applies; review approved; a test for every acceptance scenario in the slice; `CHANGELOG.md` and `status.md` updated; zero CRITICAL findings from `/speckit-analyze`; `/speckit-converge` reports `Converged`; every measured result the increment reports states its comparison, its n and its confidence (roadmap, Phase 0 - Artifacts instructions). |
 | `docs/telemetry/` | README + empty `sessions.jsonl` + `session-entry.schema.json`, copied from [`docs/references/telemetry-template/`](../docs/references/telemetry-template/). Opt-in - first ask a Step 18 choice, "A) Skip for now - recommended; adopt later from the template when session metrics are wanted" / "B) Scaffold `docs/telemetry/` now", and record the answer in `/docs/status.md` so the decision stays traceable. |
+| `docs/context/` | `README.md` only, with the metadata standard's frontmatter: the rule of the folder ("raw inputs the client supplied, kept as received, versioned, no personal data, read by Phase 1 and never rewritten; link checks skip it"). Opt-in - ask a Step 18 choice, "A) Skip - there are no raw inputs" / "B) Create `docs/context/`", and record the answer in `/docs/status.md`; `README.md` is the only file in it that carries frontmatter. |
+| `data/raw/`, `data/interim/`, `data/processed/`, `secrets/` | Empty folders, only when the human says the project handles real client data: a separate Step 18 choice, "A) Skip - no real client data" / "B) Create `data/` and `secrets/`", recorded in `/docs/status.md`. Before creating them, check that `.gitignore` ignores `/data/` and `/secrets/`; if it does not (for example a brownfield repository), create nothing and list adding those two entries as a blocking **human action needed**. When it does, init edits nothing; list in **human actions needed** the copy of the real files into them, which is always the human's, never the agent's. Method: [`docs/references/discovery-kit/`](../docs/references/discovery-kit/). |
 | `CHANGELOG.md` reset + entry | If `CHANGELOG.md` still opens with this template's intro line ("All notable changes to this template"), replace the whole file with `# Changelog`, a one-line intro naming the project, the Keep a Changelog format line, and an empty `## [Unreleased]`: the template's released sections describe the template, and a project that keeps them fails `release-integrity` once it has tags (issue #84). Any other `CHANGELOG.md` is the project's own and is never reset. Then append an `### Added` line recording the bootstrap under `[Unreleased]` - only if no bootstrap entry already exists. A second run finds the template intro gone and the bootstrap line present, so it skips both. `release-integrity.yml` abstains while the repository has no tag, and starts enforcing with the project's first tag. |
 
 `README.md` is not in the table: init never overwrites it, and the template's README describes the template. List "rewrite `README.md` as the project's entry point - what, why, how to run it, where the status is, how to contribute (roadmap Phase 0)" under **human actions needed**, unless the README no longer opens with the template's own title.

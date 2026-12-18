@@ -3,9 +3,9 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.51"
+version: "1.52"
 created: 2026-07-31
-updated: 2026-12-15
+updated: 2026-12-17
 language: en
 id: prompt-index
 tags: [status-artifact, docs-prompts, index]
@@ -58,6 +58,7 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `036-requirements-elicitation` | archived | Closes issue #63: Phase 1 elicitation in two passes, requirement format, and the two interview skills cataloged. |
 | `037-fix-doc-drift-after-1-7` | archived | Named batch closing the issue #132 items that need no decision: archived prompt citations, shipped prompt statuses, the CI table row and small stale statements. |
 | `038-resolve-132-open-items` | archived | Closes the two issue #132 items that needed a decision: the seeded Definition of Done states where dependency review runs, and the two prompts numbered 034 stay as shipped and are cited by full slug. |
+| `039-non-software-exit-and-discovery-kit` | active | Closes issue #138: Phase 1 verdicts D to F, the intervention ladder and an exit after discovery; adds the engagement frame, the discovery kit and the `docs/context/` and data folders for client engagements. |
 
 Two prompts share the number `034` (`034-fix-doc-drift-after-1-5` and `034-context-budget`): both shipped together in 1.7.0 and released history cites them, so neither is renumbered. Cite them by the full slug, never by `034` alone. A number is never reused.
 
