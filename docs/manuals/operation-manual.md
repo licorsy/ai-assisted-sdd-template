@@ -3,7 +3,7 @@ title: "Operation Manual - Integrating Instructions Documents"
 doc_type: instruction
 description: "Operational guide for an AI-assisted software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.71"
+version: "3.72"
 created: 2024-07-04
 updated: 2026-12-18
 language: en
@@ -17,9 +17,9 @@ related: [orchestrator, roadmap, phase-reviewer, adversarial, doc-consistency, i
 
 Changelog of this document:
 
+- v3.72: Spec Kit pinned at v1.5.1 (verified 2026-12-18); `/speckit-plan` runs once per feature, in Phase 3, and again in Phase 4 only when the spec changed; `/speckit-checklist` is described as optional; Step 15 lists `check-phase-io.js` (issue #148, prompt 047).
 - v3.71: `/speckit-clarify` runs in Phase 3, before the first plan, as Spec Kit expects; Phase 4 re-runs it only for a new ambiguity (issue #109).
 - v3.70: throwaway spikes start from the spike card of P11 (`docs/manuals/prompt-engineering-guide.md`, issue #131).
-- v3.69: the CI table lists the context-budget check of `AGENTS.md` and `CLAUDE.md` (issue #132).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -76,19 +76,19 @@ Use the integrated terminal in the current repository environment.
 # Prerequisites: Python 3.11+, Git, and uv available in the environment
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Install the Specify CLI pinned to a release tag (verified v1.4.3 on 2026-11-19)
-uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.3
+# Install the Specify CLI pinned to a release tag (v1.5.1, verified 2026-12-18)
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.5.1
 specify version
 
 # Initialize Spec Kit in the existing repository
 specify init --here --integration claude --script sh
 ```
 
-**Pin the tag; never install from the bare Git URL.** `uvx --from git+https://github.com/github/spec-kit.git` installs whatever Spec Kit's `main` holds that day: a project generated on 2026-11-04 got `1.3.1.dev0`, a development build. Spec Kit's own [installation guide](https://github.com/github/spec-kit/blob/v1.4.3/docs/installation.md) recommends installing from source pinned to a release tag. Spec Kit releases often (eight between 2026-11-03 and 2026-11-19), so check the [latest release](https://github.com/github/spec-kit/releases) on the day you install and write the tag you used into `/docs/status.md`.
+**Pin the tag; never install from the bare Git URL.** `uvx --from git+https://github.com/github/spec-kit.git` installs whatever Spec Kit's `main` holds that day: a project generated on 2026-11-04 got `1.3.1.dev0`, a development build. Spec Kit's own [installation guide](https://github.com/github/spec-kit/blob/v1.5.1/docs/installation.md) recommends installing from source pinned to a release tag. Spec Kit releases often (eight between 2026-11-03 and 2026-11-19), so check the [latest release](https://github.com/github/spec-kit/releases) on the day you install and write the tag you used into `/docs/status.md`.
 
 `--here` keeps the repository structure intact and initializes the tooling inside the current project instead of creating a nested workspace. On a repository that already has code, Spec Kit documents `specify init --here --force --integration <agent>`: `--force` skips the non-empty-directory confirmation.
 
-**Upgrading a pinned install.** Re-run the install with the new tag and `--force` (`uv tool install --force specify-cli --from git+https://github.com/github/spec-kit.git@vX.Y.Z`), then refresh the project's files with `specify integration upgrade <agent>` (and `specify extension update`, if extensions are installed), per Spec Kit's [upgrade guide](https://github.com/github/spec-kit/blob/v1.4.3/docs/upgrade.md). `specify self check` reports whether a newer release exists without changing anything.
+**Upgrading a pinned install.** Re-run the install with the new tag and `--force` (`uv tool install --force specify-cli --from git+https://github.com/github/spec-kit.git@vX.Y.Z`), then refresh the project's files with `specify integration upgrade <agent>` (and `specify extension update`, if extensions are installed), per Spec Kit's [upgrade guide](https://github.com/github/spec-kit/blob/v1.5.1/docs/upgrade.md). `specify self check` reports whether a newer release exists without changing anything. At v1.5.1, `specify init --here --integration claude` writes the nine core skills (constitution, specify, clarify, plan, tasks, analyze, checklist, implement, converge) under `.claude/skills/speckit-<command>/`.
 
 ## Step 2 - Choose the agent at startup and change later
 
@@ -100,7 +100,7 @@ specify init --here --integration copilot --script sh
 specify init --here --integration gemini --script sh
 ```
 
-Current Spec Kit rejects the older `--ai` flag (`No such option: --ai`); `--integration` replaced it. The Claude integration installs the Spec Kit commands as skills under `.claude/skills/speckit-<command>/`, invoked as `/speckit-<command>` (for example `/speckit-specify`); this manual writes every command that way. Other integrations invoke them differently: see Spec Kit's [per-integration pages](https://github.com/github/spec-kit/tree/v1.4.3/docs/integrations).
+Current Spec Kit rejects the older `--ai` flag (`No such option: --ai`); `--integration` replaced it. The Claude integration installs the Spec Kit commands as skills under `.claude/skills/speckit-<command>/`, invoked as `/speckit-<command>` (for example `/speckit-specify`); this manual writes every command that way. Other integrations invoke them differently: see Spec Kit's [per-integration pages](https://github.com/github/spec-kit/tree/v1.5.1/docs/integrations).
 
 **Optional for Claude Code: user-invocable core skills.** The plain commands above are the baseline. Every Spec Kit skill is model-invocable by default, so each description sits in the session's skill listing whether or not it is used. `specify init --here --integration claude --script sh --integration-options="--no-model-invocation"` keeps the core skills invocable only by the human typing `/speckit-<command>`. Spec Kit's caveat: extension skills stay model-invocable, because mandatory extension hooks rely on the model invoking them; if an installed extension's mandatory hook runs a core command, leave this option off. With it on, the agent can no longer run `/speckit-<command>` itself, so the human types each one; that fits the full-gate interaction mode and trades against an orchestrator session driving the commands.
 
@@ -139,8 +139,8 @@ The lifecycle below is the operational default for the full path. Shortened and 
 | Phase 0 - Foundation | Establish document foundation, governance, and starting-condition choice | Manual setup |
 | Phase 1 - Discovery | Clarify the problem and validate direction | Document work and research |
 | Phase 2 - Planning | Turn validated intent into an executable plan | Document work and planning |
-| Phase 3 - Designing | Formalize architecture and policy guardrails, producing an initial technical plan | `/speckit-constitution`, `/speckit-specify`, `/speckit-clarify`, `/speckit-plan` (first pass) |
-| Phase 4 - Decomposition | Refine the plan, then break it into atomic, cross-checked work items | `/speckit-plan` (refined), `/speckit-tasks`, `/speckit-analyze`; `/speckit-clarify` again only for a new ambiguity |
+| Phase 3 - Designing | Formalize architecture and policy guardrails once per project, then specify, clarify, review and plan each feature | `/speckit-constitution`, then per feature `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, optionally `/speckit-checklist` |
+| Phase 4 - Decomposition | Break the feature's spec and plan into atomic, cross-checked work items | `/speckit-tasks`, `/speckit-analyze`; `/speckit-plan` and `/speckit-clarify` again only when the spec changed or a new ambiguity appears |
 | Phase 5 - Development | Implement one task at a time with validation, then converge | `/speckit-implement`, `/speckit-converge` |
 | Phase 6 - Testing | Validate behavior and close defects | Test execution and review |
 | Phase 7 - Deployment | Integrate safely and update records | Merge, release, and verification |
@@ -161,7 +161,7 @@ The command order stays consistent across compatible agents:
 7. `/speckit-implement` - execute tasks with validation.
 8. `/speckit-converge` - compare the code against the spec, plan, and tasks and append any unbuilt work as new tasks; run `/speckit-implement` again and repeat until it reports `Converged`.
 
-The order above is Spec Kit's own: its `/speckit-clarify` template says the clarification is completed before the plan. `/speckit-plan` runs twice in the roadmap's phase breakdown: a first pass in Phase 3, after `/speckit-clarify` (`docs/strategy/roadmap.md`, Phase 3 Activities 11a and 12), and a refined pass in Phase 4, where `/speckit-clarify` runs again only for a new ambiguity (Phase 4 Activities 1-2; see Step 4's table). This list shows the full command set once, in dependency order, not a literal one-command-per-phase mapping.
+The order above is Spec Kit's own: its `/speckit-clarify` template says the clarification is completed before the plan. `/speckit-plan` runs once per feature in the roadmap's phase breakdown, in Phase 3, after `/speckit-clarify` and the human review of the spec (`docs/strategy/roadmap.md`, Phase 3 Activities 11a, 11b and 12); Phase 4 re-runs it, and `/speckit-clarify`, only when the spec changed or a new ambiguity appeared (Phase 4 Activities 1-2; see Step 4's table). `/speckit-checklist`, the ninth core command at v1.5.1, is optional: it writes a requirements-quality checklist for the feature after the plan (Phase 3 Activity 12a). This list shows the full command set once, in dependency order, not a literal one-command-per-phase mapping.
 
 Use only one primary command at a time. Do not jump ahead if the current artifact is incomplete.
 
@@ -366,6 +366,7 @@ Use the tool that matches the activity; do not default to freeform generation wh
 | Keeping CODEOWNERS' protected paths in sync with `doc-scope.js`'s `PROCESS_DIRS` | `.github/scripts/check-scope-consistency.js` + `.github/workflows/scope-consistency-check.yml` (prompt-088) | Makes "which directories are living documents" single-sourced in `.github/scripts/doc-scope.js`; `.docgov.config.js` now `require()`s `CATEGORY_DIRS`/`SCOPE_FILES` directly (not `PROCESS_DIRS`, which only CODEOWNERS uses), so CODEOWNERS — the one file that can't literally import anything — is the only remaining target this check needs to compare |
 | Verifying the repository's own governance scripts (every module under `.github/scripts/`) | `.github/workflows/governance-scripts-tests.yml`, Node's built-in `node:test` runner (prompt-024, archived private-repo sequence) | Catches a regression in the enforcement scripts themselves, which would otherwise let CI silently pass while the rule it exists to check is broken |
 | Answering "where are we?" without a directory sweep | Generated `docs/STATE.md` (`.github/scripts/generate-state.js`, staleness-checked by `.github/workflows/state-staleness-check.yml`, prompt-034, archived private-repo sequence) | One deterministic consolidated read of every `CATEGORY_DIRS` document's status/version/freshness, sourced from `doc-scope.js`'s `ROOT_FILES` for root files; excludes `docs/prompts/` regardless of status (kept lean - `docs/prompts/PROMPT-INDEX.md` is that directory's own status index) and excludes `README.md`/`CLAUDE.md`/`AGENTS.md` (not in `ROOT_FILES`, which is a narrower, generator-specific subset of the full root-entry-point set — see `doc-scope.js`'s own header comment) |
+| Keeping every roadmap phase Input produced by an earlier phase | `.github/scripts/check-phase-io.js` (`docs/prompts/047-roadmap-coherence.md`) | Builds the matrix of artifacts by phase from the roadmap and fails on an Input no earlier phase lists as an output; it runs through its own test under `node --test .github/scripts/*.test.js`, and `--matrix` prints the table |
 | Keeping `AGENTS.md` and `CLAUDE.md` inside their context budget | `.github/scripts/check-context-budget.js` + `.github/workflows/context-budget-check.yml` (`docs/prompts/034-context-budget.md`) | Both files load in every session: the check fails a pull request above 200 lines or 25 KB and warns above 100 lines |
 | Keeping `CLAUDE.md`/`AGENTS.md` rule restatements from drifting | `.github/scripts/check-adapter-sync.js` + `.github/workflows/adapter-sync-check.yml`, HTML-comment sync markers in both adapters (prompt-035, archived private-repo sequence) | Mechanically enforces this manual's own "avoid split-brain documentation" rule for the intentionally duplicated adapter blocks |
 | Keeping a `.claude/agents/`/`.claude/commands/` adapter's operating rules from becoming a second source of truth | `.github/scripts/check-adapter-rules.js` + `.github/workflows/adapter-rules-check.yml` (prompt-098, archived private-repo sequence) | Catches the recurring "operating rule stated only in an adapter, never its canonical `agents/*.md` prompt" defect mechanically instead of relying on a `doc-consistency-reviewer` pass to catch each new instance by hand |
