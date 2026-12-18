@@ -44,6 +44,7 @@
     "docs/delivery-plan.md",
     "docs/governance.md",
     "docs/handoff.md",
+    "docs/manuals/examples/",
     "docs/prd.md",
     "docs/prompts/",
     "docs/references/build-vs-buy.md",
@@ -67,5 +68,5 @@
     "CLAUDE.md": "Same rule as AGENTS.md.",
     "README.md": "Project-owned after generation; read the template's README only for new instructions."
   },
-  "rule": "The most specific path wins: docs/prompts/basic-prompt-template.md is template-owned although docs/prompts/ is project-owned."
+  "rule": "The most specific path wins: docs/prompts/basic-prompt-template.md is template-owned although docs/prompts/ is project-owned, and docs/manuals/examples/ is project-owned although docs/manuals/ is template-owned."
 }

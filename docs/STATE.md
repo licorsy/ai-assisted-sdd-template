@@ -3,7 +3,7 @@ title: "Repository State"
 doc_type: status-artifact
 description: "Generated single-read snapshot of every living document's title, type, status, version, and freshness. Answers 'where are we?' without a directory sweep; excludes docs/prompts/ regardless of status (kept lean), plus README.md, CLAUDE.md, and AGENTS.md (root entry points, but not part of doc-scope.js's narrower ROOT_FILES this generator sources from)."
 status: active
-version: "60"
+version: "61"
 created: 2026-07-13
 updated: 2026-12-18
 language: en
@@ -30,8 +30,8 @@ Documents without frontmatter show "—". Freshest source update: 2026-12-18.
 | [SECURITY.md](../SECURITY.md) | SECURITY.md | instruction | active | 1.0 | 2026-08-06 |
 | [agents/adversarial.md](../agents/adversarial.md) | Adversarial Review Prompt | instruction | active | 1.3 | 2026-12-14 |
 | [agents/doc-consistency.md](../agents/doc-consistency.md) | Doc Consistency Reviewer Prompt | instruction | active | 1.11 | 2026-08-07 |
-| [agents/init.md](../agents/init.md) | Template Init Prompt | instruction | active | 1.27 | 2026-12-18 |
-| [agents/orchestrator.md](../agents/orchestrator.md) | Orchestrator Prompt | instruction | active | 3.32 | 2026-12-18 |
+| [agents/init.md](../agents/init.md) | Template Init Prompt | instruction | active | 1.28 | 2026-12-18 |
+| [agents/orchestrator.md](../agents/orchestrator.md) | Orchestrator Prompt | instruction | active | 3.33 | 2026-12-18 |
 | [agents/phase-reviewer.md](../agents/phase-reviewer.md) | Orchestrator Reviewer Prompt | instruction | active | 1.3 | 2026-11-28 |
 | [agents/tool-discovery.md](../agents/tool-discovery.md) | Tool Hunter Prompt | instruction | active | 1.11 | 2026-12-14 |
 | [docs/adr/0002-audience-tier.md](adr/0002-audience-tier.md) | ADR-0002: Intended Adopter Tier | adr | active | 2.8 | 2026-12-14 |
@@ -45,7 +45,7 @@ Documents without frontmatter show "—". Freshest source update: 2026-12-18.
 | [docs/manuals/examples/risks.md](manuals/examples/risks.md) | Risk Register — Project | governance | active | 1.3 | 2026-12-10 |
 | [docs/manuals/examples/spec-prfaq-template.md](manuals/examples/spec-prfaq-template.md) | PRFAQ Template | template | active | 1.2 | 2026-12-10 |
 | [docs/manuals/glossary.md](manuals/glossary.md) | Glossary | manual | active | 1.9 | 2026-12-14 |
-| [docs/manuals/operation-manual.md](manuals/operation-manual.md) | Operation Manual - Integrating Instructions Documents | instruction | active | 3.73 | 2026-12-18 |
+| [docs/manuals/operation-manual.md](manuals/operation-manual.md) | Operation Manual - Integrating Instructions Documents | instruction | active | 3.74 | 2026-12-18 |
 | [docs/manuals/prompt-engineering-guide.md](manuals/prompt-engineering-guide.md) | Prompt Engineering Guide | manual | active | 1.16 | 2026-12-18 |
 | [docs/manuals/role-operating-guide.md](manuals/role-operating-guide.md) | Role Operating Guide — Product, Delivery, and All Lifecycle Roles | manual | active | 2.19 | 2026-12-14 |
 | [docs/manuals/tool-library-catalog.md](manuals/tool-library-catalog.md) | Claude Tool Library Catalog | tool-catalog | active | 2.13 | 2026-12-14 |
@@ -62,7 +62,7 @@ Documents without frontmatter show "—". Freshest source update: 2026-12-18.
 | [docs/references/memory-map.md](references/memory-map.md) | Memory map - where each kind of project memory lives | product-doc | active | 1.0 | 2026-12-18 |
 | [docs/references/missing-data-vocabulary.md](references/missing-data-vocabulary.md) | Missing Data Vocabulary | product-doc | active | 1.1 | 2026-08-03 |
 | [docs/references/telemetry-template/README.md](references/telemetry-template/README.md) | Telemetry Template - how to apply | product-doc | active | 1.3 | 2026-11-28 |
-| [docs/references/template-sync.md](references/template-sync.md) | Template sync: how improvements flow between the template and a generated project | product-doc | active | 1.0 | 2026-12-18 |
+| [docs/references/template-sync.md](references/template-sync.md) | Template sync: how improvements flow between the template and a generated project | product-doc | active | 1.1 | 2026-12-18 |
 | [docs/references/token-economy.md](references/token-economy.md) | Token Economy - adopt/defer/reject decisions | product-doc | active | 1.7 | 2026-12-14 |
 | [docs/references/tools-ecosystem.md](references/tools-ecosystem.md) | Tools Ecosystem - unvetted starting shortlist | product-doc | active | 1.6 | 2026-11-19 |
 | [docs/references/value-proposition-method.md](references/value-proposition-method.md) | Value-proposition method | product-doc | active | 1.0 | 2026-12-18 |

@@ -3,7 +3,7 @@ title: "Orchestrator Prompt"
 doc_type: instruction
 description: "Orchestrate the creation and evolution of a software product or platform as a generic AI-assisted development system, with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.32"
+version: "3.33"
 created: 2024-07-04
 updated: 2026-12-18
 language: en
@@ -17,6 +17,7 @@ related: [operation-manual, roadmap, role-operating-guide]
 
 Changelog of this document:
 
+- v3.33: Step 0 tells the human when the template is behind the version recorded in `/docs/status.md`, read from the local `template` remote without fetching (issue #139, prompt 053).
 - v3.32: the source-of-truth list includes `/docs/handoff.md`, read first at the start of a session (issue #112).
 - v3.30: both phase-exit formats validate the criteria as a gate summary (one line per criterion with its Step 3 determination and evidence, then at most three finding cards per `docs/manuals/operation-manual.md` Step 18 rule 8), and every phase entry and exit appends a fixed-grammar line to the `## Gate log` of `/docs/status.md` (issue #110, prompt 032).
 - v3.29: the source-of-truth list drops `/docs/handbook.md` for `README.md`, adds `/docs/prd.md`, `/docs/delivery-plan.md` and `/docs/architecture.md`; telemetry is opt-in at bootstrap (roadmap v3.37, issue #72).
@@ -66,6 +67,8 @@ Before confirming a phase, establish five choices. If this is not the first sess
    Under every level, three things never become skippable: blocking on unresolved ambiguity (operation-manual Step 6), human approval for every phase transition (operating rule 7), and the Step 14 validation layers that the current phase's Validation note requires. The level tunes confirmation frequency, never what requires approval.
 
 5. **Phase-exit brief format** - ask: "At the end of a phase, do you want today's free-prose summary, or the standardized six-field brief (business summary, decisions, artifacts, metrics, what-deserves-attention, next-step+gate-question)?" Record the answer in `/docs/status.md`. Default when unstated: **free-prose** - the standardized brief is opt-in only, never the automatic or assumed behavior. See Step 2's "At the end of every phase" for both formats.
+
+**Template notice (every session, no fetch).** Apply the notice defined in `docs/references/template-sync.md` section 4: compare the template version recorded in `/docs/status.md` with the newest released section of `template/main:CHANGELOG.md` if a local `template` remote exists, and give the one-line "Template is behind" notice when it is newer. Say nothing when the version is `unknown`, or there is no remote or ref. It only reads; the human decides whether to pull.
 
 All five choices can change at any later session. When they change, update `/docs/status.md` and restate the consequences (what becomes in-scope or out-of-scope for the current phase, or how often the session will now pause) before continuing.
 

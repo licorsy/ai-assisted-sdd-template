@@ -3,7 +3,7 @@ title: "Operation Manual - Integrating Instructions Documents"
 doc_type: instruction
 description: "Operational guide for an AI-assisted software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.73"
+version: "3.74"
 created: 2024-07-04
 updated: 2026-12-18
 language: en
@@ -17,6 +17,7 @@ related: [orchestrator, roadmap, phase-reviewer, adversarial, doc-consistency, i
 
 Changelog of this document:
 
+- v3.74: Step 3 points to the template sync: how a project pulls a template change, and the notice that it is behind (issue #139, prompt 053).
 - v3.73: Step 14 cites the order of the review gates on one pull request, which the roadmap's Phase 6 owns; Step 16a adds a third pattern, reviewers comment and one fixer applies (issue #129, prompt 050).
 - v3.72: Spec Kit pinned at v1.5.1 (verified 2026-12-18); `/speckit-plan` runs once per feature, in Phase 3, and again in Phase 4 only when the spec changed; `/speckit-checklist` is described as optional; Step 15 lists `check-phase-io.js` (issue #148, prompt 047).
 - v3.71: `/speckit-clarify` runs in Phase 3, before the first plan, as Spec Kit expects; Phase 4 re-runs it only for a new ambiguity (issue #109).
@@ -121,6 +122,8 @@ At the beginning of a new session, load `agents/orchestrator.md` as the controll
 All five choices can be changed at any later session simply by asking the orchestrator to re-evaluate them; nothing about the document set locks a project into its first answer.
 
 In Claude Code, this step is available as the `/orchestrator` slash command (`.claude/commands/orchestrator.md`), which loads this prompt and runs Step 0 and the session protocol below; `/orchestrator reset` forces the startup choices to be re-asked. A short `CLAUDE.md` at the repository root keeps the summarize-and-confirm rule (Step 10) always on and points to this command. Other tools (GitHub Copilot, Gemini CLI, local models, and similar) get the same effect from `AGENTS.md` at the repository root, a tool-neutral adapter that loads `agents/orchestrator.md` directly rather than through a Claude-Code-specific slash command — both adapters keep `agents/orchestrator.md` as the one source of truth rather than duplicating it into a tool-specific file.
+
+Keeping up with the template: a project made from this template shares no history with it. The orchestrator tells you at session start when the recorded template version is behind the one in a local `template` remote; `docs/references/template-sync.md` is the one procedure to pull a change (template-owned paths only, from `.template-ownership.json`) and to send a sanitized lesson back.
 
 Minimum session startup behavior:
 
