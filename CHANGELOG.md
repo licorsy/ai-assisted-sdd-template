@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-17
+
 ### Added
 
 - Phase 1 can end without software: verdicts D (process, roles, training, incentives), E (a lightweight artifact) and F (do nothing), an intervention ladder, an exit after discovery that needs no ADR, a non-software approach in every brainstorm and solution-agnostic wording in the purpose and the README (`docs/prompts/039-non-software-exit-and-discovery-kit.md`, issue #138).
