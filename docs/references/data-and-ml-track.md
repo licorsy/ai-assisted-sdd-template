@@ -15,7 +15,7 @@ related: [roadmap, discovery-kit-data-pipeline-pattern, discovery-kit-consent-an
 
 # Data and ML track
 
-The roadmap is software-first. This file adds the points where a project that depends on data, a forecast or an LLM needs more than the default path. Reading, cleaning, validating and loading exports is already written in [data-pipeline-pattern.md](discovery-kit/data-pipeline-pattern.md); this file does not repeat it. It applies when a candidate scope depends on a data source (Phase 1 Activity 10a).
+The roadmap is software-first. This file adds the points where a project that depends on data, a forecast or an LLM needs more than the default path. Reading, cleaning, validating and loading exports is already written in [data-pipeline-pattern.md](discovery-kit/data-pipeline-pattern.md); this file does not repeat it. It applies when a candidate scope depends on a data source (Phase 1 Activity 10a), sends personal data to a model, trains a predictive model or includes an LLM component.
 
 ## 1. Data understanding (Phase 1, Activity 10b)
 
@@ -44,16 +44,16 @@ Say how ingestion is verified before any analysis. When the source system prints
 
 ## 4. Privacy step before any LLM
 
-Before any data reaches a model, a deterministic step removes or replaces what identifies a person, and a check fails if anything is left over (names, document numbers, phones, addresses, free text). The model sees codes, not people. The step is code, run on every load, never a prompt.
+Before personal data reaches a model, a deterministic step removes or replaces the identifying fields, and an automated check fails if a known name or a detectable identifier (document numbers, emails, phones) is left over. The model sees codes, not people. The step is code, run on every load, never a prompt. Free-text columns stay out by default; when the task needs them, record the redaction step and the privacy risk that remains, because no check can promise that prose holds no name.
 
-- **Anonymization** removes the link to the person for good. Data that cannot be traced back by reasonable means is no longer personal data under the Brazilian LGPD.
+- **Anonymization** removes the link to the person for good. Under many privacy laws (the GDPR and the Brazilian LGPD, for example), data that cannot reasonably be traced back to a person falls outside personal data, with local exceptions such as profiling; check the law that applies.
 - **Pseudonymization** replaces the identifier with a code and keeps the key apart. The data is still personal data; the key lives outside version control (`secrets/`).
 
 Choose which one applies per source and record it in the data dictionary. A conditional compliance check for regulated domains is a separate topic.
 
 ## 5. Model acceptance
 
-A model is accepted only against a baseline that the business already uses (for example, "the same weekday last week"), on a period the model never saw: the test period comes after the training period, never shuffled in. An optional pre-registered forecast is committed and tagged before the period it predicts, so the result cannot be adjusted afterwards. Report the metric, the baseline's metric, n and the interval.
+A model is accepted only against a baseline: the one the business already uses (for example, "the same weekday last week"), or a simple heuristic when there is none. It is evaluated on data it never saw: for time-ordered data the test period comes after the training period, never shuffled in; for other data a separate split with no entity in both parts. An optional pre-registered forecast is committed and tagged before the period it predicts, so the result cannot be adjusted afterwards. Report the metric, the baseline's metric, n and the interval.
 
 ## 6. Evaluation set for an LLM component
 
@@ -65,4 +65,4 @@ In machine learning, leakage is test information reaching training. In privacy, 
 
 ## 8. Definition of Done for a data feature
 
-On top of the seeded list in `governance.md`: the privacy step ran and its check passed before any model read the data; each LLM component has an evaluation set scored by a deterministic check; a model feature reports its metric against the baseline.
+On top of the seeded list in `governance.md`, each item that matches the feature: when personal data reaches a model, the privacy step ran and its check passed first; each LLM component has an evaluation set scored by a deterministic check; each predictive model reports its metric against the baseline.

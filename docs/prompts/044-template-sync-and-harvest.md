@@ -21,7 +21,7 @@ Act as the template maintainer making a generated project and the template stay 
 
 ## CONTEXT
 
-Issue #139: a project made with "Use this template" has unrelated history, so fixes never reach it, and a lesson from a project has no path back. The candidates were a merged remote and copier or cruft; neither was evaluated.
+Issue #139: a project made with "Use this template" has unrelated history, so fixes never reach it, and a lesson from a project has no path back. The candidates were a merged remote and copier or cruft; this prompt compares them and tests the chosen one.
 
 ## TASK
 

@@ -17,7 +17,7 @@ related: [operation-manual, roadmap]
 
 Changelog of this document:
 
-- v1.15: P11, the spike card and the spike-or-build trigger; P9 and P10 point to it (issue #131).
+- v1.15: P11, the spike card and the spike-or-build trigger; P9 (now v1.2) and P10 (now v1.1) point to it (issue #131).
 - v1.13: P8's findings feed the PRD's alternatives section, not `brainstorm.md`; P4's confirmed findings become `bug` Issues, not a defect log (roadmap v3.37, issue #72).
 - v1.12: Spec Kit commands written as `/speckit-<command>`, the Claude Code skill syntax (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
@@ -272,7 +272,7 @@ the alternatives section of docs/prd.md, docs/business/market.md (commercial
 products only), and docs/references/build-vs-buy.md.
 ```
 
-### P9 - Throwaway surface prototype (v1.1)
+### P9 - Throwaway surface prototype (v1.2)
 
 - **Use when:** the outcome is a **surface** - a page, a report, a view, a CLI output shape - and either its *taste* (which visual or interaction treatment wins) or its *information design* (which facts belong on it, in what decomposition, at what altitude) must be resolved before committing to an approach (Phase 1 - Discovery, before PRD/architecture lock-in; also usable during Phase 3 design exploration and on the fast-track path's exploratory build, `docs/strategy/roadmap.md` Section 4.3). The information-design half matters because a surface whose taste is already settled can still be wrong about *what it shows*, and that defect is invisible in prose: reacting to a rendered artifact surfaces it in a paragraph, where finding it in Phase 5 costs a rebuild. **Not when:** the work is purely backend/architectural with no user-facing surface.
 - **Card:** fill the spike card (P11) first, with type "prototype".
@@ -290,7 +290,7 @@ Commit only the winning variant to the codebase, as a reference for later implem
 discard the rest.
 ```
 
-### P10 - External-dependency research spike (v1.0)
+### P10 - External-dependency research spike (v1.1)
 
 - **Use when:** implementing a task that integrates an unfamiliar or complex external API/dependency (Phase 5 - Development, extends `docs/strategy/roadmap.md` Phase 5 Activity 3's existing "research spikes" task-type mention). **Not when:** the dependency is already well-understood or thoroughly documented - skip straight to implementation.
 - **Card:** fill the spike card (P11) first, with type "study" or "proof of concept"; the conclusion goes where the card says.

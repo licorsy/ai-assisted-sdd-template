@@ -43,7 +43,7 @@ Before closing a significant phase, load `agents/phase-reviewer.md` directly for
 
 ## Project memory
 
-A fact lives where its kind says, and each place has one curator; do not copy between them. Semantic facts about the project (what it is, who it serves, its limits) live in `docs/prd.md` and `docs/context/`. Episodic records (what happened and why) live in the ADRs in `docs/adr/`, the gate log in `docs/status.md`, `docs/handoff.md` for the last session, and git history. Procedural rules (how to work) live in `agents/`, the skills in `.claude/skills/` and the governance document. The `session-close` skill overwrites `docs/handoff.md` and proposes memory updates for the human to accept. Git and Markdown are the only memory store.
+A fact lives where its kind says, and each place has one curator; do not copy between them. Semantic facts about the project (what it is, who it serves, its limits) live in `docs/prd.md`; raw client inputs in `docs/context/` are read, never rewritten. Episodic records (what happened and why) live in the ADRs in `docs/adr/`, the gate log in `docs/status.md`, `docs/handoff.md` for the last session, and git history. Procedural rules (how to work) live in `agents/`, the skills in `.claude/skills/` and the governance document. At session close, follow `.claude/skills/session-close/SKILL.md` (in Claude Code, the `session-close` skill): it overwrites `docs/handoff.md` and proposes memory updates for the human to accept. Git and Markdown are the only memory store.
 
 ## Git operations
 

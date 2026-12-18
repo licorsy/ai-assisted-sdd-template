@@ -15,7 +15,7 @@ related: [roadmap, go-to-market, discovery-kit]
 
 # Value-proposition method
 
-Phase 1 Activity 12 asks for the initial value proposition. This is how to produce one that survives contact with a buyer. Most products fail because the problem is not painful enough to beat the customer's habit, not because the build was poor (Michael Skok, Harvard Innovation Labs value-proposition lecture, known here through a human-made summary, not watched by the agent). The result goes into the PRD's value-proposition section. `docs/strategy/go-to-market.md` later sharpens it into a positioning statement and assumes this work was done.
+Phase 1 Activity 12 asks for the initial value proposition. This is how to produce one that survives contact with a buyer. The lecture's claim is that products fail mostly because the problem is not painful enough to beat the customer's habit, not because the build was poor (Michael Skok, Harvard Innovation Labs value-proposition lecture, known here through a human-made summary, not watched by the agent). The result goes into the PRD's value-proposition section. `docs/strategy/go-to-market.md` later sharpens it into a positioning statement and assumes this work was done.
 
 ## 1. Minimum viable segment
 
@@ -40,10 +40,10 @@ Write the situation before and after in one sentence each. Then compare the gain
 
 ## 4. Whole product
 
-List what the value needs from outside the product (a payment terminal, invoicing, connectivity, a person who does a step by hand). Put the list next to the build-vs-buy verdict of Activity 10: a missing dependency can make a correct verdict useless.
+List what the value needs from outside the product (a payment terminal, invoicing, connectivity, a person who does a step by hand). Keep the list in the PRD's value-proposition section and link to it from the Activity 10 verdict in `build-vs-buy.md`: a missing external dependency can make an otherwise sound verdict useless.
 
 ## What this changes in the template
 
 - Phase 1 Activity 12 points here.
-- Phase 1's Done criteria require each U to cite evidence.
+- Phase 1's Done criteria require every U the PRD claims to cite evidence; a U without evidence is marked open, not claimed.
 - The PRD's value-proposition section holds the result, and `go-to-market.md` cites this file.

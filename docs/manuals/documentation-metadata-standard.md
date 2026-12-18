@@ -17,7 +17,7 @@ related: [operation-manual, roadmap, example-adr-0001-documentation-and-governan
 
 Changelog of this document:
 
-- v1.38: `docs/references/` also holds the value-proposition method, the data and ML track and the template-sync reference; `docs/handoff.md` is a status-artifact written by the `session-close` skill; `.template-ownership.json` lists template-owned, project-owned and shared paths (prompts 040-044).
+- v1.38: `docs/references/` also holds the value-proposition method, the data and ML track and and the template-sync reference (prompts 040, 042 and 044).
 - v1.37: `docs/references/` also holds the `discovery-kit/` method files, and `docs/context/` (raw client inputs, created by `/template-init` on request) is outside the frontmatter scope and skipped by the link check (prompt 039).
 - v1.35: drift fixes from the documentation reviews (issue #109).
 - Older entries: see `git log --follow` on this file.

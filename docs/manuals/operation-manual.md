@@ -176,7 +176,7 @@ Practice rules for the pipeline above:
 
 **When not to use the SDD pipeline.** SDD is not a silver bullet; its discipline has a real learning and token cost, and below a certain size the ceremony outweighs the drift it prevents. Use the standard lightweight process instead for:
 
-- **Throwaway spikes and prototypes** - exploration whose output is knowledge, not code to keep. Each starts from the spike card and trigger of P11 (`docs/manuals/prompt-engineering-guide.md`, Section 12), with a timebox and a quit criterion the human writes first. If a prototype may graduate, that is the roadmap's fast-track path (`docs/strategy/roadmap.md`, section 4): build first, then back-fill the spec - not skip it forever.
+- **Throwaway spikes and prototypes** - exploration whose output is knowledge, not code to keep. Each starts from the spike card and trigger of P11 (`docs/manuals/prompt-engineering-guide.md`, Section 9; trigger table in Section 12), with a timebox and a quit criterion the human writes first. If a prototype may graduate, that is the roadmap's fast-track path (`docs/strategy/roadmap.md`, section 4): build first, then back-fill the spec - not skip it forever.
 - **Small one-off scripts** - short, single-use utilities (on the order of a hundred lines) with no maintenance future.
 - **Urgent production hotfixes** - restore service through the normal emergency process, then back-fill spec and docs once stable; blocking a fire on `/speckit-specify` helps no one.
 

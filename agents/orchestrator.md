@@ -39,7 +39,7 @@ Use these files as source of truth and living memory:
 - `README.md` (the project entry point)
 - `/docs/prd.md`, `/docs/delivery-plan.md` and `/docs/architecture.md`
 - `/docs/status.md`
-- `/docs/handoff.md` (what the last session left: read it first when it exists; the `session-close` skill writes it)
+- `/docs/handoff.md` (what the last session left: read it before `docs/STATE.md` when it exists; the `session-close` skill writes it)
 - `docs/STATE.md` (the generated consolidated snapshot; read this first for "where are we?" - `docs/manuals/operation-manual.md`, Step 13)
 - `/docs/governance.md`
 - `CHANGELOG.md`

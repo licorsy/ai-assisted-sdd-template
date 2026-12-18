@@ -35,15 +35,15 @@ Chosen: **a `template` remote and a path-scoped checkout of the template-owned p
 | copier or cruft | Low | Low | Becomes a template engine: `copier.yml`, Jinja placeholders in a working repository, a second source of truth |
 | **Path-scoped checkout (chosen)** | Low | None on project-owned paths; shared files by hand | Nothing: one JSON file |
 
-Tested on a scratch repository: the loop below copied the 17 template-owned paths that exist at the ref, and a project-owned `docs/status.md` stayed unchanged.
+Tested on a scratch repository against the template's `develop` of 2026-12-17: the loop copied the 17 template-owned paths that existed there, and a project-owned `docs/status.md` stayed unchanged. The merge and copier rows are reasoned from how each tool works, not measured.
 
 1. Add the remote once: `git remote add template <template repository URL>`
 2. `git fetch template --tags`
-3. Read the recorded version in `docs/status.md` and see what changed: `git diff --name-status <recorded version tag> template/main`, looking only at template-owned paths.
-4. On a branch, copy the template-owned paths that exist at the new ref:
+3. Read the recorded version in `docs/status.md` (a tag such as `v1.8.0`; the file may say `unknown`, then compare with the project's own copy) and see what changed: `git diff --name-status <recorded version tag> template/main`, looking only at template-owned paths.
+4. On a branch, copy the template-owned paths that exist at the new ref. The list is read from the template's copy of the file, so a project that predates it, or a path added later, still comes through:
 
 ```text
-python3 -c "import json;print('\n'.join(json.load(open('.template-ownership.json'))['template_owned']))" |
+git show template/main:.template-ownership.json | python3 -c "import json,sys;print('\n'.join(json.load(sys.stdin)['template_owned']))" |
 while read -r p; do git cat-file -e "template/main:${p%/}" 2>/dev/null && git checkout template/main -- "$p"; done
 ```
 

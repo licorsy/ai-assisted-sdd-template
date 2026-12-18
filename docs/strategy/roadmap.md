@@ -273,7 +273,7 @@ Transform a raw problem, or an existing system's actual behavior, into a validat
 - If commercial: `market.md` compares at least 3 existing solutions, with dated sources.
 - When the verdict is B or C: existing skills, agents, and libraries researched and recorded in `/docs/references/build-vs-buy.md`.
 - Verdict (A to F) recorded in `/docs/references/build-vs-buy.md` (Activity 10).
-- Each of the four Us in the PRD's value-proposition section cites evidence (an interview, a measurement or a dated source), not opinion (Activity 12).
+- Every U that the PRD's value-proposition section claims cites evidence (an interview, a measurement or a dated source), not opinion; a U without evidence is marked open (Activity 12).
 - When 10b applies: each data source has its five-point record (`docs/references/data-and-ml-track.md`).
 - When the verdict is B or C: SDD tooling decision recorded as an ADR. With D, E or F, the closure is recorded instead (Activity 10).
 - PRD sign-off recorded in `status.md`: who, date, and PRD version.
