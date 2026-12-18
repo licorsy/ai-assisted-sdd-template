@@ -17,7 +17,7 @@ related: [roadmap, operation-manual, role-operating-guide]
 
 Changelog of this document:
 
-- v1.9: one map of scope units (epic, feature, story, task) and of the words for a unit of work or time: round, slice, sprint, milestone, release cycle, increment and iteration (roadmap v3.48, issue #148).
+- v1.9: one map of scope units (epic, feature, story, task) and of the words for a unit of work or time: round, slice, sprint, milestone, release cycle, increment and iteration (roadmap v3.49, issue #148).
 - v1.7: new section "Evidence at a gate": finding card, gate summary, gate log, metric definition card, input and output metric (roadmap v3.39, issue #110).
 - v1.6: the Definition of Done is one project-level bar in `governance.md`, acceptance criteria stay per story in `spec.md`, and the Definition of Ready is named (roadmap v3.38, issue #73).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
