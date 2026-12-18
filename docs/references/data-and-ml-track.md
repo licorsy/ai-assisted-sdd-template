@@ -49,7 +49,7 @@ Before personal data reaches a model, a deterministic step removes or replaces t
 - **Anonymization** removes the link to the person for good. Under many privacy laws (the GDPR and the Brazilian LGPD, for example), data that cannot reasonably be traced back to a person falls outside personal data, with local exceptions such as profiling; check the law that applies.
 - **Pseudonymization** replaces the identifier with a code and keeps the key apart. The data is still personal data; the key lives outside version control (`secrets/`).
 
-Choose which one applies per source and record it in the data dictionary. Whether a privacy law or a sector rule applies at all, and what reopens the question when it does not, is the compliance check of roadmap Phase 1 Activity 10c, recorded in the PRD; this step is how personal data is handled once it does.
+Choose which one applies per source and record it in the data dictionary. Whether a privacy law or a sector rule applies at all, and what reopens the question when it does not, is the compliance check of roadmap Phase 1 Activity 10c, recorded in the PRD; this step is how personal data is anonymized or pseudonymized before it reaches a model, whatever that check found.
 
 ## 5. Model acceptance
 

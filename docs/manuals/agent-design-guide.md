@@ -60,11 +60,11 @@ Below "workflow" sits a tier lighter still: a declarative `*.opt-in.md` file nam
 
 ### 2.2 Which container: subagent, skill or plugin
 
-Once the job is an agent or a procedure, choose where it runs. The text that says what it does stays tool-neutral in `agents/`; the container is a thin Claude Code wrapper over it.
+Once the job is an agent or a procedure, choose where it runs. For the template's tool-neutral agents, the text that says what they do stays in `agents/` and the container is a thin Claude Code wrapper over it; a Claude Code-only procedure, such as `session-close`, lives directly in `.claude/skills/`.
 
 | Use a | When the job | Example in this template |
 | --- | --- | --- |
-| **Subagent** (`.claude/agents/`) | needs a fresh context, so the reasoning that made an artifact is not the one that grades it, or must run with read-only tools | `orchestrator-reviewer`, `adversarial-reviewer` and `doc-consistency-reviewer` (independent and read-only); `tool-hunter` (long searches kept out of the main context) |
+| **Subagent** (`.claude/agents/`) | needs a fresh context, so the reasoning that made an artifact is not the one that grades it or a long search stays out of the main context, or must run with read-only tools | `orchestrator-reviewer`, `adversarial-reviewer` and `doc-consistency-reviewer` (independent and read-only); `tool-hunter` (long searches kept out of the main context) |
 | **Skill** (`.claude/skills/`) | is a procedure or a standard applied in the main context, loaded only when it is needed | `session-close`; `/orchestrator` and `/template-init` are commands in `.claude/commands/`, the older form of the same thing, because they drive the conversation the human is in |
 | **Plugin** | must reach many repositories as the same version, without copies that drift | none shipped here; the `licorsy` governance plugins (Git governance, document governance) are the model |
 
@@ -92,16 +92,16 @@ Before building an agent, fill five questions and one limit. A question that has
 5. **Handoff:** which person receives the output, and what that person decides.
 6. **Must not:** what it never does, even when asked.
 
-The template's agents, filled as the worked example:
+The template's agents, filled as the worked example (the file in `agents/`, then its Claude Code wrapper):
 
 | Agent | Trigger | Input | Action | Output | Handoff | Must not |
 | --- | --- | --- | --- | --- | --- | --- |
-| `orchestrator` | The human starts a session (`/orchestrator`) | `docs/status.md`, `docs/handoff.md`, the roadmap | Runs the current phase's activities in order | Phase artifacts and a gate brief | The human approves each phase transition | Cross a gate without the approval |
-| `init` | `/template-init` in a new or adopted repository | The repository's files | Scaffolds only the missing Phase 0 artifacts | Files and a created, skipped and human-actions report | The human confirms the starting condition and the plan | Overwrite a file, install anything or run git |
-| `phase-reviewer` | Before closing a phase whose Validation note requires it | The roadmap and the phase's artifacts | Checks the artifacts against the phase's own bar | A findings report | The human decides the gate | Edit a file |
-| `adversarial` | Before a design locks in (Phase 3) | One spec or plan | Attacks its assumptions | Findings with proposed before and after edits | The human applies or rejects each edit | Apply an edit |
-| `doc-consistency` | On demand, or once per cycle close | The living-document set, by directed search | Finds drift between documents | A findings report | The human chooses the fixes | Edit a file |
-| `tool-discovery` | A concrete, current need for a tool or a library | The need and the catalog or `build-vs-buy.md` | Searches for vetted options | Catalog or `build-vs-buy.md` entries | The human chooses what to adopt | Claim freshness or a rating it has not checked |
+| `orchestrator` (`/orchestrator`) | The human starts a session (`/orchestrator`) | `docs/status.md`, `docs/handoff.md`, the roadmap | Runs the current phase's activities in order | Phase artifacts and a gate brief | The human approves each phase transition | Cross a gate without the approval |
+| `init` (`/template-init`) | `/template-init` in a new or adopted repository | The repository's files | Scaffolds only the missing Phase 0 artifacts | Files and a created, skipped and human-actions report | The human confirms the starting condition and the plan | Overwrite a file, install anything, fetch from a remote or apply the Git-governance setup |
+| `phase-reviewer` (`orchestrator-reviewer`) | Before closing a phase whose Validation note requires it | The roadmap and the phase's artifacts | Checks the artifacts against the phase's own bar | A findings report | The human decides the gate | Edit a file |
+| `adversarial` (`adversarial-reviewer`) | Before a design locks in (Phase 3) | One spec or plan | Attacks its assumptions | Findings with proposed before and after edits | The human applies or rejects each edit | Apply an edit |
+| `doc-consistency` (`doc-consistency-reviewer`) | On demand, or once per cycle close | The living-document set, by directed search | Finds drift between documents | A findings report | The human chooses the fixes | Edit a file |
+| `tool-discovery` (`tool-hunter`) | A concrete, current need for a tool or a library | The need and the catalog or `build-vs-buy.md` | Searches for vetted options | Catalog or `build-vs-buy.md` entries | The human chooses what to adopt | Claim freshness or a rating it has not checked |
 
 ## 4. Testing an agent
 
