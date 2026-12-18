@@ -3,7 +3,7 @@ title: "Operation Manual - Integrating Instructions Documents"
 doc_type: instruction
 description: "Operational guide for an AI-assisted software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.70"
+version: "3.73"
 created: 2024-07-04
 updated: 2026-12-18
 language: en
@@ -17,9 +17,9 @@ related: [orchestrator, roadmap, phase-reviewer, adversarial, doc-consistency, i
 
 Changelog of this document:
 
-- v3.70: throwaway spikes start from the spike card of P11 (`docs/manuals/prompt-engineering-guide.md`, issue #131).
-- v3.69: the CI table lists the context-budget check of `AGENTS.md` and `CLAUDE.md` (issue #132).
-- v3.68: the CI table says which secret-scan job runs for which owner, and that dependency review runs only for `licorsy` (issue #116).
+- v3.73: Step 14 cites the order of the review gates on one pull request, which the roadmap's Phase 6 owns; Step 16a adds a third pattern, reviewers comment and one fixer applies (issue #129, prompt 050).
+- v3.72: Spec Kit pinned at v1.5.1 (verified 2026-12-18); `/speckit-plan` runs once per feature, in Phase 3, and again in Phase 4 only when the spec changed; `/speckit-checklist` is described as optional; Step 15 lists `check-phase-io.js` (issue #148, prompt 047).
+- v3.71: `/speckit-clarify` runs in Phase 3, before the first plan, as Spec Kit expects; Phase 4 re-runs it only for a new ambiguity (issue #109).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -76,19 +76,19 @@ Use the integrated terminal in the current repository environment.
 # Prerequisites: Python 3.11+, Git, and uv available in the environment
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Install the Specify CLI pinned to a release tag (verified v1.4.3 on 2026-11-19)
-uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.3
+# Install the Specify CLI pinned to a release tag (v1.5.1, verified 2026-12-18)
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.5.1
 specify version
 
 # Initialize Spec Kit in the existing repository
 specify init --here --integration claude --script sh
 ```
 
-**Pin the tag; never install from the bare Git URL.** `uvx --from git+https://github.com/github/spec-kit.git` installs whatever Spec Kit's `main` holds that day: a project generated on 2026-11-04 got `1.3.1.dev0`, a development build. Spec Kit's own [installation guide](https://github.com/github/spec-kit/blob/v1.4.3/docs/installation.md) recommends installing from source pinned to a release tag. Spec Kit releases often (eight between 2026-11-03 and 2026-11-19), so check the [latest release](https://github.com/github/spec-kit/releases) on the day you install and write the tag you used into `/docs/status.md`.
+**Pin the tag; never install from the bare Git URL.** `uvx --from git+https://github.com/github/spec-kit.git` installs whatever Spec Kit's `main` holds that day: a project generated on 2026-11-04 got `1.3.1.dev0`, a development build. Spec Kit's own [installation guide](https://github.com/github/spec-kit/blob/v1.5.1/docs/installation.md) recommends installing from source pinned to a release tag. Spec Kit releases often (eight between 2026-11-03 and 2026-11-19), so check the [latest release](https://github.com/github/spec-kit/releases) on the day you install and write the tag you used into `/docs/status.md`.
 
 `--here` keeps the repository structure intact and initializes the tooling inside the current project instead of creating a nested workspace. On a repository that already has code, Spec Kit documents `specify init --here --force --integration <agent>`: `--force` skips the non-empty-directory confirmation.
 
-**Upgrading a pinned install.** Re-run the install with the new tag and `--force` (`uv tool install --force specify-cli --from git+https://github.com/github/spec-kit.git@vX.Y.Z`), then refresh the project's files with `specify integration upgrade <agent>` (and `specify extension update`, if extensions are installed), per Spec Kit's [upgrade guide](https://github.com/github/spec-kit/blob/v1.4.3/docs/upgrade.md). `specify self check` reports whether a newer release exists without changing anything.
+**Upgrading a pinned install.** Re-run the install with the new tag and `--force` (`uv tool install --force specify-cli --from git+https://github.com/github/spec-kit.git@vX.Y.Z`), then refresh the project's files with `specify integration upgrade <agent>` (and `specify extension update`, if extensions are installed), per Spec Kit's [upgrade guide](https://github.com/github/spec-kit/blob/v1.5.1/docs/upgrade.md). `specify self check` reports whether a newer release exists without changing anything. At v1.5.1, `specify init --here --integration claude` writes the nine core skills (constitution, specify, clarify, plan, tasks, analyze, checklist, implement, converge) under `.claude/skills/speckit-<command>/`.
 
 ## Step 2 - Choose the agent at startup and change later
 
@@ -100,7 +100,7 @@ specify init --here --integration copilot --script sh
 specify init --here --integration gemini --script sh
 ```
 
-Current Spec Kit rejects the older `--ai` flag (`No such option: --ai`); `--integration` replaced it. The Claude integration installs the Spec Kit commands as skills under `.claude/skills/speckit-<command>/`, invoked as `/speckit-<command>` (for example `/speckit-specify`); this manual writes every command that way. Other integrations invoke them differently: see Spec Kit's [per-integration pages](https://github.com/github/spec-kit/tree/v1.4.3/docs/integrations).
+Current Spec Kit rejects the older `--ai` flag (`No such option: --ai`); `--integration` replaced it. The Claude integration installs the Spec Kit commands as skills under `.claude/skills/speckit-<command>/`, invoked as `/speckit-<command>` (for example `/speckit-specify`); this manual writes every command that way. Other integrations invoke them differently: see Spec Kit's [per-integration pages](https://github.com/github/spec-kit/tree/v1.5.1/docs/integrations).
 
 **Optional for Claude Code: user-invocable core skills.** The plain commands above are the baseline. Every Spec Kit skill is model-invocable by default, so each description sits in the session's skill listing whether or not it is used. `specify init --here --integration claude --script sh --integration-options="--no-model-invocation"` keeps the core skills invocable only by the human typing `/speckit-<command>`. Spec Kit's caveat: extension skills stay model-invocable, because mandatory extension hooks rely on the model invoking them; if an installed extension's mandatory hook runs a core command, leave this option off. With it on, the agent can no longer run `/speckit-<command>` itself, so the human types each one; that fits the full-gate interaction mode and trades against an orchestrator session driving the commands.
 
@@ -139,8 +139,8 @@ The lifecycle below is the operational default for the full path. Shortened and 
 | Phase 0 - Foundation | Establish document foundation, governance, and starting-condition choice | Manual setup |
 | Phase 1 - Discovery | Clarify the problem and validate direction | Document work and research |
 | Phase 2 - Planning | Turn validated intent into an executable plan | Document work and planning |
-| Phase 3 - Designing | Formalize architecture and policy guardrails, producing an initial technical plan | `/speckit-constitution`, `/speckit-specify`, `/speckit-plan` (first pass) |
-| Phase 4 - Decomposition | Resolve ambiguity, refine the plan, then break it into atomic, cross-checked work items | `/speckit-clarify`, `/speckit-plan` (refined), `/speckit-tasks`, `/speckit-analyze` |
+| Phase 3 - Designing | Formalize architecture and policy guardrails once per project, then specify, clarify, review and plan each feature | `/speckit-constitution`, then per feature `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, optionally `/speckit-checklist` |
+| Phase 4 - Decomposition | Break the feature's spec and plan into atomic, cross-checked work items | `/speckit-tasks`, `/speckit-analyze`; `/speckit-plan` and `/speckit-clarify` again only when the spec changed or a new ambiguity appears |
 | Phase 5 - Development | Implement one task at a time with validation, then converge | `/speckit-implement`, `/speckit-converge` |
 | Phase 6 - Testing | Validate behavior and close defects | Test execution and review |
 | Phase 7 - Deployment | Integrate safely and update records | Merge, release, and verification |
@@ -161,7 +161,7 @@ The command order stays consistent across compatible agents:
 7. `/speckit-implement` - execute tasks with validation.
 8. `/speckit-converge` - compare the code against the spec, plan, and tasks and append any unbuilt work as new tasks; run `/speckit-implement` again and repeat until it reports `Converged`.
 
-`/speckit-plan` runs twice in the roadmap's own phase breakdown: an initial pass in Phase 3, before `/speckit-clarify`, and a refined pass in Phase 4, after it (`docs/strategy/roadmap.md`, Phase 3 Activity 12 and Phase 4 Activities 1-2; see Step 4's table for which phase runs which pass). This list shows the full command set once, in dependency order, not a literal one-command-per-phase mapping.
+The order above is Spec Kit's own: its `/speckit-clarify` template says the clarification is completed before the plan. `/speckit-plan` runs once per feature in the roadmap's phase breakdown, in Phase 3, after `/speckit-clarify` and the human review of the spec (`docs/strategy/roadmap.md`, Phase 3 Activities 11a, 11b and 12); Phase 4 re-runs it, and `/speckit-clarify`, only when the spec changed or a new ambiguity appeared (Phase 4 Activities 1-2; see Step 4's table). `/speckit-checklist`, the ninth core command at v1.5.1, is optional: it writes a requirements-quality checklist for the feature after the plan (Phase 3 Activity 12a). This list shows the full command set once, in dependency order, not a literal one-command-per-phase mapping.
 
 Use only one primary command at a time. Do not jump ahead if the current artifact is incomplete.
 
@@ -332,6 +332,8 @@ Layered validation model:
    Project-defined reviewers - any subagent a specific project adds beyond `adversarial-reviewer` and `orchestrator-reviewer` - follow this same discipline: an explicit trigger and a stated cadence, recorded where the project defines the reviewer, never "run it when it comes up."
 7. **Document-set consistency review** - not gated to a phase transition like layers 1-6 above; runs on demand, or once per cycle close (`docs/strategy/roadmap.md`, Phase 8 - Maintenance), not once per phase. Most phases touch only a narrow slice of the document set, and running a full-corpus pass every phase would be costly and largely redundant with what layer 3 already checks per phase. Run `agents/doc-consistency.md`; in Claude Code, this is the `doc-consistency-reviewer` subagent (`.claude/agents/doc-consistency-reviewer.md`). It searches directedly - cross-references, frontmatter `related:` fields - rather than reading every document in full, and reports only; it never applies fixes itself.
 
+When several review gates run on the same pull request, they follow the fixed order that `docs/strategy/roadmap.md`, Phase 6, owns; the order is not restated here.
+
 Rule of thumb: the harder a decision is to reverse, the more of these layers should run before moving on. A wording fix in a reference document only needs the self-check. A production deployment needs all seven; layer 7 runs on its own cycle-close cadence rather than at each transition.
 
 **Reading this model as a loop.** "Loop engineering" - a term for designing the system that runs an AI agent through a repeated cycle (act, verify, decide, repeat) rather than a manual prompt at each step (Gergely Orosz's newsletter, June 2026) - describes what the seven layers above already are, at a coarser grain: a business process of phases and release cycles, not a single coding task. This is a reformulation of the existing model, not a new rule. The mechanical gates plus `adversarial-reviewer` plus `orchestrator-reviewer` are the layered verifiers; "human approval required before every phase transition" (operating rule 7, `agents/orchestrator.md`) is the stop rule. A sharp illustration of loop engineering's "the human still owns the goal and the judgment": separating the *decision* to merge a pull request (stays with a human, always) from the *mechanical act* of merging (may be delegated to an agent, but only after explicit, PR-specific approval - a general "proceed" does not count) is exactly the shape operating rule 7 already takes here; a project generated from this template can record the same separation as its own ADR if it wants a dedicated decision record for it.
@@ -366,6 +368,7 @@ Use the tool that matches the activity; do not default to freeform generation wh
 | Keeping CODEOWNERS' protected paths in sync with `doc-scope.js`'s `PROCESS_DIRS` | `.github/scripts/check-scope-consistency.js` + `.github/workflows/scope-consistency-check.yml` (prompt-088) | Makes "which directories are living documents" single-sourced in `.github/scripts/doc-scope.js`; `.docgov.config.js` now `require()`s `CATEGORY_DIRS`/`SCOPE_FILES` directly (not `PROCESS_DIRS`, which only CODEOWNERS uses), so CODEOWNERS — the one file that can't literally import anything — is the only remaining target this check needs to compare |
 | Verifying the repository's own governance scripts (every module under `.github/scripts/`) | `.github/workflows/governance-scripts-tests.yml`, Node's built-in `node:test` runner (prompt-024, archived private-repo sequence) | Catches a regression in the enforcement scripts themselves, which would otherwise let CI silently pass while the rule it exists to check is broken |
 | Answering "where are we?" without a directory sweep | Generated `docs/STATE.md` (`.github/scripts/generate-state.js`, staleness-checked by `.github/workflows/state-staleness-check.yml`, prompt-034, archived private-repo sequence) | One deterministic consolidated read of every `CATEGORY_DIRS` document's status/version/freshness, sourced from `doc-scope.js`'s `ROOT_FILES` for root files; excludes `docs/prompts/` regardless of status (kept lean - `docs/prompts/PROMPT-INDEX.md` is that directory's own status index) and excludes `README.md`/`CLAUDE.md`/`AGENTS.md` (not in `ROOT_FILES`, which is a narrower, generator-specific subset of the full root-entry-point set — see `doc-scope.js`'s own header comment) |
+| Keeping every roadmap phase Input produced by an earlier phase | `.github/scripts/check-phase-io.js` (`docs/prompts/047-roadmap-coherence.md`) | Builds the matrix of artifacts by phase from the roadmap and fails on an Input no earlier phase lists as an output; it runs through its own test under `node --test .github/scripts/*.test.js`, and `--matrix` prints the table |
 | Keeping `AGENTS.md` and `CLAUDE.md` inside their context budget | `.github/scripts/check-context-budget.js` + `.github/workflows/context-budget-check.yml` (`docs/prompts/034-context-budget.md`) | Both files load in every session: the check fails a pull request above 200 lines or 25 KB and warns above 100 lines |
 | Keeping `CLAUDE.md`/`AGENTS.md` rule restatements from drifting | `.github/scripts/check-adapter-sync.js` + `.github/workflows/adapter-sync-check.yml`, HTML-comment sync markers in both adapters (prompt-035, archived private-repo sequence) | Mechanically enforces this manual's own "avoid split-brain documentation" rule for the intentionally duplicated adapter blocks |
 | Keeping a `.claude/agents/`/`.claude/commands/` adapter's operating rules from becoming a second source of truth | `.github/scripts/check-adapter-rules.js` + `.github/workflows/adapter-rules-check.yml` (prompt-098, archived private-repo sequence) | Catches the recurring "operating rule stated only in an adapter, never its canonical `agents/*.md` prompt" defect mechanically instead of relying on a `doc-consistency-reviewer` pass to catch each new instance by hand |
@@ -407,10 +410,11 @@ These are starting defaults, not hard rules. Re-evaluate them as model families 
 
 ### Step 16a - Delegation and parallel dispatch
 
-Two patterns cut cost and wall-clock time without weakening the gates:
+Three patterns cut cost and wall-clock time without weakening the gates:
 
 1. **Orchestrator/writer delegation.** The session's reasoning-tier model plans, decides, and reviews. Long-form drafting - documents, boilerplate code, repetitive transformations - may be delegated to a mid-tier subagent, whose output the reasoning-tier model reviews before it lands in the repository. Never delegate decisions, phase-gate judgments, or hard-to-reverse content. Be precise about why this works: the mid-tier model is *cheaper per output token*, not smarter; circulating cost/quality figures for this pattern are unverified marketing-shaped numbers - adopt the pattern, measure your own costs.
 2. **Parallel dispatch of independent tasks.** Tasks inside one phase may run as parallel subagents only when they share no files or state and have no ordering dependency between them - for example, Phase 1 research streams over different questions, or independent Phase 5 tasks touching disjoint modules. The orchestrating session consolidates the results before the phase gate. Phase gates themselves always run sequentially; parallelism never spans a gate (operating rule: one phase at a time).
+3. **Reviewers comment, one fixer applies.** When several reviewers run in parallel on the same change, each one only comments; a single fixer reads every comment and applies the changes in one pass. Reviewers that each push their own fix touch the same files and produce merge conflicts, which breaks the "no shared files" rule of pattern 2. Use it whenever two or more reviewers can comment on the same files. A reviewer running alone may apply its own findings only when its role allows edits; the template's reviewers are read-only.
 
 **Why small tasks, restated with a concrete mechanism.** A YouTube walkthrough of `mattpocock/skills` (triaged in prompt `085`, archived private-repo sequence, not a citable path in this repository) names a "smart zone" - roughly the first ~140k tokens of a context window, before attention degrades and output quality drops - as the reason to size a unit of work to fit inside one agent session. This reinforces, rather than replaces, the walking-skeleton rule already in place (`docs/strategy/roadmap.md`, Phase 4): a task sized to fit one context window is also a task small enough to review, roll back, and reason about cleanly.
 
