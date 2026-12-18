@@ -3,7 +3,7 @@ title: "Documentation Metadata Standard"
 doc_type: instruction
 description: "Defines the mandatory YAML frontmatter schema for every Markdown documentation file and roadmap-generated artifact in this repository, and the rule for applying it whenever such a file is created or materially updated."
 status: active
-version: "1.38"
+version: "1.39"
 created: 2026-07-07
 updated: 2026-12-18
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap, example-adr-0001-documentation-and-governan
 
 Changelog of this document:
 
+- v1.39: `docs/references/` also holds the document layout standard (prompt 045).
 - v1.38: `docs/references/` also holds the value-proposition method, the data and ML track and and the template-sync reference (prompts 040, 042 and 044).
 - v1.37: `docs/references/` also holds the `discovery-kit/` method files, and `docs/context/` (raw client inputs, created by `/template-init` on request) is outside the frontmatter scope and skipped by the link check (prompt 039).
-- v1.35: drift fixes from the documentation reviews (issue #109).
 - Older entries: see `git log --follow` on this file.
 
 ---
@@ -36,7 +36,7 @@ Applies to:
 - `docs/business/` — business artifacts the roadmap generates, such as `market.md`.
 - `docs/adr/` — this template's real ADRs (`0002`-`0005`).
 - `docs/visuals/` — the template visual overview.
-- `docs/references/` — this template's own reference material for adopters: token-economy decisions, the unvetted tools-ecosystem shortlist, the missing-data vocabulary, the value-proposition method, the data and ML track, the template-sync reference, the `discovery-kit/` method files for client engagements (`docs/context/`, created on request, is outside the frontmatter scope except its own `README.md`, and the link check skips every directory named `context`), and the `infra-templates/`, `telemetry-template/`, and `gate-verification-template/` READMEs (nested one level deep; the lint walks recursively).
+- `docs/references/` — this template's own reference material for adopters: token-economy decisions, the unvetted tools-ecosystem shortlist, the missing-data vocabulary, the value-proposition method, the data and ML track, the template-sync reference, the document layout standard, the `discovery-kit/` method files for client engagements (`docs/context/`, created on request, is outside the frontmatter scope except its own `README.md`, and the link check skips every directory named `context`), and the `infra-templates/`, `telemetry-template/`, and `gate-verification-template/` READMEs (nested one level deep; the lint walks recursively).
 - `docs/prompts/` — this repository's change-as-prompt records, kept flat (see Section 4.1): `draft`/`active` prompts describe changes in flight, `archived`/`deprecated` ones are frozen historical record; plus the blank prompt template and `docs/prompts/PROMPT-INDEX.md`, the id/status/purpose index over them (`doc_type: status-artifact`, Section 4).
 - `docs/reports/` — external improvement reports and `docs/reports/PROPOSAL-TRACKING.md`, the status index tracking every proposal each report contains.
 - Any Markdown artifact the roadmap generates elsewhere under `docs/` (e.g. `docs/business/`) or under `specs/` or `.specify/` during Phases 0-8 (see Section 7) — this is a *different* project's own generated content, coexisting under the same `docs/` root as this template's own `manuals/`/`prompts/` once the roadmap actually runs; see the reorg's own note in `docs/manuals/operation-manual.md`'s "Important note for this repository."
