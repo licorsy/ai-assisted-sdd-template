@@ -3,7 +3,7 @@ title: "Operation Manual - Integrating Instructions Documents"
 doc_type: instruction
 description: "Operational guide for an AI-assisted software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.70"
+version: "3.71"
 created: 2024-07-04
 updated: 2026-12-18
 language: en
@@ -17,9 +17,9 @@ related: [orchestrator, roadmap, phase-reviewer, adversarial, doc-consistency, i
 
 Changelog of this document:
 
+- v3.71: `/speckit-clarify` runs in Phase 3, before the first plan, as Spec Kit expects; Phase 4 re-runs it only for a new ambiguity (issue #109).
 - v3.70: throwaway spikes start from the spike card of P11 (`docs/manuals/prompt-engineering-guide.md`, issue #131).
 - v3.69: the CI table lists the context-budget check of `AGENTS.md` and `CLAUDE.md` (issue #132).
-- v3.68: the CI table says which secret-scan job runs for which owner, and that dependency review runs only for `licorsy` (issue #116).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -139,8 +139,8 @@ The lifecycle below is the operational default for the full path. Shortened and 
 | Phase 0 - Foundation | Establish document foundation, governance, and starting-condition choice | Manual setup |
 | Phase 1 - Discovery | Clarify the problem and validate direction | Document work and research |
 | Phase 2 - Planning | Turn validated intent into an executable plan | Document work and planning |
-| Phase 3 - Designing | Formalize architecture and policy guardrails, producing an initial technical plan | `/speckit-constitution`, `/speckit-specify`, `/speckit-plan` (first pass) |
-| Phase 4 - Decomposition | Resolve ambiguity, refine the plan, then break it into atomic, cross-checked work items | `/speckit-clarify`, `/speckit-plan` (refined), `/speckit-tasks`, `/speckit-analyze` |
+| Phase 3 - Designing | Formalize architecture and policy guardrails, producing an initial technical plan | `/speckit-constitution`, `/speckit-specify`, `/speckit-clarify`, `/speckit-plan` (first pass) |
+| Phase 4 - Decomposition | Refine the plan, then break it into atomic, cross-checked work items | `/speckit-plan` (refined), `/speckit-tasks`, `/speckit-analyze`; `/speckit-clarify` again only for a new ambiguity |
 | Phase 5 - Development | Implement one task at a time with validation, then converge | `/speckit-implement`, `/speckit-converge` |
 | Phase 6 - Testing | Validate behavior and close defects | Test execution and review |
 | Phase 7 - Deployment | Integrate safely and update records | Merge, release, and verification |
@@ -161,7 +161,7 @@ The command order stays consistent across compatible agents:
 7. `/speckit-implement` - execute tasks with validation.
 8. `/speckit-converge` - compare the code against the spec, plan, and tasks and append any unbuilt work as new tasks; run `/speckit-implement` again and repeat until it reports `Converged`.
 
-`/speckit-plan` runs twice in the roadmap's own phase breakdown: an initial pass in Phase 3, before `/speckit-clarify`, and a refined pass in Phase 4, after it (`docs/strategy/roadmap.md`, Phase 3 Activity 12 and Phase 4 Activities 1-2; see Step 4's table for which phase runs which pass). This list shows the full command set once, in dependency order, not a literal one-command-per-phase mapping.
+The order above is Spec Kit's own: its `/speckit-clarify` template says the clarification is completed before the plan. `/speckit-plan` runs twice in the roadmap's phase breakdown: a first pass in Phase 3, after `/speckit-clarify` (`docs/strategy/roadmap.md`, Phase 3 Activities 11a and 12), and a refined pass in Phase 4, where `/speckit-clarify` runs again only for a new ambiguity (Phase 4 Activities 1-2; see Step 4's table). This list shows the full command set once, in dependency order, not a literal one-command-per-phase mapping.
 
 Use only one primary command at a time. Do not jump ahead if the current artifact is incomplete.
 

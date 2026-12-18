@@ -3,7 +3,7 @@ title: "Business Software Development Roadmap"
 doc_type: instruction
 description: "Guide the creation and evolution of any software product or platform, or the non-software answer a discovery recommends, as a generic and reusable AI multi-agent software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.46"
+version: "3.47"
 created: 2024-07-04
 updated: 2026-12-18
 language: en
@@ -17,9 +17,9 @@ related: [operation-manual, orchestrator, phase-reviewer, go-to-market]
 
 Changelog of this document:
 
+- v3.47: `/speckit-clarify` moves to Phase 3, before the first `/speckit-plan`, as Spec Kit expects (its command template says the clarification is completed before the plan); Phase 4 re-runs it only for a new ambiguity (issue #109).
 - v3.46: Activity 12 has a method (`docs/references/value-proposition-method.md`, issue #130); Activity 10b and the data feature items (`docs/references/data-and-ml-track.md`, issue #77); the spike card (P11, issue #131) is cited from Activities 4 and Phase 5; the Definition of Done has data items (prompts 040-044).
 - v3.45: Phase 1 has non-software verdicts D to F, an intervention ladder, an exit after discovery (section 4.2 rule 4), an engagement frame for client work (Activity 1a) and a non-software approach in every brainstorm; Phase 0 can create `docs/context/` and the untracked data folders (prompt 039, issue #138).
-- v3.43: the seeded Definition of Done carries the Phase 5 caveat on dependency review outside `licorsy` (issue #132).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -376,6 +376,7 @@ Define how the system will be built before implementation starts.
 9. Verify Spec Kit was already initialized during bootstrap (`docs/manuals/operation-manual.md` Steps 1-2). If it was skipped, or this is a brownfield adoption where it never ran, install the Specify CLI pinned to a release tag and run `specify init --here --integration <agent> --script sh` here as a recovery step (Steps 1-2 hold the pinned command) — this is not the primary/expected first appearance of that command.
 10. Run `/speckit-constitution` to generate `.specify/memory/constitution.md`.
 11. Run `/speckit-specify` to generate `specs/[NNN-feature-name]/spec.md` (Spec Kit numbers each feature directory, e.g. `specs/001-checkout/`).
+11a. Run `/speckit-clarify` on the spec, before any plan: it scans for ambiguity and asks the human at most five questions, writing the answers into the spec's `## Clarifications` section (Spec Kit expects this to be completed before `/speckit-plan`). `/speckit-specify` has already resolved its own `[NEEDS CLARIFICATION]` markers with the human, at most three; the clarify scan is a separate, wider pass. When the scan has nothing to ask, record that in one line.
 12. Run `/speckit-plan` to generate the first technical plan (`specs/[NNN-feature-name]/plan.md`), without breaking it into tasks yet.
 
 #### Phase 3 - Generated artifacts
@@ -383,6 +384,7 @@ Define how the system will be built before implementation starts.
 - `.specify/init-options.json` and `.specify/integration.json` - required (Spec Kit's core configuration, written by `specify init`)
 - `.specify/memory/constitution.md` - required
 - `specs/[NNN-feature-name]/spec.md` - required
+- `## Clarifications` section of `specs/[NNN-feature-name]/spec.md` - conditional (`/speckit-clarify` writes the answers into the spec itself; absent when its scan had nothing to ask)
 - `specs/[NNN-feature-name]/plan.md` - required (first pass; Phase 4 refines this same file)
 - `specs/[NNN-feature-name]/data-model.md` and `contracts/` - conditional (the feature has entities or external interfaces; written by `/speckit-plan`; for a data feature it also holds the layers, the data dictionary, the lineage and the synthetic marking of `docs/references/data-and-ml-track.md`, section 2)
 - `## Threat model` section of `plan.md` - conditional (Activity 7a's security trigger)
@@ -404,7 +406,7 @@ Define how the system will be built before implementation starts.
 - `docs/architecture.md` has a C4 context diagram and a C4 container diagram.
 - Code, test, and review conventions are written in the constitution (Activity 7).
 - The stack and the architectural pattern each have an ADR, as does any other decision that would be expensive to reverse.
-- Zero `[NEEDS CLARIFICATION]` markers remain in `spec.md`, so Phase 4 can decompose it without inventing scope. Phase 3 does not generate the tasks themselves; Activity 12 above stops at the first technical plan on purpose, and `/speckit-tasks` runs in Phase 4.
+- Zero `[NEEDS CLARIFICATION]` markers remain in `spec.md` (`/speckit-specify` resolves them with the human before it finishes), and `/speckit-clarify` was completed before the plan, so Phase 4 can decompose the spec without inventing scope. Phase 3 does not generate the tasks themselves; Activity 12 above stops at the first technical plan on purpose, and `/speckit-tasks` runs in Phase 4.
 - The Constitution Check in `plan.md` passes, and any violation is justified in its Complexity Tracking table.
 - If Activity 7a's trigger fired: `plan.md` has its `## Threat model` section.
 
@@ -433,7 +435,7 @@ Turn the SPEC into small, clear, traceable tasks.
 
 #### Phase 4 - Activities
 
-1. Run `/speckit-clarify` to record ambiguities and the human answers that resolve them.
+1. Re-run `/speckit-clarify` only when the human review or the refined plan exposed a new ambiguity in the spec; otherwise record the skip in one line. The first run belongs to Phase 3 (Activity 11a).
 2. Run `/speckit-plan` to produce a rigorous technical plan for implementation.
 3. Run `/speckit-tasks` to generate atomic tasks, and tell it to include a test task for every acceptance scenario: Spec Kit's tasks template marks tests optional ("only if tests requested"), while Phase 5 is test-first by default.
 4. Run `/speckit-analyze` to check the spec, plan, and tasks against each other for gaps, conflicts, and constitution violations before any code is written (mandatory; see `docs/manuals/operation-manual.md`, Step 5a rule 2).
@@ -446,7 +448,6 @@ Turn the SPEC into small, clear, traceable tasks.
 
 #### Phase 4 - Generated artifacts
 
-- `## Clarifications` section of `specs/[NNN-feature-name]/spec.md` - required (`/speckit-clarify` writes the answers into the spec itself)
 - `specs/[NNN-feature-name]/plan.md` (refined) - required
 - `specs/[NNN-feature-name]/tasks.md` - required
 - `CHANGELOG.md` updated - required
