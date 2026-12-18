@@ -2,10 +2,10 @@
 title: "Prompt 039: non-software exit and discovery kit"
 doc_type: prompt
 description: "Closes issue #138 (Phase 1 can only end in software) and adds what a discovery for someone else needs: an engagement frame, a method kit under docs/references/, and optional folders for raw inputs and untracked data created by /template-init."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-18
 language: en
 id: 039-non-software-exit-and-discovery-kit
 tags: [prompt, roadmap, discovery, client-engagement]
