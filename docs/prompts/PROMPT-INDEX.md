@@ -3,7 +3,7 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.56"
+version: "1.57"
 created: 2026-07-31
 updated: 2026-12-18
 language: en
@@ -64,6 +64,7 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `042-data-and-ml-track` | active | Closes issue #77: data understanding, `data-model.md` instructions, a privacy step before any LLM, model acceptance and LLM evaluation. |
 | `043-project-memory-and-session-handoff` | active | Closes issue #112: `docs/handoff.md`, the `session-close` skill and a project-memory section. |
 | `044-template-sync-and-harvest` | active | Closes issue #139: the ownership boundary as data, one way to pull template changes down, the recorded template version and a sanitized harvest path. |
+| `047-roadmap-coherence` | active | Applies issue #148: a project level and a feature level in one table, once-per-project against per-feature in Phase 3, every phase Input produced by an earlier phase, the same-level duplications removed, Spec Kit pinned at v1.5.1, and `check-phase-io.js` to keep the inputs and outputs honest. |
 | `046-clarify-before-plan` | active | Closes the decision left in issue #109: `/speckit-clarify` runs in Phase 3 before the first plan, as Spec Kit expects. |
 | `045-document-layout-standard` | active | A layout standard for the living documents of a generated project: one owner per fact, typed tables, current state only, prose with a skeleton. |
 
