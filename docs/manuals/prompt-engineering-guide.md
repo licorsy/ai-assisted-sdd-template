@@ -3,9 +3,9 @@ title: "Prompt Engineering Guide"
 doc_type: manual
 description: "Authoring-quality guide for the individual prompts written during roadmap work - specification anatomy, example-driven specs, labeled context blocks, priority tags, staged multi-step prompting, chain-of-thought scaffolds, targeted refinement, comment-driven development - plus a versioned starter library of reusable prompt patterns including a security-audit checklist, each with a runtime trigger mapping it to its roadmap phase."
 status: active
-version: "1.14"
+version: "1.15"
 created: 2026-07-14
-updated: 2026-12-14
+updated: 2026-12-18
 language: en
 id: prompt-engineering-guide
 tags: [prompt-engineering, prompt-patterns, authoring-quality, code-generation, security-audit, runtime-triggers]
@@ -17,9 +17,9 @@ related: [operation-manual, roadmap]
 
 Changelog of this document:
 
+- v1.15: P11, the spike card and the spike-or-build trigger; P9 (now v1.2) and P10 (now v1.1) point to it (issue #131).
 - v1.13: P8's findings feed the PRD's alternatives section, not `brainstorm.md`; P4's confirmed findings become `bug` Issues, not a defect log (roadmap v3.37, issue #72).
 - v1.12: Spec Kit commands written as `/speckit-<command>`, the Claude Code skill syntax (`docs/prompts/025-fix-spec-kit-pin-syntax-converge.md`, issue #71).
-- v1.10: P10's scratch-doc scope now says **release cycle**; P4's security trigger keeps `increment`, which means the delivered capability, matching `docs/strategy/roadmap.md` and the visual overview's identical wording (`008-market-standard-vocabulary`).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -272,9 +272,10 @@ the alternatives section of docs/prd.md, docs/business/market.md (commercial
 products only), and docs/references/build-vs-buy.md.
 ```
 
-### P9 - Throwaway surface prototype (v1.1)
+### P9 - Throwaway surface prototype (v1.2)
 
 - **Use when:** the outcome is a **surface** - a page, a report, a view, a CLI output shape - and either its *taste* (which visual or interaction treatment wins) or its *information design* (which facts belong on it, in what decomposition, at what altitude) must be resolved before committing to an approach (Phase 1 - Discovery, before PRD/architecture lock-in; also usable during Phase 3 design exploration and on the fast-track path's exploratory build, `docs/strategy/roadmap.md` Section 4.3). The information-design half matters because a surface whose taste is already settled can still be wrong about *what it shows*, and that defect is invisible in prose: reacting to a rendered artifact surfaces it in a paragraph, where finding it in Phase 5 costs a rebuild. **Not when:** the work is purely backend/architectural with no user-facing surface.
+- **Card:** fill the spike card (P11) first, with type "prototype".
 - **Pitfalls:** polishing a variant before the question is even resolved - these are disposable by design; treating the losing variants as wasted effort instead of the point of the exercise; and letting a plausible invented number into the prototype, which is how a throwaway gets screenshotted and believed (`docs/manuals/operation-manual.md`, Step 9).
 
 ```text
@@ -289,9 +290,10 @@ Commit only the winning variant to the codebase, as a reference for later implem
 discard the rest.
 ```
 
-### P10 - External-dependency research spike (v1.0)
+### P10 - External-dependency research spike (v1.1)
 
 - **Use when:** implementing a task that integrates an unfamiliar or complex external API/dependency (Phase 5 - Development, extends `docs/strategy/roadmap.md` Phase 5 Activity 3's existing "research spikes" task-type mention). **Not when:** the dependency is already well-understood or thoroughly documented - skip straight to implementation.
+- **Card:** fill the spike card (P11) first, with type "study" or "proof of concept"; the conclusion goes where the card says.
 - **Pitfalls:** letting the scratch doc calcify into a permanent reference - it is expected to go stale and be discarded once the current release cycle or task slice closes; confusing it with `build-vs-buy.md`, which is a durable decision record, not exploration notes.
 
 ```text
@@ -302,6 +304,25 @@ This doc is scoped to the current release cycle or task slice and expected to go
 treat it as a durable reference; discard it once that slice closes, distinct from
 docs/references/build-vs-buy.md's durable decision record.
 ```
+
+### P11 - Spike card and trigger (v1.0)
+
+- **Use when:** before any spike (P9, P10, a throwaway prototype, a tool trial) and the answer is not known: two or more options with no evidence to choose between, a tool, language or API never used before, a build-versus-buy question, or a high cost of being wrong. **Not when:** the answer is known and the mistake is cheap to undo - build now.
+- **Pitfalls:** letting the agent write the hypothesis and the quit criterion (the judgment is delegated, so it can only confirm itself); a timebox with no number of hours and tokens; keeping the exploration notes as if they were the decision.
+
+```text
+SPIKE CARD (fill before any research starts; the human writes lines 3 and 4)
+1. Question: [the single question]
+2. Decision it unlocks: [build, adopt, adopt plus thin integration, change the process, or stop]
+3. Hypothesis: [what I expect]
+4. I quit if: [the result that ends the spike]
+5. Type: [study | proof of concept | prototype | experiment]
+6. Timebox: [hours] and [tokens]
+7. Deliverable: [what exists at the end]
+Conclusion goes to: [docs/references/build-vs-buy.md | an ADR | the PRD's alternatives section]
+```
+
+The exploration notes are disposable (P10's rule); the conclusion is durable and lands in one of the three places above, which answers "why not tool X?" later. No new document type.
 
 ## 10. Pattern extraction and versioning
 
@@ -327,5 +348,6 @@ The library stays fast because **skip is the default**: a pattern runs only when
 | P8 guided external deep-research handoff | Phase 1 - Discovery | The idea's problem/market/prior-art isn't yet validated, or needs live-web/deep-research capability the agent lacks | The agent's own knowledge is sufficient, or the idea has no market/prior-art dimension |
 | P9 throwaway surface prototype | Phase 1 - Discovery (also Phase 3 design exploration; fast-track exploratory build, roadmap.md §4.3) | The outcome is a surface (page, report, view, CLI output shape) whose taste **or** information design must be resolved | The work is purely backend/architectural with no user-facing surface |
 | P10 external-dependency research spike | Phase 5 - Development | The task integrates an unfamiliar or complex external API/dependency | The dependency is already well-understood or thoroughly documented |
+| P11 spike card and trigger | Any phase, before a spike (P9, P10 or a tool trial) | Two or more options with no evidence, a tool or language never used, a build-versus-buy question, or a high cost of being wrong | The answer is known and the mistake is cheap to undo - build now |
 
 **P4 is the trigger with teeth.** The roadmap makes it a conditional Phase 6 activity ([roadmap.md](../strategy/roadmap.md), Phase 6): when the trigger fires, run the audit and open each confirmed finding - concrete exploit example required - as a `bug` Issue; when it does not, one skip line in the test evidence and move on. Rule of thumb: **if unsure whether the increment is security-relevant, it is.** Compliance-sensitive domains (personal data, financial records, regulated industries) should treat their domain rules as an additional item 12 on the P4 checklist rather than a separate pattern.

@@ -3,9 +3,9 @@ title: "Operation Manual - Integrating Instructions Documents"
 doc_type: instruction
 description: "Operational guide for an AI-assisted software development system with human-in-the-loop control, living documentation, persistent memory, path selection, and phase-by-phase execution."
 status: active
-version: "3.69"
+version: "3.70"
 created: 2024-07-04
-updated: 2026-12-14
+updated: 2026-12-18
 language: en
 id: operation-manual
 tags: [operating-model, phase-gates, governance, human-in-the-loop, living-documentation]
@@ -17,9 +17,9 @@ related: [orchestrator, roadmap, phase-reviewer, adversarial, doc-consistency, i
 
 Changelog of this document:
 
+- v3.70: throwaway spikes start from the spike card of P11 (`docs/manuals/prompt-engineering-guide.md`, issue #131).
 - v3.69: the CI table lists the context-budget check of `AGENTS.md` and `CLAUDE.md` (issue #132).
 - v3.68: the CI table says which secret-scan job runs for which owner, and that dependency review runs only for `licorsy` (issue #116).
-- v3.67: Step 18 gains rule 8, measured results come as finding cards (what it is, what happened against a comparison, likely cause with confidence and n, if nothing changes, one action with its success check), with the removability test (issue #110, prompt 032).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -176,7 +176,7 @@ Practice rules for the pipeline above:
 
 **When not to use the SDD pipeline.** SDD is not a silver bullet; its discipline has a real learning and token cost, and below a certain size the ceremony outweighs the drift it prevents. Use the standard lightweight process instead for:
 
-- **Throwaway spikes and prototypes** - exploration whose output is knowledge, not code to keep. If a prototype may graduate, that is the roadmap's fast-track path (`docs/strategy/roadmap.md`, section 4): build first, then back-fill the spec - not skip it forever.
+- **Throwaway spikes and prototypes** - exploration whose output is knowledge, not code to keep. Each starts from the spike card and trigger of P11 (`docs/manuals/prompt-engineering-guide.md`, Section 9; trigger table in Section 12), with a timebox and a quit criterion the human writes first. If a prototype may graduate, that is the roadmap's fast-track path (`docs/strategy/roadmap.md`, section 4): build first, then back-fill the spec - not skip it forever.
 - **Small one-off scripts** - short, single-use utilities (on the order of a hundred lines) with no maintenance future.
 - **Urgent production hotfixes** - restore service through the normal emergency process, then back-fill spec and docs once stable; blocking a fire on `/speckit-specify` helps no one.
 

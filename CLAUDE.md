@@ -3,9 +3,9 @@ title: "CLAUDE.md"
 doc_type: instruction
 description: "Claude Code's entry point for this repository: the always-on confirmation rule, the documentation metadata rule, and the pointers to the operation manual and governance plugins that own the full text of each."
 status: active
-version: "1.0.8"
+version: "1.0.9"
 created: 2026-07-30
-updated: 2026-12-14
+updated: 2026-12-18
 language: en
 id: claude-adapter
 owner: Alexandre Clemente
@@ -40,6 +40,10 @@ Every non-trivial change, update, upgrade, or refactor to **this template reposi
 To actively drive the phase-gated roadmap (choose or resume the Step 0 startup choices, work through the current phase, and gate transitions), run `/orchestrator`. Run `/orchestrator reset` to re-choose the Step 0 startup choices (see `agents/orchestrator.md`, Step 0).
 
 To independently verify a completed phase against its own Acceptance Criteria / Done, Expected Result, and Generated Artifacts, use the `orchestrator-reviewer` subagent instead of asking the same conversation that did the work to grade itself.
+
+## Project memory
+
+A fact lives where its kind says, and each place has one curator; do not copy between them. Semantic facts about the project (what it is, who it serves, its limits) live in `docs/prd.md`; raw client inputs in `docs/context/` are read, never rewritten. Episodic records (what happened and why) live in the ADRs in `docs/adr/`, the gate log in `docs/status.md`, `docs/handoff.md` for the last session, and git history. Procedural rules (how to work) live in `agents/`, the skills in `.claude/skills/` and the governance document. The `session-close` skill overwrites `docs/handoff.md` and proposes memory updates for the human to accept. Git and Markdown are the only memory store.
 
 ## Git operations
 

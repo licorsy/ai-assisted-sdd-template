@@ -3,9 +3,9 @@ title: "Discovery Kit for client engagements"
 doc_type: product-doc
 description: "Method kit for a Phase 1 discovery done for someone else: the principles, the five files that hold the reusable artifacts (interview and visit, consent and data handling, data pipeline pattern, analysis and panels, records), and how each connects to the roadmap. Business-agnostic; copy and adapt, nothing here is client data."
 status: active
-version: "1.0"
+version: "1.1"
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-18
 language: en
 id: discovery-kit
 tags: [reference, discovery, client-engagement, method]
@@ -38,4 +38,4 @@ Used when Phase 1 serves a client or sponsor (roadmap Activity 1a). It collects 
 | [analysis-and-panels.md](analysis-and-panels.md) | the four-analysis ladder, one panel per stage, the descriptive checklist, the printable one-page panel | 1, 5 to 7 |
 | [records.md](records.md) | discovery diary, event log, decision log, candidate-losses map, scoring ruler | all |
 
-The spike card is not here: it is the template's own format (roadmap Activities 4 and 10; prompt-engineering guide, P9 and P10).
+The spike card is not here: it is the template's own format (prompt-engineering guide, P11, cited from roadmap Activity 4 and Phase 5). The value-proposition method and the data and ML track are in `docs/references/` (`value-proposition-method.md`, `data-and-ml-track.md`).
