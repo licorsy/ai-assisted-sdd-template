@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-18
+
 ### Added
 
 - A value-proposition method for Phase 1 Activity 12: the minimum viable segment, the four Us with evidence, before and after with gain divided by adoption effort, and the whole product (`docs/references/value-proposition-method.md`, `docs/prompts/040-value-proposition-method.md`, issue #130).
