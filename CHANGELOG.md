@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-18
+
 ### Fixed
 
 - `/speckit-clarify` runs in Phase 3, before the first `/speckit-plan`, as Spec Kit's own command template expects; Phase 4 re-runs it only for a new ambiguity. This closes the decision left in issue #109 (`docs/prompts/046-clarify-before-plan.md`).
