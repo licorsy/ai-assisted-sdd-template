@@ -8,6 +8,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- A value-proposition method for Phase 1 Activity 12: the minimum viable segment, the four Us with evidence, before and after with gain divided by adoption effort, and the whole product (`docs/references/value-proposition-method.md`, `docs/prompts/040-value-proposition-method.md`, issue #130).
+- A spike card and trigger, P11, that P9, P10 and throwaway spikes share: the human writes the hypothesis and the quit criterion first, a timebox in hours and tokens, and the conclusion goes to a durable home (`docs/prompts/041-spike-card-and-trigger.md`, issue #131).
+- A data and ML track: data understanding (Activity 10b), instructions for `data-model.md`, a privacy step before any LLM, model acceptance against the business baseline, an evaluation set for each LLM component, and Definition of Done items for data features (`docs/references/data-and-ml-track.md`, `docs/prompts/042-data-and-ml-track.md`, issue #77).
+- Project memory and session handoff for generated projects: `docs/handoff.md` created by `/template-init`, the `session-close` skill, a "Project memory" section in `AGENTS.md` and `CLAUDE.md` (`docs/prompts/043-project-memory-and-session-handoff.md`, issue #112).
+- Template sync: `.template-ownership.json` lists template-owned, project-owned and shared paths, `docs/references/template-sync.md` documents one way to pull a template change down and a sanitized way to send a lesson up, and `/template-init` records the template version in `docs/status.md` (`docs/prompts/044-template-sync-and-harvest.md`, issue #139).
 - Phase 1 can end without software: verdicts D (process, roles, training, incentives), E (a lightweight artifact) and F (do nothing), an intervention ladder, an exit after discovery that needs no ADR, a non-software approach in every brainstorm and solution-agnostic wording in the purpose and the README (`docs/prompts/039-non-software-exit-and-discovery-kit.md`, issue #138).
 - Client engagements: an engagement frame (Activity 1a) and `docs/references/discovery-kit/` with the interview, visit, consent, data-pipeline, analysis and records shapes; `/template-init` can create `docs/context/` and the untracked `data/` and `secrets/` folders, which `.gitignore` already covers (same prompt).
 

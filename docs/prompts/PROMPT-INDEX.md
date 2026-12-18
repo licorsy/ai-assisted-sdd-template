@@ -3,7 +3,7 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.53"
+version: "1.54"
 created: 2026-07-31
 updated: 2026-12-18
 language: en
@@ -59,6 +59,11 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `037-fix-doc-drift-after-1-7` | archived | Named batch closing the issue #132 items that need no decision: archived prompt citations, shipped prompt statuses, the CI table row and small stale statements. |
 | `038-resolve-132-open-items` | archived | Closes the two issue #132 items that needed a decision: the seeded Definition of Done states where dependency review runs, and the two prompts numbered 034 stay as shipped and are cited by full slug. |
 | `039-non-software-exit-and-discovery-kit` | archived | Closes issue #138: Phase 1 verdicts D to F, the intervention ladder and an exit after discovery; adds the engagement frame, the discovery kit and the `docs/context/` and data folders for client engagements. |
+| `040-value-proposition-method` | active | Closes issue #130: Phase 1 Activity 12 gets a method (segment, four Us with evidence, gain divided by adoption effort, whole product). |
+| `041-spike-card-and-trigger` | active | Closes issue #131: one spike card and trigger (P11) for P9, P10 and throwaway spikes. |
+| `042-data-and-ml-track` | active | Closes issue #77: data understanding, `data-model.md` instructions, a privacy step before any LLM, model acceptance and LLM evaluation. |
+| `043-project-memory-and-session-handoff` | active | Closes issue #112: `docs/handoff.md`, the `session-close` skill and a project-memory section. |
+| `044-template-sync-and-harvest` | active | Closes issue #139: the ownership boundary as data, one way to pull template changes down, the recorded template version and a sanitized harvest path. |
 
 Two prompts share the number `034` (`034-fix-doc-drift-after-1-5` and `034-context-budget`): both shipped together in 1.7.0 and released history cites them, so neither is renumbered. Cite them by the full slug, never by `034` alone. A number is never reused.
 

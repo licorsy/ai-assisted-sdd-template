@@ -1,0 +1,63 @@
+---
+title: "Template sync: how improvements flow between the template and a generated project"
+doc_type: product-doc
+description: "A project made with Use this template shares no history with it. This is the one documented way to pull a template change down (template-owned paths only), the shared-file rules, the version a project records, and the sanitized way to send a lesson back up."
+status: active
+version: "1.0"
+created: 2026-12-18
+updated: 2026-12-18
+language: en
+id: template-sync
+tags: [reference, template, sync, governance]
+owner: Alexandre Clemente
+related: [operation-manual, documentation-metadata-standard]
+---
+
+# Template sync
+
+A project created with GitHub's "Use this template" starts with a history unrelated to the template's, so nothing connects the two after the first day. Two rules hold in both directions: nothing the project owns is overwritten coming down, and nothing client-specific goes up (the template is public).
+
+## 1. The boundary, as data
+
+[`.template-ownership.json`](../../.template-ownership.json) is the single list. It has `template_owned` paths (updated from the template), `project_owned` paths (never touched) and `shared` files, each with a merge rule. The most specific path wins. The README table "What's template material vs. what's yours to replace" explains the idea; this file is what a script reads.
+
+## 2. The version a project knows
+
+`/template-init` records in `docs/status.md` the template version it was generated from (the newest released section of the template's `CHANGELOG.md` at that moment) and, after each sync, the sync updates it. This is how a project tells what it is missing.
+
+## 3. Pulling a change down
+
+Chosen: **a `template` remote and a path-scoped checkout of the template-owned paths.** Compared with the two alternatives:
+
+| Option | Effort per update | Conflict noise | What the template must change |
+| --- | --- | --- | --- |
+| Merge the template remote (needs `--allow-unrelated-histories` the first time) | Low after the first merge | High: every project-owned and shared file conflicts on first contact | Nothing |
+| copier or cruft | Low | Low | Becomes a template engine: `copier.yml`, Jinja placeholders in a working repository, a second source of truth |
+| **Path-scoped checkout (chosen)** | Low | None on project-owned paths; shared files by hand | Nothing: one JSON file |
+
+Tested on a scratch repository: the loop below copied the 17 template-owned paths that exist at the ref, and a project-owned `docs/status.md` stayed unchanged.
+
+1. Add the remote once: `git remote add template <template repository URL>`
+2. `git fetch template --tags`
+3. Read the recorded version in `docs/status.md` and see what changed: `git diff --name-status <recorded version tag> template/main`, looking only at template-owned paths.
+4. On a branch, copy the template-owned paths that exist at the new ref:
+
+```text
+python3 -c "import json;print('\n'.join(json.load(open('.template-ownership.json'))['template_owned']))" |
+while read -r p; do git cat-file -e "template/main:${p%/}" 2>/dev/null && git checkout template/main -- "$p"; done
+```
+
+5. Files the template deleted stay in the project: list them with the `git diff` of step 3 (status `D`) and remove them by hand.
+6. Take the `shared` files one by one by the rule written next to each, comparing with `git diff template/main -- <file>`.
+7. Update the recorded version in `docs/status.md`, run the project's checks, open a pull request.
+
+`/template-init` does not fetch (it does no network access). When a `template` remote and its tags are already local, it reports the newest local tag next to the recorded version.
+
+## 4. Sending a lesson up
+
+A lesson learned in an engagement reaches the template only through an issue or a pull request, never by copying a file.
+
+1. **Use first.** Harvest after the lesson has been used, not generalized from one case in advance.
+2. **Sanitize.** The proposal contains no client, person, business or place names, no figures, dates or screenshots from the case, no data and no sector detail. A person who does not know the case must read it without learning who it is about.
+3. **Run the check.** `node .github/scripts/check-public-sanitization.js` on the diff, plus a search for the client's own terms.
+4. **Follow the template's rule.** An issue first, then a `docs/prompts/NNN` (Change-as-prompt) before the change.

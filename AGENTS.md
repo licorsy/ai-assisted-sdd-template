@@ -3,9 +3,9 @@ title: "AGENTS.md"
 doc_type: instruction
 description: "Tool-neutral agent entry point for this repository, equivalent to CLAUDE.md, for coding tools that read AGENTS.md by convention: the always-on confirmation rule, the documentation metadata rule, and pointers to the documents that own the full text of each."
 status: active
-version: "1.0.8"
+version: "1.0.9"
 created: 2026-07-30
-updated: 2026-12-14
+updated: 2026-12-18
 language: en
 id: agents-adapter
 owner: Alexandre Clemente
@@ -40,6 +40,10 @@ Every non-trivial change, update, upgrade, or refactor to **this template reposi
 At the start of a session, load `agents/orchestrator.md` directly as the controlling context; it establishes or reconfirms the Step 0 startup choices (what is being brought, starting condition, roadmap path, interaction level, phase-exit brief format) before anything else happens.
 
 Before closing a significant phase, load `agents/phase-reviewer.md` directly for an independent check against the phase's own Acceptance Criteria / Done, Expected Result, and Generated Artifacts, instead of asking the same conversation that did the work to grade itself.
+
+## Project memory
+
+A fact lives where its kind says, and each place has one curator; do not copy between them. Semantic facts about the project (what it is, who it serves, its limits) live in `docs/prd.md` and `docs/context/`. Episodic records (what happened and why) live in the ADRs in `docs/adr/`, the gate log in `docs/status.md`, `docs/handoff.md` for the last session, and git history. Procedural rules (how to work) live in `agents/`, the skills in `.claude/skills/` and the governance document. The `session-close` skill overwrites `docs/handoff.md` and proposes memory updates for the human to accept. Git and Markdown are the only memory store.
 
 ## Git operations
 
