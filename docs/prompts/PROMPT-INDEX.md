@@ -3,7 +3,7 @@ title: "Prompt Index"
 doc_type: status-artifact
 description: "The id/status/one-line-purpose index over every prompt in docs/prompts/, updated whenever a prompt is created or moves lifecycle stage (operation-manual.md Step 11). The prompt file itself is the source of truth for content; this index exists so a reader can scan the whole archive without opening every file."
 status: active
-version: "1.54"
+version: "1.55"
 created: 2026-07-31
 updated: 2026-12-18
 language: en
@@ -64,6 +64,7 @@ One row per file in `docs/prompts/` (excluding `docs/prompts/basic-prompt-templa
 | `042-data-and-ml-track` | active | Closes issue #77: data understanding, `data-model.md` instructions, a privacy step before any LLM, model acceptance and LLM evaluation. |
 | `043-project-memory-and-session-handoff` | active | Closes issue #112: `docs/handoff.md`, the `session-close` skill and a project-memory section. |
 | `044-template-sync-and-harvest` | active | Closes issue #139: the ownership boundary as data, one way to pull template changes down, the recorded template version and a sanitized harvest path. |
+| `045-document-layout-standard` | active | A layout standard for the living documents of a generated project: one owner per fact, typed tables, current state only, prose with a skeleton. |
 
 Two prompts share the number `034` (`034-fix-doc-drift-after-1-5` and `034-context-budget`): both shipped together in 1.7.0 and released history cites them, so neither is renumbered. Cite them by the full slug, never by `034` alone. A number is never reused.
 

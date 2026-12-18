@@ -3,7 +3,7 @@ title: "Repository State"
 doc_type: status-artifact
 description: "Generated single-read snapshot of every living document's title, type, status, version, and freshness. Answers 'where are we?' without a directory sweep; excludes docs/prompts/ regardless of status (kept lean), plus README.md, CLAUDE.md, and AGENTS.md (root entry points, but not part of doc-scope.js's narrower ROOT_FILES this generator sources from)."
 status: active
-version: "55"
+version: "56"
 created: 2026-07-13
 updated: 2026-12-18
 language: en
@@ -39,7 +39,7 @@ Documents without frontmatter show "—". Freshest source update: 2026-12-18.
 | [docs/adr/0004-docs-category-directories.md](adr/0004-docs-category-directories.md) | ADR-0004: Category directories for docs/manuals/ content | adr | active | 1.7 | 2026-11-28 |
 | [docs/adr/0005-public-release.md](adr/0005-public-release.md) | ADR-0005: Public-mirror release via licorsy/ai-assisted-sdd-template | adr | active | 1.5 | 2026-08-06 |
 | [docs/manuals/agent-design-guide.md](manuals/agent-design-guide.md) | Agent Design Guide | manual | active | 1.6 | 2026-12-14 |
-| [docs/manuals/documentation-metadata-standard.md](manuals/documentation-metadata-standard.md) | Documentation Metadata Standard | instruction | active | 1.38 | 2026-12-18 |
+| [docs/manuals/documentation-metadata-standard.md](manuals/documentation-metadata-standard.md) | Documentation Metadata Standard | instruction | active | 1.39 | 2026-12-18 |
 | [docs/manuals/examples/adr-0001-documentation-and-governance-model.md](manuals/examples/adr-0001-documentation-and-governance-model.md) | ADR-0001: Documentation and Governance Model | adr | active | 1.3 | 2026-12-10 |
 | [docs/manuals/examples/governance.md](manuals/examples/governance.md) | Governance — Project | governance | active | 1.6 | 2026-12-15 |
 | [docs/manuals/examples/risks.md](manuals/examples/risks.md) | Risk Register — Project | governance | active | 1.3 | 2026-12-10 |
@@ -56,6 +56,7 @@ Documents without frontmatter show "—". Freshest source update: 2026-12-18.
 | [docs/references/discovery-kit/data-pipeline-pattern.md](references/discovery-kit/data-pipeline-pattern.md) | Discovery Kit: data pipeline pattern | product-doc | active | 1.0 | 2026-12-17 |
 | [docs/references/discovery-kit/interview-and-visit.md](references/discovery-kit/interview-and-visit.md) | Discovery Kit: interview and visit | product-doc | active | 1.0 | 2026-12-17 |
 | [docs/references/discovery-kit/records.md](references/discovery-kit/records.md) | Discovery Kit: records | product-doc | active | 1.0 | 2026-12-17 |
+| [docs/references/document-layout-standard.md](references/document-layout-standard.md) | Document layout standard | product-doc | active | 1.0 | 2026-12-18 |
 | [docs/references/gate-verification-template/README.md](references/gate-verification-template/README.md) | Gate Verification Template - how to apply | product-doc | active | 1.9 | 2026-11-30 |
 | [docs/references/infra-templates/README.md](references/infra-templates/README.md) | Infra Templates - how to apply | product-doc | active | 1.1 | 2026-11-12 |
 | [docs/references/missing-data-vocabulary.md](references/missing-data-vocabulary.md) | Missing Data Vocabulary | product-doc | active | 1.1 | 2026-08-03 |
