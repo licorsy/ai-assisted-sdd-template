@@ -10,7 +10,7 @@ language: en
 id: 043-project-memory-and-session-handoff
 tags: [prompt, memory, handoff, skills]
 owner: Alexandre Clemente
-related: [orchestrator, init, session-close]
+related: [orchestrator, init]
 ---
 
 # Prompt 043: project memory and session handoff
