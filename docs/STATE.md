@@ -3,7 +3,7 @@ title: "Repository State"
 doc_type: status-artifact
 description: "Generated single-read snapshot of every living document's title, type, status, version, and freshness. Answers 'where are we?' without a directory sweep; excludes docs/prompts/ regardless of status (kept lean), plus README.md, CLAUDE.md, and AGENTS.md (root entry points, but not part of doc-scope.js's narrower ROOT_FILES this generator sources from)."
 status: active
-version: "59"
+version: "60"
 created: 2026-07-13
 updated: 2026-12-18
 language: en
@@ -59,6 +59,7 @@ Documents without frontmatter show "—". Freshest source update: 2026-12-18.
 | [docs/references/document-layout-standard.md](references/document-layout-standard.md) | Document layout standard | product-doc | active | 1.0 | 2026-12-18 |
 | [docs/references/gate-verification-template/README.md](references/gate-verification-template/README.md) | Gate Verification Template - how to apply | product-doc | active | 1.9 | 2026-11-30 |
 | [docs/references/infra-templates/README.md](references/infra-templates/README.md) | Infra Templates - how to apply | product-doc | active | 1.1 | 2026-11-12 |
+| [docs/references/memory-map.md](references/memory-map.md) | Memory map - where each kind of project memory lives | product-doc | active | 1.0 | 2026-12-18 |
 | [docs/references/missing-data-vocabulary.md](references/missing-data-vocabulary.md) | Missing Data Vocabulary | product-doc | active | 1.1 | 2026-08-03 |
 | [docs/references/telemetry-template/README.md](references/telemetry-template/README.md) | Telemetry Template - how to apply | product-doc | active | 1.3 | 2026-11-28 |
 | [docs/references/template-sync.md](references/template-sync.md) | Template sync: how improvements flow between the template and a generated project | product-doc | active | 1.0 | 2026-12-18 |
