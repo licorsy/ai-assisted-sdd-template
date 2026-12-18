@@ -2,10 +2,10 @@
 title: "Prompt 034: a context budget for AGENTS.md and CLAUDE.md"
 doc_type: prompt
 description: "Closes the context-budget item of issue #112. The files an agent loads in every session had no size limit, in the template or in generated projects. This prompt adds a script, its test and a workflow that fail above 200 lines or 25 KB and warn above 100 lines."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-14
 language: en
 id: 034-context-budget
 tags: [prompt, ci, context-engineering]

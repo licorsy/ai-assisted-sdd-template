@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-// Context budget for the files an agent loads in every session (prompt 034).
+// Context budget for the files an agent loads in every session (prompt 034-context-budget).
 // 200 lines is the Claude Code documentation target for CLAUDE.md; the byte
 // ceiling stops very long lines from passing a line count alone.
 

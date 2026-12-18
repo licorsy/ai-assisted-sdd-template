@@ -45,7 +45,7 @@ module.exports = {
 
     // -----------------------------------------------------------------------
     'internal-links': {
-      exclude_dir_names: ['.git', 'node_modules', '.specify', 'local-notes'],
+      exclude_dir_names: ['.git', 'node_modules', '.specify', 'local-notes', 'context'],
       skip_link_patterns: [],
 
       why: 'documentation-metadata-standard.md Seção 4, check 4. ADR-0004 apoiou-se '
@@ -185,6 +185,7 @@ module.exports = {
           'security-baseline.opt-in.md', 'property-based-testing.opt-in.md',
           'GLOSSARY.md', 'CONTEXT.md', 'GRAPH_REPORT.md', 'CONVENTIONS.md', 'INDEX.md', 'SKILL.md',
           'adr/0000-template.md', 'skills/productivity/grilling/SKILL.md',
+          'skills/productivity/to-questionnaire/SKILL.md', 'MEMORY.md',
           // Nome proposto e nunca lançado (PROPOSAL-TRACKING.md R008-5.2);
           // `feature_request.md` foi o que de fato foi lançado em seu lugar.
           '.github/ISSUE_TEMPLATE/improvement.md',

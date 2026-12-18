@@ -3,9 +3,9 @@ title: "Role Operating Guide — Product, Delivery, and All Lifecycle Roles"
 doc_type: manual
 description: "Single operating guide covering the project/product/product-owner surface and its extension to every other lifecycle role (architect, engineer, QA, DevOps, scrum master, stakeholder) for one person operating solo across the full roadmap."
 status: active
-version: "2.18"
+version: "2.19"
 created: 2024-07-04
-updated: 2026-12-10
+updated: 2026-12-14
 language: en
 id: role-operating-guide
 tags: [project-management, product-management, product-ownership, all-roles, solo-operator, role-switching, github-issues, scrum]
@@ -20,7 +20,7 @@ Changelog of this document:
 - v2.18: Section 15 makes the `Role` field optional and follows the current GitHub Projects click path (issue #58).
 - v2.17: Section 11 adds the data lens: a measured result is checked for its comparison, n and confidence, and a metric task for its definition card (roadmap v3.39, issue #110).
 - v2.16: Section 11 checks the single project-level Definition of Done in `governance.md` through role lenses, instead of defining one per role; Section 13 step 3 points to it (roadmap v3.38, issue #73).
-- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
+- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
 

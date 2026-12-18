@@ -3,9 +3,9 @@ title: "Governance — Project"
 doc_type: governance
 description: "Defines decision rights, review cadence, and phase-transition checkpoints for the project. Ships as this template's own worked example; replace with the consuming project's actual governance decisions."
 status: active
-version: "1.5"
+version: "1.6"
 created: 2026-07-04
-updated: 2026-12-10
+updated: 2026-12-15
 language: en
 id: example-governance
 tags: [governance, decision-rights, review-cadence, example-content]
@@ -37,7 +37,7 @@ related: [example-risks, operation-manual]
 
 One quality bar every increment meets before it counts as done (roadmap, Phase 0 - Artifacts instructions); per-story acceptance criteria live in each feature's `spec.md`.
 
-- CI green on the pull request, including a secret scan that ran and passed (a skipped job does not count); dependency review green on the promotion pull request into `staging` or `main`.
+- CI green on the pull request, including a secret scan that ran and passed (a skipped job does not count); dependency review green on the promotion pull request into `staging` or `main` where it runs (it does not outside `licorsy`, and not in a private repository without GitHub Advanced Security); record here which case applies to this project.
 - Review approved.
 - A test for every acceptance scenario in the slice.
 - `CHANGELOG.md` and `status.md` updated.

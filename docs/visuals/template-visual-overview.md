@@ -3,9 +3,9 @@ title: "Template Visual Overview"
 doc_type: manual
 description: "Six Mermaid diagrams orienting a new reader in the template's architecture - document map, roadmap state machine, phase-execution sequence, prompt-lifecycle workflow, Spec Kit artifact flow, and the runtime-trigger decision flow. Diagrams orient, prose governs: every diagram links to the canonical document that owns its content."
 status: active
-version: "1.20"
+version: "1.21"
 created: 2026-07-14
-updated: 2026-11-28
+updated: 2026-12-14
 language: en
 id: template-visual-overview
 tags: [visual-documentation, mermaid, diagrams, onboarding, overview]
@@ -20,7 +20,7 @@ Changelog of this document:
 - v1.20: Section 5's tasks node drops the `docs/task.md` alternative (roadmap v3.37, issue #72).
 - v1.19: the state diagram marks P6→P7 "review if external users" and sequence layer 3 says "where the phase requires it"; drops a section reference to an unrelated guide section (prompt 026).
 - v1.18: Section 3's map splits `.specify/` (constitution, templates) from `specs/NNN-feature/` (spec, plan, tasks), and Section 4's sequence returns artifacts in `specs/` too (docs-consistency audit of 2026-11-19).
-- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033).
+- Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
 

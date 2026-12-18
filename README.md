@@ -5,7 +5,7 @@
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-yellow.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/licorsy/ai-assisted-sdd-template/badge)](https://securityscorecards.dev/viewer/?uri=github.com/licorsy/ai-assisted-sdd-template)
 
-This repository is a reusable template for starting a documentation-first, AI-assisted software project. It provides the governance, operating instructions, roadmap artifacts, and repository structure needed to bootstrap a new product or platform without beginning from a blank slate.
+This repository is a reusable template for starting a documentation-first, AI-assisted project. Software is one possible outcome: the discovery phase can also end in a process change, a report or a decision to do nothing. It provides the governance, operating instructions, roadmap artifacts, and repository structure needed to bootstrap a new product or platform without beginning from a blank slate.
 
 The template is designed to support human-led and agent-assisted development with clear phase gates, living documentation, and versioned decisions. It is intentionally focused on process, continuity, and traceability before implementation code is added.
 
@@ -99,6 +99,8 @@ No separate `RUNBOOK.md` exists, by design — this template has no deploy/incid
 
 The right column is already labeled "this template's own example" in the Key documents list above.
 
+The same boundary exists as data in [`.template-ownership.json`](.template-ownership.json), and [Template sync](docs/references/template-sync.md) explains how a generated project pulls template changes and sends a sanitized lesson back.
+
 ### The role of each component
 
 The canonical component map — every prompt, manual, generated artifact, and adapter, with its function and location — is the **Document map** at the top of the [Operation manual](docs/manuals/operation-manual.md). It is deliberately kept in one place only (this README used to carry a copy, which drifted); start there when you want to know which document owns what.
@@ -133,7 +135,7 @@ flowchart TD
 
 1. Click on "Use this template" > "Create a new repository" in Github.
 2. Read the instructions in [Operation manual](docs/manuals/operation-manual.md) to understand the operating model and phase gates. Keep the template-authoring material as-is (see "What's template material vs. what's yours to replace" above) and only fill in or replace the project-artifact files.
-3. In Claude Code, run `/template-init` first — it detects greenfield vs. brownfield, scaffolds only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, changelog reset), briefs the Git-governance setup (`develop`, hooks, branch protection or behavioral-only on a private Free-plan repository), never overwrites anything except the template's own changelog history (safe to re-run). Then run `/orchestrator` instead of step 4 below (`/orchestrator reset` to re-choose the Step 0 startup choices — see `agents/orchestrator.md`, Step 0); `CLAUDE.md` keeps the summarize-and-confirm rule always on. Use the `adversarial-reviewer` subagent to stress-test a spec before Phase 3 closes, and the `orchestrator-reviewer` subagent for an independent check before closing a significant phase, instead of asking the same conversation that did the work to grade itself. Optional GitHub hardening and deployment automation templates live in `docs/references/infra-templates/`.
+3. In Claude Code, run `/template-init` first — it detects greenfield vs. brownfield, scaffolds only the missing Phase 0 artifacts (status, ADR template, risk register, governance stub, optional telemetry ledger, changelog reset), offers the tracking issue and board, briefs the Git-governance setup (`develop`, hooks, branch protection or behavioral-only on a private Free-plan repository), never overwrites anything except the template's own changelog history (safe to re-run). Then run `/orchestrator` instead of step 4 below (`/orchestrator reset` to re-choose the Step 0 startup choices — see `agents/orchestrator.md`, Step 0); `CLAUDE.md` keeps the summarize-and-confirm rule always on. Use the `adversarial-reviewer` subagent to stress-test a spec before Phase 3 closes, and the `orchestrator-reviewer` subagent for an independent check before closing a significant phase, instead of asking the same conversation that did the work to grade itself. Optional GitHub hardening and deployment automation templates live in `docs/references/infra-templates/`.
 
 OR
 
