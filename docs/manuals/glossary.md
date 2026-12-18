@@ -3,7 +3,7 @@ title: "Glossary"
 doc_type: manual
 description: "This operating model's vocabulary, stated in market-standard terms wherever one exists: the release cycle versus the Scrum Increment, the phase model named as Stage-Gate with each stage's agile equivalent, and the four delivery surfaces (Roadmap, Board, Backlog, Reports) mapped onto this repository's real artifacts. Exists so a reader who already knows Scrum, Kanban, or Stage-Gate does not have to learn a bespoke dialect first."
 status: active
-version: "1.8"
+version: "1.9"
 created: 2026-08-03
 updated: 2026-12-14
 language: en
@@ -17,9 +17,9 @@ related: [roadmap, operation-manual, role-operating-guide]
 
 Changelog of this document:
 
+- v1.9: one map of scope units (epic, feature, story, task) and of the words for a unit of work or time: round, slice, sprint, milestone, release cycle, increment and iteration (roadmap v3.48, issue #148).
 - v1.7: new section "Evidence at a gate": finding card, gate summary, gate log, metric definition card, input and output metric (roadmap v3.39, issue #110).
 - v1.6: the Definition of Done is one project-level bar in `governance.md`, acceptance criteria stay per story in `spec.md`, and the Definition of Ready is named (roadmap v3.38, issue #73).
-- v1.5: the Release cycle, Roadmap, Board and Backlog rows follow the trimmed roadmap: `delivery-plan.md`, Spec Kit's `tasks.md` only, the backlog in GitHub Issues (roadmap v3.37, issue #72).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
@@ -40,6 +40,28 @@ These were the same word until 2026-08-03, in adjacent bullets of the same file,
 Two places name the delivered capability where the sentence alone leaves it open, and are settled deliberately: Phase 6's goal ("ensure the increment behaves as expected") and the security trigger ("if the increment is security-relevant"). Both mean the shipped change — what gets tested, and what touches an authentication surface, is the capability, not the traversal. The identical trigger wording in `docs/manuals/prompt-engineering-guide.md`'s P4, `docs/manuals/operation-manual.md`'s `/security-review` row, and the visual overview's decision flowchart resolves the same way.
 
 `docs/strategy/go-to-market.md` kept the pre-split `increment` spelling in its cadence and gate rows while it was slated to leave this repository; since that plan was dropped (2026-11-28, `docs/prompts/026-fix-doc-audit-2026-11-28.md`), those rows say `release cycle` like the rest of the set.
+
+## Scope units, and the words for a unit of work or time
+
+Scope units, from the largest to the smallest. Each sits at one level (roadmap section 6, "Two levels"), so none is held twice.
+
+| Scope unit | Level | Where it lives |
+| --- | --- | --- |
+| **Epic** or **feature** | Project | A GitHub Issue in the backlog; the feature list of `prd.md`. Each one becomes a `specs/[NNN-feature-name]/` directory in Phase 3. |
+| **User story** | Feature | `spec.md`, with its priority (P1, P2, P3) and Given/When/Then acceptance scenarios. Never in the PRD or the backlog. |
+| **Task** | Feature | `tasks.md`, derived by `/speckit-tasks`. |
+
+The other words, which name a unit of work or of time rather than of scope:
+
+| Term | Means here | Not to be confused with |
+| --- | --- | --- |
+| **Round** | One pass of Phases 4 to 7 over the tasks assigned to the current milestone ("the current round's scope"). | A release cycle, which is the whole traversal. |
+| **Slice** | A vertical, end-to-end part of the system built in a round; the first round's slice is the walking skeleton. Also "the slice" in the Definition of Done: the scope of the round. | A story, which is a unit of scope, not of building. |
+| **Sprint** | Scrum's fixed timebox, used only when the project chooses sprints as its work cadence (Phase 2, Activity 8). Nothing in the roadmap requires one. | A round or a phase, neither of which has a fixed length. |
+| **Milestone** | A GitHub Milestone: the group of Issues delivered together, and a row of `delivery-plan.md`. | A release cycle: a milestone is planned scope, a release cycle is the traversal that delivers it. |
+| **Release cycle** | See above: the process instance. | An increment, the thing delivered. |
+| **Increment** | See above: the delivered capability. | A round, the work done to get there. |
+| **Iteration** | Not a term of this model. Read it as a round, or as a release cycle when it means a full pass; use those words in new text. | |
 
 ## The phase model is Stage-Gate
 
