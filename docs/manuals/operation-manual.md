@@ -20,7 +20,6 @@ Changelog of this document:
 - v3.74: Step 3 points to the template sync: how a project pulls a template change, and the notice that it is behind (issue #139, prompt 053).
 - v3.73: Step 14 cites the order of the review gates on one pull request, which the roadmap's Phase 6 owns; Step 16a adds a third pattern, reviewers comment and one fixer applies (issue #129, prompt 050).
 - v3.72: Spec Kit pinned at v1.5.1 (verified 2026-12-18); `/speckit-plan` runs once per feature, in Phase 3, and again in Phase 4 only when the spec changed; `/speckit-checklist` is described as optional; Step 15 lists `check-phase-io.js` (issue #148, prompt 047).
-- v3.71: `/speckit-clarify` runs in Phase 3, before the first plan, as Spec Kit expects; Phase 4 re-runs it only for a new ambiguity (issue #109).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---

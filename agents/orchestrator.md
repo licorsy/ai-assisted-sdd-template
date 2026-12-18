@@ -20,7 +20,6 @@ Changelog of this document:
 - v3.33: Step 0 tells the human when the template is behind the version recorded in `/docs/status.md`, read from the local `template` remote without fetching (issue #139, prompt 053).
 - v3.32: the source-of-truth list includes `/docs/handoff.md`, read first at the start of a session (issue #112).
 - v3.30: both phase-exit formats validate the criteria as a gate summary (one line per criterion with its Step 3 determination and evidence, then at most three finding cards per `docs/manuals/operation-manual.md` Step 18 rule 8), and every phase entry and exit appends a fixed-grammar line to the `## Gate log` of `/docs/status.md` (issue #110, prompt 032).
-- v3.29: the source-of-truth list drops `/docs/handbook.md` for `README.md`, adds `/docs/prd.md`, `/docs/delivery-plan.md` and `/docs/architecture.md`; telemetry is opt-in at bootstrap (roadmap v3.37, issue #72).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---

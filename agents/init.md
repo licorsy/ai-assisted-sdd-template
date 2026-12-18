@@ -20,7 +20,6 @@ Changelog of this document:
 - v1.28: the report carries the template-behind notice on every run, a re-run included, read from the local `template` remote without fetching (issue #139, prompt 053).
 - v1.27: the ADR scaffold has an "AI or deterministic code?" section, answered for a component that calls an LLM and skipped in one line otherwise (issue #137, prompt 051).
 - v1.26: `/docs/status.md` records the template version the project was generated from, and a new `docs/handoff.md` is created for the `session-close` skill (issues #139 and #112).
-- v1.25: two opt-in choices create `docs/context/` and the untracked `data/` and `secrets/` folders, the second after checking that `.gitignore` ignores them (prompt 039, issue #138).
 - Older entries: see `git log --follow` on this file (retention per `docs/manuals/documentation-metadata-standard.md` Section 2.1, prompt-033, archived private-repo sequence).
 
 ---
