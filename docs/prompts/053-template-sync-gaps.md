@@ -2,8 +2,8 @@
 title: "Prompt 053: close the gaps left in the template sync (issue #139)"
 doc_type: prompt
 description: "Closes what prompt 044 left open in issue #139: a project told when its template is behind, a check that the README boundary table and .template-ownership.json agree, the sync documented in the operation manual, and a harvest gate that works now that check-public-sanitization.js is retired."
-status: active
-version: "1.0"
+status: archived
+version: "1.1"
 created: 2026-12-18
 updated: 2026-12-18
 language: en
