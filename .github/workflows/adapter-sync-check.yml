@@ -29,6 +29,9 @@ name: Adapter sync check
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   adapter-sync:
     runs-on: ubuntu-latest

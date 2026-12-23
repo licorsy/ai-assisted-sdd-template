@@ -29,6 +29,9 @@ name: State staleness check
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   state-staleness:
     runs-on: ubuntu-latest
