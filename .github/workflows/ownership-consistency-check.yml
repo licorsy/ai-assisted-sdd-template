@@ -1,0 +1,17 @@
+name: Ownership consistency check
+
+# Same shape as scope-consistency-check.yml, and for the same reasons: no
+# `paths:` filter (a required check with no check run leaves the pull request
+# waiting) and no `push:` trigger (`pull_request` already covers it). The job
+# id names what it checks so its check context cannot collide with another.
+
+on:
+  pull_request:
+
+jobs:
+  ownership-consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the README boundary table matches .template-ownership.json
+        run: node .github/scripts/check-ownership-consistency.js

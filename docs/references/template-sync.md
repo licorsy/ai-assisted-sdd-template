@@ -3,7 +3,7 @@ title: "Template sync: how improvements flow between the template and a generate
 doc_type: product-doc
 description: "A project made with Use this template shares no history with it. This is the one documented way to pull a template change down (template-owned paths only), the shared-file rules, the version a project records, and the sanitized way to send a lesson back up."
 status: active
-version: "1.0"
+version: "1.1"
 created: 2026-12-18
 updated: 2026-12-18
 language: en
@@ -35,7 +35,7 @@ Chosen: **a `template` remote and a path-scoped checkout of the template-owned p
 | copier or cruft | Low | Low | Becomes a template engine: `copier.yml`, Jinja placeholders in a working repository, a second source of truth |
 | **Path-scoped checkout (chosen)** | Low | None on project-owned paths; shared files by hand | Nothing: one JSON file |
 
-Tested on a scratch repository against this template's final list: the loop copied all 22 template-owned paths, and a project-owned `docs/status.md` stayed unchanged. The merge and copier rows are reasoned from how each tool works, not measured.
+Tested on a scratch repository against this template's final list: the loop copied every template-owned path of the list at that time (22), and a project-owned `docs/status.md` stayed unchanged. The merge and copier rows are reasoned from how each tool works, not measured.
 
 1. Add the remote once: `git remote add template <template repository URL>`
 2. `git fetch template --tags`
@@ -51,13 +51,22 @@ while read -r p; do git cat-file -e "template/main:${p%/}" 2>/dev/null && git ch
 6. Take the `shared` files one by one by the rule written next to each, comparing with `git diff template/main -- <file>`.
 7. Update the recorded version in `docs/status.md`, run the project's checks, open a pull request.
 
-`/template-init` does not fetch (it does no network access). When a `template` remote and its tags are already local, it reports the newest local tag next to the recorded version.
+## 4. The notice that a project is behind
 
-## 4. Sending a lesson up
+One definition, used by `/template-init` (every run, including a re-run) and by the orchestrator (Step 0, each session). Nothing here fetches.
+
+1. The recorded version is the template version in `docs/status.md`. If it is `unknown` or unset, say nothing.
+2. The latest version is the first released section (`## [x.y.z]`) of the template's `CHANGELOG.md` as the local `template` remote already holds it: `git show template/main:CHANGELOG.md`. If there is no `template` remote or the ref is not local, say nothing.
+3. If the latest is newer than the recorded one, say one line: "Template is behind: recorded X, latest local Y. Pull it as in `docs/references/template-sync.md` section 3."
+4. The notice only reads. It never changes a file, and only the human decides to pull.
+
+A project sees a newer version only after its own `git fetch template`. Run that fetch (step 2 of section 3) when you start a session and want the notice to be current.
+
+## 5. Sending a lesson up
 
 A lesson learned in an engagement reaches the template only through an issue or a pull request, never by copying a file.
 
 1. **Use first.** Harvest after the lesson has been used, not generalized from one case in advance.
 2. **Sanitize.** The proposal contains no client, person, business or place names, no figures, dates or screenshots from the case, no data and no sector detail. A person who does not know the case must read it without learning who it is about.
-3. **Run the check.** `node .github/scripts/check-public-sanitization.js` on the diff, plus a search for the client's own terms.
+3. **Run the checklist by hand.** The template has no working sanitization script (`.github/scripts/check-public-sanitization.js` is retired), so this step is manual and is the gate. On the diff of the proposal, search for each of these and remove or generalize every hit: the client's and its people's names, its own terms and product names, every number and date from the case, place names, e-mail addresses and URLs, and any screenshot or data file. Then read the proposal once as someone who does not know the case.
 4. **Follow the template's rule.** An issue first, then a `docs/prompts/NNN` (Change-as-prompt) before the change.
