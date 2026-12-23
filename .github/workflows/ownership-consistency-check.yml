@@ -8,6 +8,9 @@ name: Ownership consistency check
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   ownership-consistency:
     runs-on: ubuntu-latest

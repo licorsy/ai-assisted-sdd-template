@@ -29,6 +29,9 @@ name: Scope consistency check
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   scope-consistency:
     runs-on: ubuntu-latest
