@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-23
+
 ### Security
 
 - Every workflow declares top-level `permissions`; the ones that had none get `contents: read`, and jobs that need more keep their own block.
