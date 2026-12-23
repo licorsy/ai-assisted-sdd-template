@@ -29,6 +29,9 @@ name: Step reference check
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   step-reference:
     runs-on: ubuntu-latest
