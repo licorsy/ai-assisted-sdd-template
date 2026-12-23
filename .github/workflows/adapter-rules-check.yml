@@ -29,6 +29,9 @@ name: Adapter rules check
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   adapter-rules:
     runs-on: ubuntu-latest
