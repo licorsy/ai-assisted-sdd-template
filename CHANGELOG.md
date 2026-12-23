@@ -6,6 +6,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-23
+
+### Added
+
+- `docs/references/memory-map.md`: where each kind and horizon of project memory lives, who curates it and which harness group it belongs to, linked from `AGENTS.md` and `CLAUDE.md` (`docs/prompts/052-memory-map.md`).
+- Template sync, the parts left open in issue #139 (`docs/prompts/053-template-sync-gaps.md`): the orchestrator and `/template-init` tell a project when its recorded template version is behind the local `template` remote (no fetch); `check-ownership-consistency.js` and its workflow fail when the README boundary table and `.template-ownership.json` disagree; `docs/references/template-sync.md` 1.1 adds the notice and a manual sanitization checklist in place of the retired script; the operation manual points to it.
+
+### Fixed
+
+- `.template-ownership.json` lists `docs/manuals/examples/` as project-owned, as the README already said; it was template-owned through `docs/manuals/`.
+
 ## [1.9.0] - 2026-12-18
 
 ### Fixed
